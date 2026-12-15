@@ -29,6 +29,9 @@ def main():
         src = os.path.join(APP, n)
         if n.endswith('.js'):
             js = open(src, encoding='utf-8').read()
+            # older iPhones (iOS before 16.4) can't read a regex lookbehind, which would stop
+            # the whole file: build such a regex at run time instead, where it only fails if used
+            js = re.sub(r'/(\(\?<[=!][^/\n]*?)/(?=\))', lambda m: 'new RegExp(' + json.dumps(m.group(1)) + ')', js)
             open(os.path.join(OUT, n), 'w', encoding='utf-8').write('(function () {\n' + js + '\n})();\n')
         else:
             shutil.copy(src, os.path.join(OUT, n))

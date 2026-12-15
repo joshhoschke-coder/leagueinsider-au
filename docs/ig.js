@@ -111,7 +111,7 @@
     if (r.summary) {
       const raw = String(r.summary).replace(/\s+/g, ' ').trim();
       // a sentence ends at . ! or ? followed by a space and a capital (so numbers like "$1.2m" stay whole)
-      const sents = raw.split(/(?<=[.!?]["'’”)]*)\s+(?=["'‘“(]?[A-Z0-9])/).map(s => s.trim()).filter(Boolean);
+      const sents = raw.split(new RegExp("(?<=[.!?][\"'\u2019\u201d)]*)\\s+(?=[\"'\u2018\u201c(]?[A-Z0-9])")).map(s => s.trim()).filter(Boolean);
       const ends = (s) => /[.!?]["'’”)]*$/.test(s);
       // never finish on a fragment: cut back to the last complete sentence when there is one
       let n = sents.length;
