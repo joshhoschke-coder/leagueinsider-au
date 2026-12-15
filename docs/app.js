@@ -284,6 +284,7 @@ function squadClub() {
 // "my team": kept in this browser only, so the Teams tab opens on it
 const FAV_KEY = 'leagueinsider-my-team';
 function favTeam() { try { return localStorage.getItem(FAV_KEY) || ''; } catch (e) { return ''; } }
+window.nrlFavTeam = favTeam;
 function setFavTeam(c) { try { if (c) localStorage.setItem(FAV_KEY, c); else localStorage.removeItem(FAV_KEY); } catch (e) { /* storage blocked: choice lasts this visit only */ } }
 function favButtons() {
   const c = squadClub(), mine = !!c && c === favTeam();

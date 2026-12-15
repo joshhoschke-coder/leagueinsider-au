@@ -874,6 +874,8 @@
 .nrl-team.is-fav::after { content: "★"; position: absolute; top: 4px; right: 8px; font-size: 12px; font-style: normal; color: var(--nrl-accent); }
 .nrl-team.is-fav[aria-pressed="true"]::after { color: var(--team-ink); }
 
+.nrl-fav.nrl-mine-btn { min-height: 38px; padding: 7px 14px; }
+
 /* Ladder: my team's row */
 .nrl .lad27 tr.is-mine td { background: color-mix(in srgb, var(--nrl-accent) 16%, var(--nrl-panel-2)); border-top-color: var(--nrl-accent); border-bottom-color: var(--nrl-accent); }
 .nrl .lad27 tr.is-mine td:first-child { border-left: 2px solid var(--nrl-accent); }

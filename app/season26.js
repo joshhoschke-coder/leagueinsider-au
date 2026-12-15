@@ -174,7 +174,19 @@
   // ----- one game browser per tab: the Draw tab (2027) and Previous years (2026) -----
   function browser(P, S) {
   // ----- controls -----
-  function redraw() { [P + '-round', P + '-team', P + '-heading', P + '-byes', P + '-games', P + '-year-title'].forEach(n => dash.draw(n)); buttons(); }
+  function redraw() { [P + '-round', P + '-team', P + '-heading', P + '-byes', P + '-games', P + '-year-title'].forEach(n => dash.draw(n)); buttons(); mineState(); }
+  // "My team": shows every game of the club picked on the Teams tab; again for the whole round
+  const fav = () => (window.nrlFavTeam ? window.nrlFavTeam() : '');
+  function mineState() {
+    const f = fav();
+    document.querySelectorAll('#' + P + '-mine').forEach(b => { b.setAttribute('aria-pressed', String(!!f && S.team === f)); });
+  }
+  document.querySelectorAll('#' + P + '-mine').forEach(b => b.addEventListener('click', () => {
+    const f = fav();
+    if (!f) { document.querySelectorAll('#nav-teams').forEach(n => n.click()); return; }
+    S.team = S.team === f ? '' : f; S.round = null; redraw();
+  }));
+  dash.onData(() => mineState());
   function buttons() {
     const all = games(S);
     const rs = all ? rounds(all).map(r => r[0]) : [];
