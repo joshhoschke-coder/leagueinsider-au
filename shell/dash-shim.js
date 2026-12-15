@@ -100,9 +100,11 @@
   function runDraw(name) {
     document.querySelectorAll('[data-draw="' + CSS.escape(name) + '"]').forEach(el => { if (visible(el)) runOne(name, el); });
   }
+  let observer = null;
   function runAll() {
     onDataFns.forEach(fn => { try { fn(); } catch (e) { console.error('onData', e); } });
     Object.keys(draws).forEach(runDraw);
+    if (observer) observer.takeRecords(); // what the drawings changed themselves is not a reason to redraw
   }
   let pending = false, started = false;
   function schedule() {
@@ -163,8 +165,10 @@
 
   function start() {
     started = true; runAll();
-    new MutationObserver(muts => { if (muts.some(m => m.attributeName === 'hidden')) schedule(); })
-      .observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    // redraw when a tab or section is shown, but not for the drawings' own changes
+    const holdsDrawing = el => el.nodeType === 1 && (el.hasAttribute('data-draw') || !!el.querySelector('[data-draw]'));
+    observer = new MutationObserver(muts => { if (muts.some(m => !m.target.hidden && holdsDrawing(m.target))) schedule(); });
+    observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; schedule(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
