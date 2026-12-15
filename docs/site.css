@@ -23,3 +23,5 @@ html, body { margin: 0; background: #0A1A2F; color: #F4F6F8; font-family: var(--
 .site-foot a { color: #F5B800; }
 /* Instagram graphic and caption tools stay on the Claude dashboard only */
 .nrl-ig-btn, .nrl-ig-panel, .lad27-acts, .lad27-ig { display: none !important; }
+/* the Reset button stays on the Claude dashboard only */
+#nrl-reset { display: none !important; }
