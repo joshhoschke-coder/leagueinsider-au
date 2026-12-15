@@ -10,6 +10,11 @@ import json, os, re, shutil, sys, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APP, DATA, SHELL, OUT = (os.path.join(ROOT, d) for d in ('app', 'data', 'shell', 'docs'))
 
+SITE_TEXT = [
+    (' Each move has Story and Post buttons for Instagram graphics, and Caption for a ready-to-paste caption.', ''),
+    (', or Story graphic to make an Instagram story image of it', ''),
+]
+
 def main():
     if os.path.isdir(OUT):
         for n in os.listdir(OUT):
@@ -32,6 +37,9 @@ def main():
     shutil.copytree(DATA, os.path.join(OUT, 'data'))
     body = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
     body = re.sub(r'<meta name="dash-[^"]*"[^>]*>\s*', '', body)
+    # words that describe the Instagram tools, which the public site leaves out
+    for a, b in SITE_TEXT:
+        body = body.replace(a, b)
     body = re.sub(r'<script>(.*?)</script>', lambda m: '<script>(function () {' + m.group(1) + '})();</script>', body, flags=re.S)
     shield = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 156'%3E%3Cpath d='M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z' fill='%2312804A' stroke='%23F5B800' stroke-width='7'/%3E%3C/svg%3E"
     page = f'''<!doctype html>
