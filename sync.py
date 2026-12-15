@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """Keeps the website in step with the League Insider AU dashboard.
 
-1. Save the dashboard's `datasets` documents to incoming/datasets.json and its
-   `files` documents' ids and versions to incoming/files.json, each a JSON list of
-   {"id": ..., "version": ..., "data": {...}} (files.json may leave out "data").
+1. Save the dashboard's `datasets` and `files` collections to disk (a folder of
+   <id>.json documents, or a JSON / JSON-lines list of {"id", "data"} objects), then
+   python3 sync.py prepare <datasets path> <files path>
 2. python3 sync.py check
-   prints DATASET <id> <blob id> for each data file to download, and FILE <name>
-   for each page file to fetch.
-3. Put each downloaded data file at incoming/data/<dataset id>.csv and each
-   fetched page file's text at incoming/app/<name>.
+   prints DATASET <id> <blob id> for each data file to download.
+3. Put each downloaded data file at incoming/data/<dataset id>.csv.
 4. python3 sync.py apply
    copies them in, writes data/datasets.json, removes page files the dashboard
    no longer has, and rebuilds docs/. Then commit and push if git shows changes.
 """
-import json, os, shutil, subprocess, sys
+import hashlib, json, os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 IN = os.path.join(ROOT, 'incoming')
 MANIFEST = os.path.join(ROOT, 'data', 'datasets.json')
@@ -42,12 +40,51 @@ def plan():
               if files.get(f['id']) != f['version'] or not os.path.exists(os.path.join(ROOT, 'app', f['id']))]
     return todo_d, todo_f
 
+def read_docs(path):
+    """Documents as [{"id", "data"}] from a folder of <id>.json files or a JSON / JSON-lines file."""
+    docs = []
+    if os.path.isdir(path):
+        for root, _, names in os.walk(path):
+            for n in sorted(names):
+                if n.endswith('.json'):
+                    o = json.load(open(os.path.join(root, n), encoding='utf-8'))
+                    if isinstance(o, dict) and 'data' in o and isinstance(o['data'], dict):
+                        docs.append({'id': o.get('id') or n[:-5], 'data': o['data']})
+                    else:
+                        docs.append({'id': n[:-5], 'data': o})
+        return docs
+    text = open(path, encoding='utf-8').read().strip()
+    try:
+        o = json.loads(text)
+        items = o if isinstance(o, list) else o.get('documents') or o.get('docs') or [o]
+    except json.JSONDecodeError:
+        items = [json.loads(l[l.find('{'):]) for l in text.splitlines() if '{' in l]
+    for o in items:
+        docs.append({'id': o['id'], 'data': o.get('data', {})})
+    return docs
+
+def prepare(dpath, fpath):
+    shutil.rmtree(IN, ignore_errors=True)
+    os.makedirs(os.path.join(IN, 'app'))
+    os.makedirs(os.path.join(IN, 'data'))
+    sets = read_docs(dpath)
+    json.dump(sets, open(os.path.join(IN, 'datasets.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    files = []
+    for f in read_docs(fpath):
+        text = (f['data'] or {}).get('text')
+        if not isinstance(text, str) or '/' in f['id'] or f['id'].startswith('.'):
+            continue
+        open(os.path.join(IN, 'app', f['id']), 'w', encoding='utf-8').write(text)
+        files.append({'id': f['id'], 'version': hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]})
+    json.dump(files, open(os.path.join(IN, 'files.json'), 'w', encoding='utf-8'))
+    print('prepared', len(sets), 'datasets and', len(files), 'page files')
+    if not sets or not files:
+        sys.exit('nothing read: check the paths')
+
 def check():
     d, f = plan()
     for i, b in d:
         print('DATASET', i, b)
-    for n in f:
-        print('FILE', n)
     if not d and not f:
         print('NOTHING TO FETCH')
 
@@ -79,4 +116,10 @@ def apply():
     print('applied', len(todo_d), 'data files and', len(todo_f), 'page files')
 
 if __name__ == '__main__':
-    {'check': check, 'apply': apply}.get(sys.argv[1] if len(sys.argv) > 1 else '', lambda: sys.exit(__doc__))()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'prepare' and len(sys.argv) == 4:
+        prepare(sys.argv[2], sys.argv[3])
+    elif cmd in ('check', 'apply'):
+        {'check': check, 'apply': apply}[cmd]()
+    else:
+        sys.exit(__doc__)
