@@ -244,7 +244,7 @@ dash.draw('lad27-rows', tb => {
   const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
   d.data.forEach((x, i) => {
     const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(x.club);
-    tr.className = (i < 8 ? 'in' : '') + (i === 7 ? ' cut' : '');
+    tr.className = (i < 8 ? 'in' : '') + (i === 7 ? ' cut' : '') + (x.club === favTeam() ? ' is-mine' : '');
     const cell = (cls, txt) => { const td = tr.insertCell(); if (cls) td.className = cls; if (txt != null) td.textContent = txt; return td; };
     cell('c pos', String(x.pos));
     const club = cell('lclub'), btn = mk('button', null); btn.type = 'button';
@@ -297,7 +297,7 @@ dash.onData(() => favButtons());
 document.querySelectorAll('#team-fav').forEach(b => b.addEventListener('click', () => {
   const c = squadClub(); if (!c) return;
   setFavTeam(c === favTeam() ? '' : c);
-  favButtons(); dash.draw('team-list');
+  favButtons(); dash.draw('team-list'); dash.draw('lad27-rows');
 }));
 dash.draw('squad-club', sel => {
   const rows = squadRows();

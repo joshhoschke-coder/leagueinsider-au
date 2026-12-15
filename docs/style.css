@@ -874,6 +874,13 @@
 .nrl-team.is-fav::after { content: "★"; position: absolute; top: 4px; right: 8px; font-size: 12px; font-style: normal; color: var(--nrl-accent); }
 .nrl-team.is-fav[aria-pressed="true"]::after { color: var(--team-ink); }
 
+/* Ladder: my team's row */
+.nrl .lad27 tr.is-mine td { background: color-mix(in srgb, var(--nrl-accent) 16%, var(--nrl-panel-2)); border-top-color: var(--nrl-accent); border-bottom-color: var(--nrl-accent); }
+.nrl .lad27 tr.is-mine td:first-child { border-left: 2px solid var(--nrl-accent); }
+.nrl .lad27 tr.is-mine td:last-child { border-right: 2px solid var(--nrl-accent); }
+.nrl .lad27 tr.is-mine.cut td { border-bottom: 2px dashed var(--nrl-accent); }
+.lad27 tr.is-mine td.lclub b::after { content: " ★"; color: var(--nrl-accent); font-style: normal; }
+
 /* Teams tab: ins and outs */
 .nrl-inout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .nrl h3.nrl-io-h { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
