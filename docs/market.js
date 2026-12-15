@@ -67,6 +67,16 @@
   clubSelect('sg-club', 'signings', rows => rows.flatMap(r => [r.from_club, r.to_club]), 'sgClub', 'All clubs', sgRedraw);
   const sgRows = () => { const rows = rowsOf('signings'); if (!rows) return null; return rows.filter(r => !st.sgClub || r.from_club === st.sgClub || r.to_club === st.sgClub).sort((a, b) => b.date.localeCompare(a.date) || (b.new === 'yes') - (a.new === 'yes') || b.id.localeCompare(a.id)); };
   dash.draw('sg-count', el => { const r = sgRows(); el.textContent = r ? r.length + (r.length === 1 ? ' move' : ' moves') : '—'; });
+  // the club label from the Teams tab: the club's name on its own colour
+  function teamTag(club) {
+    const t = mk('span', 'nrl-team-tag', club || '');
+    const hex = CLUB[club];
+    if (hex) {
+      const n = parseInt(hex.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      t.style.setProperty('--team', hex); t.style.setProperty('--team-ink', lum > 0.6 ? '#0A1A2F' : '#FFFFFF');
+    } else t.classList.add('is-other');
+    return t;
+  }
   function moveItem(r) {
     const li = mk('li', 'nrl-move'); li.dataset.key = encodeURIComponent(r.id);
     const t = Date.parse(r.date + 'T00:00:00Z');
@@ -83,7 +93,7 @@
     else if (r.move === 'Re-signed') where = 'Stays at ' + r.to_club;
     else if (!r.from_club) where = 'Joins ' + r.to_club;
     else where = r.from_club + ' → ' + r.to_club;
-    line.append(dot(r.to_club || r.from_club), mk('span', null, where + (r.until ? ' · until ' + r.until : '') + (window.nrlOptTxt && window.nrlOptTxt(r) ? ' · ' + window.nrlOptTxt(r) : '')));
+    line.append(teamTag(r.to_club || r.from_club), mk('span', null, where + (r.until ? ' · until ' + r.until : '') + (window.nrlOptTxt && window.nrlOptTxt(r) ? ' · ' + window.nrlOptTxt(r) : '')));
     const foot = mk('div', 'nrl-sg-foot');
     const panel = mk('div', 'nrl-ig-panel'); panel.hidden = true;
     if (window.nrlSigningTools) window.nrlSigningTools(r, foot, panel);
