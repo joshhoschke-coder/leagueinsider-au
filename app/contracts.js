@@ -183,7 +183,7 @@
       else where = r.from_club + ' → ' + r.to_club;
       const line = mk('div', 'nrl-move-l');
       const dot = mk('i'); dot.style.background = CLUB[r.to_club || r.from_club] || 'var(--nrl-muted)';
-      line.append(dot, mk('span', null, where + (r.until ? ' · until ' + r.until : '')));
+      line.append(window.nrlTeamTag ? window.nrlTeamTag(r.to_club || r.from_club) : dot, mk('span', null, where + (r.until ? ' · until ' + r.until : '')));
       body.append(top, line); li.append(body); ul.append(li);
     });
   });

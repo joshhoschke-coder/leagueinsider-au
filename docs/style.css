@@ -859,6 +859,7 @@
 .nrl-team-tag { display: inline-flex; align-items: center; flex: none; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; font-size: 11.5px; line-height: 1; padding: 5px 9px 5px 8px; border-radius: 7px; background: var(--team); color: var(--team-ink); border-left: 4px solid color-mix(in srgb, var(--team) 70%, #000); white-space: nowrap; margin-right: 8px; }
 .nrl-team-tag.is-other { background: var(--nrl-panel-2); color: var(--nrl-fg); border: 1px solid var(--nrl-line); border-left: 4px solid var(--nrl-muted); }
 .nrl-move-l { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
+.nrl-chips .nrl-team-tag { margin-right: 0; }
 
 /* Ladder tab: Post graphic */
 .lad27-acts { display: flex; justify-content: flex-end; margin-top: var(--cds-gap-md); }
@@ -867,3 +868,6 @@
 .lad27-ig:empty { display: none; }
 .nrl-ig-img.lad27-ig-img { aspect-ratio: 4 / 5; width: min(100%, 360px); }
 .lad27-cap { width: min(100%, 520px); box-sizing: border-box; background: var(--nrl-panel-2); color: var(--nrl-fg); border: 1px solid var(--nrl-line); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 13px; line-height: 1.45; resize: vertical; }
+
+/* signings tracker: each move card tinted in its club's colour, faded so the writing stays clear */
+#signings-tracker .nrl-move.has-team { background: color-mix(in srgb, var(--team) 24%, var(--nrl-panel-2)); border-color: color-mix(in srgb, var(--team) 55%, var(--nrl-line)); border-left: 4px solid var(--team); }

@@ -643,8 +643,10 @@ function nrlNewsItem(r) {
   hd.append(body);
   const chips = mk('div', 'nrl-chips');
   (r.teamList.length ? r.teamList : ['General']).forEach(tm => {
-    const c = mk('span', 'nrl-chip'); const dot = mk('i'); dot.style.background = CLUB[tm] || 'var(--nrl-muted)';
-    c.append(dot, mk('span', null, tm)); chips.append(c);
+    // the club label from the Teams tab, as on the signings
+    const c = mk('span', 'nrl-team-tag', tm), hex = CLUB[tm];
+    if (hex) { c.style.setProperty('--team', hex); c.style.setProperty('--team-ink', teamInk(hex)); } else c.classList.add('is-other');
+    chips.append(c);
   });
   const foot = mk('div', 'nrl-story-foot');
   const ig = mk('button', 'nrl-ig-btn'); ig.type = 'button';
@@ -726,8 +728,9 @@ dash.draw('home-news', ul => {
     hd.append(body);
     const chips = mk('div', 'nrl-chips');
     (r.teams || '').split(';').map(s => s.trim()).filter(Boolean).forEach(tm => {
-      const c = mk('span', 'nrl-chip'); const dot = mk('i'); dot.style.background = CLUB[tm] || 'var(--nrl-muted)';
-      c.append(dot, mk('span', null, tm)); chips.append(c);
+      const c = mk('span', 'nrl-team-tag', tm), hex = CLUB[tm];
+      if (hex) { c.style.setProperty('--team', hex); c.style.setProperty('--team-ink', teamInk(hex)); } else c.classList.add('is-other');
+      chips.append(c);
     });
     li.append(meta, hd, chips); ul.append(li);
   });

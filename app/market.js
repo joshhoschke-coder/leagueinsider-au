@@ -78,6 +78,7 @@
   }
   function moveItem(r) {
     const li = mk('li', 'nrl-move'); li.dataset.key = encodeURIComponent(r.id);
+    const tc = CLUB[r.to_club || r.from_club]; if (tc) { li.classList.add('has-team'); li.style.setProperty('--team', tc); }
     const t = Date.parse(r.date + 'T00:00:00Z');
     li.append(mk('div', 'nrl-move-d', isNaN(t) ? '' : fmtDate(new Date(t))));
     const body = mk('div', 'nrl-move-b');
@@ -100,6 +101,7 @@
     return li;
   }
   window.nrlMoveItem = moveItem;
+  window.nrlTeamTag = teamTag;
   dash.draw('sg-list', ul => {
     ul.replaceChildren();
     const rows = sgRows();
