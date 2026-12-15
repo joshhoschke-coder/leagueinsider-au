@@ -142,8 +142,7 @@
       return {
         onSnapshot(cb) {
           const m = /^datasets\/(.+)$/.exec(path);
-          const meta = m && manifest.sets[m[1]];
-          const fire = () => { const d = meta ? { updated: meta.updated || null } : null; cb({ exists: !!d, data: () => d }); };
+          const fire = () => { const meta = m && manifest.sets[m[1]]; const d = meta ? { updated: meta.updated || null } : null; cb({ exists: !!d, data: () => d }); };
           if (manifest.ready) setTimeout(fire, 0); else readyCbs.push(fire);
           return () => {};
         },
