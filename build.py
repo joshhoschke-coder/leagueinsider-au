@@ -71,6 +71,16 @@ def main():
 </body>
 </html>
 '''
+    # stamp each local script and stylesheet with its content hash, so browsers fetch new code at once
+    import hashlib
+    def stamp(m):
+        attr, name = m.group(1), m.group(2)
+        p = os.path.join(OUT, name)
+        if not os.path.isfile(p):
+            return m.group(0)
+        h = hashlib.sha256(open(p, 'rb').read()).hexdigest()[:10]
+        return f'{attr}="{name}?v={h}"'
+    page = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))"', stamp, page)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
     open(os.path.join(OUT, 'CNAME'), 'w').write('leagueinsider.au\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')

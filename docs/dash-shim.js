@@ -47,7 +47,7 @@
     if (!meta) { store[id] = { status: 'missing', data: [] }; return; }
     store[id] = { status: 'loading', data: [] };
     try {
-      const r = await fetch(BASE + meta.file + (meta.v ? '?v=' + meta.v : ''), { cache: 'no-cache' });
+      const r = await fetch(BASE + meta.file + (meta.blob ? '?v=' + meta.blob.slice(0, 10) : ''), { cache: 'no-cache' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const t = await r.text();
       let data;
