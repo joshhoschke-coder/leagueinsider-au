@@ -1,0 +1,739 @@
+(function () {
+// ---------- shared helpers ----------
+const SYD = 'Australia/Sydney';
+const fmtDay = new Intl.DateTimeFormat('en-AU', { timeZone: SYD, weekday: 'short', day: 'numeric', month: 'short' });
+const fmtTime = new Intl.DateTimeFormat('en-AU', { timeZone: SYD, hour: 'numeric', minute: '2-digit', hour12: true });
+const CLUB = { Broncos: '#8A1538', Raiders: '#8DC63F', Bulldogs: '#1D6FD1', Sharks: '#00A9D8', Dolphins: '#E3262E', Titans: '#2BA8E0', 'Sea Eagles': '#8E1F4F', Storm: '#7B3FB5', Knights: '#1F5FB8', Cowboys: '#F2C230', Eels: '#FFD200', Panthers: '#E3197E', Rabbitohs: '#00A651', Dragons: '#E2231A', Roosters: '#D71920', Warriors: '#9BA3AD', 'Wests Tigers': '#F57921', Bears: '#FF1E1E', Chiefs: '#CF2E2E' };
+window.NRL_CLUB = CLUB; // one set of club colours for every tab
+function text(el, v) { el.textContent = (v == null || v === '') ? '—' : String(v); }
+function signed(n) { n = +n; return (n > 0 ? '+' : '') + n; }
+function mk(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function clubDot(c) { const i = mk('i', 'nrl-cdot'); i.style.background = CLUB[c] || 'var(--nrl-muted)'; return i; }
+function dotCell(td, c) { if (td && CLUB[c]) td.prepend(clubDot(c)); }
+window.nrlUI = window.nrlUI || { league: 'nrl', section: 'home' };
+
+// ---------- draws (NRL full draw, NRLW announced fixtures) ----------
+dash.calc('draw_summary', {
+  title: '2027 draw summary',
+  description: 'Number of rounds, games and clubs in the 2027 NRL draw.',
+  inputs: ['draw_2027'],
+  fn: (draw) => [{
+    rounds: new Set(draw.map(r => r.round)).size,
+    games: draw.length,
+    teams: new Set(draw.flatMap(r => [r.home, r.away])).size
+  }]
+});
+
+function drawRows(id) {
+  const d = dash.data(id);
+  if (d.status !== 'ok' || !d.data.length) return null;
+  return d.data.map(r => ({ ...r, round: +r.round, t: r.kickoff_utc ? Date.parse(r.kickoff_utc) : NaN, tbc: r.time_tbc === 'yes' }));
+}
+function nextGames(id) {
+  const all = drawRows(id);
+  if (!all) return null;
+  const now = Date.now();
+  const up = all.filter(g => !isNaN(g.t) && g.t > now).sort((a, b) => a.t - b.t);
+  if (!up.length) return null;
+  return { target: up[0].t, games: up.filter(g => g.t === up[0].t) };
+}
+function countdown(p, id) {
+  const units = { d: [86400000, Infinity], h: [3600000, 24], m: [60000, 60], s: [1000, 60] };
+  Object.entries(units).forEach(([u, [size, mod]]) => {
+    dash.draw(p + 'cd-' + u, {
+      mount: (el) => {
+        const tick = () => {
+          const n = nextGames(id);
+          if (!n) { el.textContent = '—'; return; }
+          let v = Math.floor(Math.max(0, n.target - Date.now()) / size);
+          if (mod !== Infinity) v = v % mod;
+          el.textContent = mod === Infinity ? String(v) : String(v).padStart(2, '0');
+        };
+        tick();
+        return { tick, timer: setInterval(tick, 1000) };
+      },
+      update: (el, made) => made.tick(),
+      unmount: (el, made) => clearInterval(made.timer)
+    });
+  });
+  dash.draw(p + 'next-match', el => { const n = nextGames(id); el.textContent = n ? n.games.map(g => g.home + ' v ' + g.away).join(' & ') : '—'; });
+  dash.draw(p + 'next-round', el => { const n = nextGames(id); el.textContent = n ? 'Round ' + n.games[0].round : '—'; });
+  dash.draw(p + 'next-when', el => {
+    const n = nextGames(id);
+    if (!n) { el.textContent = '—'; return; }
+    const g = n.games[0], day = fmtDay.format(new Date(g.t));
+    el.textContent = g.tbc ? day + ', time TBC' : day + ', ' + fmtTime.format(new Date(g.t));
+  });
+  dash.draw(p + 'next-venue', el => { const n = nextGames(id); el.textContent = n ? n.games[0].venue : '—'; });
+}
+countdown('', 'draw_2027');
+
+function fixtureCard(g, timeOnly) {
+  const card = mk('div', 'nrl-fx');
+  card.append(mk('div', 'nrl-fx-k', 'Round ' + g.round));
+  card.append(mk('div', 'nrl-fx-d', timeOnly ? (isNaN(g.t) || g.tbc ? 'Time TBC' : fmtTime.format(new Date(g.t))) : isNaN(g.t) ? 'Date TBC' : fmtDay.format(new Date(g.t)) + ', ' + (g.tbc ? 'time TBC' : fmtTime.format(new Date(g.t)))));
+  [g.home, g.away].filter(Boolean).forEach(t => {
+    const row = mk('div', 'nrl-fx-t');
+    const bar = mk('i'); bar.style.background = CLUB[t] || 'var(--nrl-accent)';
+    row.append(bar, mk('span', null, t)); card.append(row);
+  });
+  card.append(mk('div', 'nrl-fx-v', g.venue));
+  return card;
+}
+dash.draw('strip', el => {
+  el.replaceChildren();
+  const all = drawRows('draw_2027');
+  if (!all) { el.textContent = dash.data('draw_2027').status === 'error' ? 'Could not load fixtures.' : '—'; return; }
+  const now = Date.now();
+  const up = all.filter(g => g.t > now).sort((a, b) => a.t - b.t);
+  if (!up.length) { el.textContent = 'No upcoming games in the draw.'; return; }
+  // one column per day across the page, that day's games stacked underneath in kick-off order
+  const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: SYD, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const fmtWeekday = new Intl.DateTimeFormat('en-AU', { timeZone: SYD, weekday: 'long' });
+  const fmtDate = new Intl.DateTimeFormat('en-AU', { timeZone: SYD, day: 'numeric', month: 'short' });
+  const games = up.filter(g => g.round === up[0].round);
+  d3.groups(games, g => dayKey.format(new Date(g.t))).sort((a, b) => a[0].localeCompare(b[0])).forEach(([, list]) => {
+    const col = mk('div', 'nrl-day'), d = new Date(list[0].t);
+    const head = mk('div', 'nrl-day-head');
+    head.append(mk('b', null, fmtWeekday.format(d)), mk('span', null, fmtDate.format(d) + ' · ' + list.length + (list.length === 1 ? ' game' : ' games')));
+    const stack = mk('div', 'nrl-day-games');
+    list.sort((a, b) => a.t - b.t).forEach(g => stack.append(fixtureCard(g, true)));
+    col.append(head, stack); el.append(col);
+  });
+});
+dash.draw('w-strip', el => {
+  el.replaceChildren();
+  const all = drawRows('w_draw_2027');
+  if (!all) { el.textContent = dash.data('w_draw_2027').status === 'error' ? 'Could not load fixtures.' : '—'; return; }
+  all.filter(g => g.away).sort((a, b) => a.round - b.round || (a.t || 0) - (b.t || 0)).forEach(g => el.append(fixtureCard(g)));
+});
+dash.draw('w-draw-rows', tb => {
+  tb.replaceChildren();
+  const all = drawRows('w_draw_2027');
+  if (!all) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'muted'; td.textContent = dash.data('w_draw_2027').status === 'error' ? 'Could not load the NRLW fixtures.' : '—'; return; }
+  all.sort((a, b) => a.round - b.round || (a.t || 0) - (b.t || 0)).forEach(g => {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(g.id);
+    [[String(g.round), 'n muted'], [isNaN(g.t) ? 'TBC' : fmtDay.format(new Date(g.t)), ''], [g.home, 'win'], [g.away || '', ''], [g.venue, 'muted'], [g.note || '', 'muted']]
+      .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
+  });
+});
+
+// NRL draw browser
+window.nrlState = window.nrlState || { round: null, team: '' };
+function nrlCurrentRound(all) {
+  if (window.nrlState.round != null) return window.nrlState.round;
+  const now = Date.now();
+  const up = all.filter(g => g.t > now).sort((a, b) => a.t - b.t);
+  return up.length ? up[0].round : d3.max(all, g => g.round);
+}
+function nrlButtons() {
+  const all = drawRows('draw_2027');
+  const r = all ? nrlCurrentRound(all) : null, maxR = all ? d3.max(all, g => g.round) : 0;
+  const off = !all || !!window.nrlState.team;
+  document.querySelectorAll('#round-prev').forEach(b => { b.disabled = off || r <= 1; });
+  document.querySelectorAll('#round-next').forEach(b => { b.disabled = off || r >= maxR; });
+}
+function nrlRedraw() { ['round-select', 'team-select', 'round-heading', 'draw-rows'].forEach(n => dash.draw(n)); nrlButtons(); }
+document.querySelectorAll('#round-prev').forEach(b => b.addEventListener('click', () => {
+  const all = drawRows('draw_2027'); if (!all) return;
+  window.nrlState.round = Math.max(1, nrlCurrentRound(all) - 1); nrlRedraw();
+}));
+document.querySelectorAll('#round-next').forEach(b => b.addEventListener('click', () => {
+  const all = drawRows('draw_2027'); if (!all) return;
+  window.nrlState.round = Math.min(d3.max(all, g => g.round), nrlCurrentRound(all) + 1); nrlRedraw();
+}));
+dash.onData(() => nrlButtons());
+dash.draw('round-select', sel => {
+  const all = drawRows('draw_2027');
+  const rounds = all ? [...new Set(all.map(g => g.round))].sort((a, b) => a - b) : [];
+  sel.replaceChildren(...rounds.map(r => new Option('Round ' + r + (r === 11 ? ' (Magic Round)' : ''), String(r))));
+  if (all) sel.value = String(nrlCurrentRound(all));
+  sel.disabled = !all || !!window.nrlState.team;
+  sel.onchange = () => { window.nrlState.round = +sel.value; nrlRedraw(); };
+});
+dash.draw('team-select', sel => {
+  const all = drawRows('draw_2027');
+  const teams = all ? [...new Set(all.flatMap(g => [g.home, g.away]))].sort() : [];
+  sel.replaceChildren(new Option('All teams', ''), ...teams.map(t => new Option(t + ' (full season)', t)));
+  sel.value = window.nrlState.team;
+  sel.onchange = () => { window.nrlState.team = sel.value; nrlRedraw(); };
+});
+dash.draw('round-heading', el => {
+  const all = drawRows('draw_2027');
+  if (!all) { el.textContent = '—'; return; }
+  const team = window.nrlState.team;
+  if (team) { el.textContent = team + ' · all ' + all.filter(g => g.home === team || g.away === team).length + ' games'; return; }
+  const r = nrlCurrentRound(all), games = all.filter(g => g.round === r);
+  el.textContent = 'Round ' + r + (r === 11 ? ' · Magic Round' : '') + ' · ' + fmtDay.format(new Date(d3.min(games, g => g.t))) + ' – ' + fmtDay.format(new Date(d3.max(games, g => g.t))) + ' · ' + games.length + ' games';
+});
+dash.draw('draw-rows', tb => {
+  tb.replaceChildren();
+  const all = drawRows('draw_2027');
+  if (!all) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'muted'; td.textContent = dash.data('draw_2027').status === 'error' ? 'Could not load the 2027 draw.' : '—'; return; }
+  const team = window.nrlState.team, now = Date.now();
+  (team ? all.filter(g => g.home === team || g.away === team) : all.filter(g => g.round === nrlCurrentRound(all))).sort((a, b) => a.t - b.t).forEach(g => {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(g.id);
+    if (g.t < now) tr.className = 'past';
+    [[String(g.round), 'n muted'], [fmtDay.format(new Date(g.t)), ''], [g.tbc ? 'TBC' : fmtTime.format(new Date(g.t)), 'muted'],
+     [g.home, 'win' + (team === g.home ? ' hl' : '')], [g.away, team === g.away ? 'hl' : ''], [g.venue, 'muted']]
+      .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
+    dotCell(tr.cells[3], g.home); dotCell(tr.cells[4], g.away);
+  });
+});
+['rounds', 'games', 'teams'].forEach(f => dash.draw('sum-' + f, el => { const d = dash.data('draw_summary'); text(el, d.status === 'ok' && d.data ? d.data[0][f] : null); }));
+
+// ---------- 2027 ladder: worked out from the 2027 draw and its results ----------
+const LAD_PLACE = { Broncos: 'Brisbane', Raiders: 'Canberra', Bulldogs: 'Canterbury-Bankstown', Sharks: 'Cronulla-Sutherland', Dolphins: 'Redcliffe', Titans: 'Gold Coast', 'Sea Eagles': 'Manly-Warringah', Storm: 'Melbourne', Knights: 'Newcastle', Cowboys: 'North Queensland', Eels: 'Parramatta', Panthers: 'Penrith', Rabbitohs: 'South Sydney', Dragons: 'St George Illawarra', Roosters: 'Sydney', Warriors: 'New Zealand', 'Wests Tigers': 'Wests', Bears: 'Perth' };
+dash.calc('ladder_2027', {
+  title: '2027 NRL ladder',
+  description: 'Each club\'s 2027 record from the draw\'s results: 2 points a win, 1 a draw, 2 a bye (once every game in that round is played), sorted by points, then points difference, then points for. Games left, most points still possible, last five results and next game come from the same draw.',
+  inputs: ['results_2027'],
+  fn: (results) => {
+    const games = results.map(r => {
+      const played = r.home_score != null && r.home_score !== '' && r.away_score != null && r.away_score !== '';
+      return { ...r, round: +r.round, played, hs: played ? +r.home_score : null, as: played ? +r.away_score : null, t: Date.parse(r.kickoff_utc) };
+    }).sort((a, b) => a.t - b.t);
+    const clubs = [...new Set(games.flatMap(g => [g.home, g.away]))];
+    const L = {};
+    clubs.forEach(c => { L[c] = { club: c, p: 0, w: 0, d: 0, l: 0, b: 0, pf: 0, pa: 0, left: 0, byes_left: 0, form: [], next: null }; });
+    games.forEach(g => {
+      if (!g.played) {
+        [g.home, g.away].forEach(c => { L[c].left++; if (!L[c].next) L[c].next = g; });
+        return;
+      }
+      const sides = [[g.home, g.hs, g.as], [g.away, g.as, g.hs]];
+      sides.forEach(([c, f, a]) => {
+        const x = L[c]; x.p++; x.pf += f; x.pa += a;
+        if (f > a) { x.w++; x.form.push('W'); } else if (f < a) { x.l++; x.form.push('L'); } else { x.d++; x.form.push('D'); }
+      });
+    });
+    [...new Set(games.map(g => g.round))].forEach(r => {
+      const inRound = games.filter(g => g.round === r), on = new Set(inRound.flatMap(g => [g.home, g.away]));
+      const done = inRound.every(g => g.played);
+      clubs.filter(c => !on.has(c)).forEach(c => { if (done) L[c].b++; else L[c].byes_left++; });
+    });
+    const rows = Object.values(L).map(x => {
+      const pts = x.w * 2 + x.d + x.b * 2, n = x.next;
+      return {
+        club: x.club, p: x.p, w: x.w, d: x.d, l: x.l, b: x.b, pf: x.pf, pa: x.pa, diff: x.pf - x.pa, pts,
+        left: x.left, max: pts + 2 * (x.left + x.byes_left), form: x.form.slice(-5).join(''),
+        next_opp: n ? (n.home === x.club ? n.away : n.home) : '', next_home: n ? (n.home === x.club ? 'yes' : 'no') : '',
+        next_round: n ? n.round : '', next_kickoff: n ? n.kickoff_utc : '', next_venue: n ? n.venue : ''
+      };
+    });
+    rows.sort((a, b) => b.pts - a.pts || b.diff - a.diff || b.pf - a.pf || a.club.localeCompare(b.club));
+    rows.forEach((r, i) => { r.pos = i + 1; });
+    return rows;
+  }
+});
+dash.draw('lad27-sub', el => {
+  const d = dash.data('ladder_2027'), r = dash.data('results_2027');
+  if (d.status !== 'ok' || !d.data || r.status !== 'ok') { el.textContent = d.status === 'error' ? 'The ladder could not be loaded.' : '—'; return; }
+  const total = r.data.length, played = r.data.filter(g => g.home_score != null && g.home_score !== '').length;
+  if (!played) {
+    const first = r.data.map(g => Date.parse(g.kickoff_utc)).filter(t => !isNaN(t)).sort((a, b) => a - b)[0];
+    el.textContent = 'No games played yet: every club starts on zero.' + (first ? ' Round 1 kicks off on ' + fmtDay.format(new Date(first)) + '.' : '');
+    return;
+  }
+  el.textContent = 'After ' + played + ' of ' + total + ' regular-season games. ' + d.data[0].club + ' lead on ' + d.data[0].pts + ' points.';
+});
+dash.draw('lad27-rows', tb => {
+  tb.replaceChildren();
+  const d = dash.data('ladder_2027');
+  if (d.status !== 'ok' || !d.data) { const td = tb.insertRow().insertCell(); td.colSpan = 13; td.className = 'muted'; td.textContent = d.status === 'error' ? 'The ladder could not be loaded.' : '—'; return; }
+  const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
+  d.data.forEach((x, i) => {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(x.club);
+    tr.className = (i < 8 ? 'in' : '') + (i === 7 ? ' cut' : '');
+    const cell = (cls, txt) => { const td = tr.insertCell(); if (cls) td.className = cls; if (txt != null) td.textContent = txt; return td; };
+    cell('c pos', String(x.pos));
+    const club = cell('lclub'), btn = mk('button', null); btn.type = 'button';
+    const bar = mk('i'); bar.style.background = CLUB[x.club] || 'var(--nrl-muted)';
+    const nm = mk('span'); nm.append(mk('b', null, x.club), mk('small', null, LAD_PLACE[x.club] || ''));
+    btn.append(bar, nm);
+    btn.onclick = () => {
+      window.nrlSquad.club = x.club; if (typeof nrlTeamCollapse === 'function') nrlTeamCollapse();
+      document.querySelectorAll('#nav-teams').forEach(b => b.click());
+      if (typeof nrlTeamRedraw === 'function') nrlTeamRedraw();
+    };
+    club.append(btn);
+    cell('n', String(x.p)); cell('n', String(x.w)); cell('n hide-sm', String(x.d)); cell('n', String(x.l)); cell('n hide-sm', String(x.b));
+    cell('n hide-sm', String(x.pf)); cell('n hide-sm', String(x.pa));
+    cell('n diff ' + (x.diff > 0 ? 'up' : x.diff < 0 ? 'dn' : ''), x.p ? signed(x.diff) : '—');
+    const pts = cell('n pts'); pts.append(mk('b', null, String(x.pts)));
+    const form = cell('hide-sm form');
+    if (x.form) [...x.form].forEach(r => { const s = mk('span', 'fm-' + r, r); s.title = r === 'W' ? 'Won' : r === 'L' ? 'Lost' : 'Drawn'; form.append(s); });
+    else form.append(mk('span', 'muted', '—'));
+    const nx = cell('hide-sm nxt');
+    if (x.next_opp) {
+      const t = Date.parse(x.next_kickoff);
+      nx.append(mk('span', 'nxt-ha', x.next_home === 'yes' ? 'v' : '@'), clubDot(x.next_opp), mk('span', null, x.next_opp), mk('small', null, 'Rd ' + x.next_round + (isNaN(t) ? '' : ' · ' + fmtDay.format(new Date(t)))));
+    } else nx.textContent = '—';
+  });
+});
+
+// ---------- squads ----------
+window.nrlSquad = window.nrlSquad || { club: '' };
+function squadRows() { const d = dash.data('squads'); return d.status === 'ok' ? d.data : null; }
+function squadClub() {
+  const rows = squadRows(); if (!rows) return '';
+  const clubs = [...new Set(rows.map(r => r.club))].sort();
+  return clubs.includes(window.nrlSquad.club) ? window.nrlSquad.club : clubs[0];
+}
+dash.draw('squad-club', sel => {
+  const rows = squadRows();
+  const clubs = rows ? [...new Set(rows.map(r => r.club))].sort() : [];
+  sel.replaceChildren(...clubs.map(c => new Option(c, c)));
+  sel.value = squadClub();
+  sel.onchange = () => { window.nrlSquad.club = sel.value; ['squad-count', 'squad-head', 'squad-rows'].forEach(n => dash.draw(n)); };
+});
+dash.draw('squad-count', el => {
+  const rows = squadRows(); if (!rows) { el.textContent = '—'; return; }
+  const c = squadClub(), dev = window.nrlIsDevOnly || (r => !!r.contract_list), list = rows.filter(r => r.club === c && !dev(r));
+  el.textContent = list.length + ' players · ' + list.filter(r => r.new_for_2027 === 'yes').length + ' new for 2027';
+});
+dash.draw('squad-head', el => {
+  el.replaceChildren();
+  const c = squadClub(); if (!c) { el.textContent = '—'; return; }
+  const bar = mk('i'); bar.style.background = CLUB[c] || 'var(--nrl-accent)';
+  el.append(bar, mk('b', null, c));
+});
+dash.draw('squad-list', ul => {
+  ul.replaceChildren();
+  const rows = squadRows();
+  if (!rows) { ul.append(mk('li', 'nrl-player', dash.data('squads').status === 'error' ? 'Could not load the squads.' : '—')); return; }
+  const c = squadClub();
+  rows.filter(r => r.club === c).forEach(r => {
+    const li = mk('li', 'nrl-player');
+    if (r.new_for_2027 === 'yes') li.append(mk('span', 'nrl-new', 'New'));
+    li.append(mk('b', null, r.player));
+    if (r.from) li.append(mk('span', null, 'From ' + r.from));
+    ul.append(li);
+  });
+});
+
+// ---------- Teams tab: one button per club in its colour; picking one shows its squad ----------
+function teamInk(hex) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#FFFFFF';
+  const n = parseInt(m[1], 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return lum > 0.6 ? '#0A1A2F' : '#FFFFFF';
+}
+dash.draw('team-list', el => {
+  el.replaceChildren();
+  const rows = squadRows();
+  if (!rows) { el.textContent = dash.data('squads').status === 'error' ? 'Could not load the teams.' : '—'; return; }
+  const cur = squadClub();
+  [...new Set(rows.map(r => r.club))].sort().forEach(c => {
+    const b = mk('button', 'nrl-team', c); b.type = 'button';
+    const col = CLUB[c] || 'var(--nrl-muted)';
+    b.style.setProperty('--team', col); b.style.setProperty('--team-ink', teamInk(CLUB[c]));
+    b.setAttribute('aria-pressed', String(c === cur));
+    b.onclick = () => {
+      window.nrlSquad.club = c; nrlTeamCollapse();
+      nrlTeamRedraw();
+      const top = document.getElementById('team-banner'); if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    el.append(b);
+  });
+  // on a phone the clubs are one swipeable row: bring the chosen club into view
+  const on = el.querySelector('[aria-pressed="true"]');
+  if (on && el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, el.scrollLeft + on.getBoundingClientRect().left - el.getBoundingClientRect().left - 12);
+});
+
+// each list on the Teams tab shows its first five until its Show all button is pressed
+const TEAM_TOP = 5;
+window.nrlTeam = window.nrlTeam || { news: false, moves: false, squad: false, dev: false };
+window.nrlTeamShown = (key, list) => window.nrlTeam[key] ? list : list.slice(0, TEAM_TOP);
+function nrlTeamCollapse() { Object.keys(window.nrlTeam).forEach(k => { window.nrlTeam[k] = false; }); }
+function nrlTeamRedraw() {
+  ['team-list', 'team-banner', 'team-games', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
+  nrlTeamMore();
+}
+function nrlTeamNews() {
+  const d = dash.data('news'); if (d.status !== 'ok') return null;
+  const c = squadClub(); if (!c) return null;
+  const isW = (r) => r.league ? r.league === 'NRLW' : /NRLW|Women/i.test(r.headline || '');
+  return d.data.map(r => ({ ...r, teamList: (r.teams || '').split(';').map(t => t.trim()).filter(Boolean) }))
+    .filter(r => !isW(r) && r.teamList.includes(c))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id));
+}
+function nrlTeamMoves() {
+  const d = dash.data('signings'); if (d.status !== 'ok') return null;
+  const c = squadClub(); if (!c) return null;
+  return d.data.filter(r => r.from_club === c || r.to_club === c)
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.new === 'yes') - (a.new === 'yes') || b.id.localeCompare(a.id));
+}
+function nrlTeamSquadSize(dev) {
+  const rows = squadRows(); if (!rows) return 0;
+  const c = squadClub(), isDev = window.nrlIsDevOnly || (r => !!r.contract_list);
+  return rows.filter(r => r.club === c && isDev(r) === dev).length;
+}
+const TEAM_DRAWS = { news: ['team-news-list'], moves: ['team-moves-list'], squad: ['squad-rows'], dev: ['squad-dev-rows'] };
+function nrlTeamMore() {
+  const n = nrlTeamNews(), m = nrlTeamMoves();
+  const size = { news: n ? n.length : 0, moves: m ? m.length : 0, squad: nrlTeamSquadSize(false), dev: nrlTeamSquadSize(true) };
+  document.querySelectorAll('#teams [data-more]').forEach(b => {
+    const k = b.dataset.more, open = window.nrlTeam[k], many = size[k] > TEAM_TOP;
+    b.hidden = !many || (b.dataset.expand === 'yes' ? open : !open);
+  });
+}
+window.nrlTeamMore = nrlTeamMore;
+dash.onData(() => nrlTeamMore());
+document.querySelectorAll('#teams [data-more]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.more; window.nrlTeam[k] = b.dataset.expand === 'yes';
+  (TEAM_DRAWS[k] || []).forEach(n => dash.draw(n)); nrlTeamMore();
+}));
+dash.draw('team-banner', el => {
+  el.replaceChildren();
+  const c = squadClub(); if (!c) { el.textContent = '—'; return; }
+  el.style.setProperty('--team', CLUB[c] || 'var(--nrl-accent)');
+  el.append(mk('b', null, c));
+});
+dash.draw('team-games', ul => {
+  ul.replaceChildren();
+  const games = drawRows('draw_2027'), c = squadClub();
+  if (!games || !c) { ul.append(mk('li', 'nrl-tgame is-empty', dash.data('draw_2027').status === 'error' ? 'Could not load the draw.' : '—')); return; }
+  const now = Date.now() - 3 * 3600e3;
+  const next = games.filter(g => (g.home === c || g.away === c) && (isNaN(g.t) || g.t >= now))
+    .sort((a, b) => a.round - b.round || (a.t || 0) - (b.t || 0)).slice(0, 5);
+  if (!next.length) { ul.append(mk('li', 'nrl-tgame is-empty', 'No upcoming games in the draw for the ' + c + '.')); return; }
+  next.forEach(g => {
+    const home = g.home === c, opp = home ? g.away : g.home;
+    const li = mk('li', 'nrl-tgame'); li.dataset.key = encodeURIComponent(g.id);
+    const top = mk('div', 'nrl-tgame-top');
+    top.append(mk('span', 'nrl-tgame-rd', 'Round ' + g.round), mk('span', 'nrl-ha ' + (home ? 'is-home' : 'is-away'), home ? 'Home' : 'Away'));
+    const vs = mk('div', 'nrl-tgame-vs');
+    const bar = mk('i'); bar.style.background = CLUB[opp] || 'var(--nrl-muted)';
+    vs.append(mk('span', 'nrl-tgame-at', home ? 'vs' : '@'), bar, mk('b', null, opp));
+    const when = isNaN(g.t) ? 'Date TBC' : fmtDay.format(new Date(g.t)) + (g.tbc ? ' · time TBC' : ' · ' + fmtTime.format(new Date(g.t)));
+    li.append(top, vs, mk('div', 'nrl-tgame-when', when));
+    if (g.venue) li.append(mk('div', 'nrl-tgame-venue', g.venue));
+    ul.append(li);
+  });
+});
+dash.draw('team-news-count', el => { const f = nrlTeamNews(); el.textContent = f ? f.length + (f.length === 1 ? ' story' : ' stories') : '—'; });
+dash.draw('team-news-list', ul => {
+  ul.replaceChildren();
+  const f = nrlTeamNews();
+  if (!f) { ul.append(mk('li', 'nrl-story', dash.data('news').status === 'error' ? 'Could not load the news.' : '—')); return; }
+  if (!f.length) { ul.append(mk('li', 'nrl-story', 'No recent stories about the ' + squadClub() + ' yet.')); return; }
+  window.nrlTeamShown('news', f).forEach(r => ul.append(nrlNewsItem(r)));
+});
+dash.draw('team-moves-count', el => { const f = nrlTeamMoves(); el.textContent = f ? f.length + (f.length === 1 ? ' move' : ' moves') : '—'; });
+dash.draw('team-moves-list', ul => {
+  ul.replaceChildren();
+  const f = nrlTeamMoves();
+  if (!f) { ul.append(mk('li', 'nrl-move', dash.data('signings').status === 'error' ? 'Could not load the signings.' : '—')); return; }
+  if (!f.length) { ul.append(mk('li', 'nrl-move', 'No moves for the ' + squadClub() + ' yet.')); return; }
+  window.nrlTeamShown('moves', f).forEach(r => { if (window.nrlMoveItem) ul.append(window.nrlMoveItem(r)); });
+});
+
+// ---------- Teams tab: the club's casualty ward and judiciary record ----------
+dash.calc('inj_by_club', {
+  title: 'Casualty ward by club',
+  description: "Players on NRL.com's casualty ward for each club with at least one.",
+  inputs: ['injuries'],
+  fn: (injuries) => [...new Set(injuries.map(r => r.club))].map(club => ({ club, players: injuries.filter(r => r.club === club).length }))
+});
+const whereEnc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+// one club's figure from a by-club source, marked to its row; a club with no row shows 0
+function teamFigure(el, id, field, fmt) {
+  el.replaceChildren();
+  const d = dash.data(id), c = squadClub();
+  if (d.status !== 'ok' || !d.data || !c) { el.textContent = '—'; return; }
+  const row = d.data.find(r => r.club === c);
+  if (!row) { el.textContent = fmt ? fmt(0) : '0'; return; }
+  const s = mk('span', null, fmt ? fmt(row[field]) : String(row[field]));
+  s.dataset.source = id; s.dataset.field = field; s.dataset.where = 'club=' + whereEnc(c);
+  el.append(s);
+}
+dash.draw('team-inj-count', el => teamFigure(el, 'inj_by_club', 'players'));
+dash.draw('team-jud-charges', el => teamFigure(el, 'jud_by_club', 'charges'));
+dash.draw('team-jud-suspensions', el => teamFigure(el, 'jud_by_club', 'suspensions'));
+dash.draw('team-jud-games', el => teamFigure(el, 'jud_by_club', 'games'));
+dash.draw('team-jud-fines', el => teamFigure(el, 'jud_by_club', 'fines', v => '$' + d3.format(',')(+v || 0)));
+dash.draw('team-inj-list', ul => {
+  ul.replaceChildren();
+  const d = dash.data('injuries'), c = squadClub();
+  if (d.status !== 'ok' || !c) { ul.append(mk('li', 'is-empty', d.status === 'error' ? 'Could not load the casualty ward.' : '—')); return; }
+  const list = d.data.filter(r => r.club === c);
+  if (!list.length) { ul.append(mk('li', 'is-empty', 'No reported injuries for the ' + c + '.')); return; }
+  list.forEach(r => { const li = mk('li'); li.dataset.key = encodeURIComponent(r.id); li.append(mk('b', null, r.player), mk('span', null, r.injury + ' · ' + r.expected_return)); ul.append(li); });
+});
+dash.draw('team-jud-rows', tb => {
+  tb.replaceChildren();
+  const d = dash.data('judiciary'), c = squadClub();
+  const note = (t) => { const td = tb.insertRow().insertCell(); td.colSpan = 4; td.className = 'muted'; td.textContent = t; };
+  if (d.status !== 'ok' || !c) { note(d.status === 'error' ? 'Could not load the judiciary report.' : '—'); return; }
+  const list = d.data.filter(r => r.club === c);
+  if (!list.length) { note('No charges for the ' + c + ' in 2026.'); return; }
+  list.forEach(r => {
+    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.id);
+    [[r.player, 'win'], [r.stage, 'muted'], [r.offence, ''], [r.penalty, r.outcome === 'Suspension' ? 'neg' : r.outcome === 'Warning' ? 'muted' : '']]
+      .forEach(([v, cls]) => { const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls; });
+  });
+});
+
+// ---------- previous seasons (NRL and NRLW) ----------
+function seasonModule(cfg) {
+  const p = cfg.p;
+  const season = () => String(dash.params()[cfg.param] || cfg.def);
+  dash.calc(cfg.view, {
+    title: cfg.title,
+    description: cfg.description,
+    inputs: [cfg.ladder, cfg.finals, cfg.awards],
+    fn: (ladder, finals, awards) => {
+      const s = String(dash.params()[cfg.param] || cfg.def);
+      const lad = ladder.filter(r => String(r.season) === s).sort((a, b) => +a.pos - +b.pos);
+      const gf = finals.find(r => String(r.season) === s && r.id === 'GF') || {};
+      const aw = (name) => awards.find(r => String(r.season) === s && r.award === name) || {};
+      const first = lad[0] || {}, last = lad[lad.length - 1] || {};
+      const m = aw(cfg.medal);
+      return [{
+        season: s, premier: gf.winner || null, runner_up: gf.loser || null, gf_w: gf.winner_score || null, gf_l: gf.loser_score || null, gf_venue: gf.venue || null,
+        minor: first.team || null, minor_pts: first.pts || null, minor_pd: first.pd || null,
+        dally: aw('Dally M Medal').winner || null, dally_club: aw('Dally M Medal').club || null,
+        medal: m.winner || null, medal_note: [m.club, m.detail].filter(Boolean).join(' · ') || null,
+        spoon: last.team || null, spoon_won: last.won || null, spoon_played: last.played || null
+      }];
+    }
+  });
+  const sv = (f) => { const d = dash.data(cfg.view); return d.status === 'ok' && d.data && d.data[0] ? d.data[0][f] : null; };
+  [['yr-title', 'season'], ['premier', 'premier'], ['runnerup', 'runner_up'], ['gfw', 'gf_w'], ['gfl', 'gf_l'], ['gfv', 'gf_venue'],
+   ['t-premier', 'premier'], ['t-minor', 'minor'], ['t-minor-pts', 'minor_pts'], ['t-dallym', 'dally'], ['t-dallym-club', 'dally_club'],
+   ['t-medal', 'medal'], ['t-medal-note', 'medal_note'], ['t-spoon', 'spoon'], ['t-spoon-w', 'spoon_won'], ['t-spoon-p', 'spoon_played']
+  ].forEach(([name, f]) => dash.draw(p + name, el => text(el, sv(f))));
+  dash.draw(p + 't-minor-pd', el => { const v = sv('minor_pd'); text(el, v == null ? null : signed(v)); });
+
+  dash.draw(p + 'year-chips', el => {
+    const d = dash.data(cfg.ladder);
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const cur = season();
+    [...new Set(d.data.map(r => String(r.season)))].sort((a, b) => b - a).forEach(y => {
+      const b = mk('button', 'nrl-chipbtn', y); b.type = 'button';
+      b.setAttribute('aria-pressed', String(y === cur));
+      b.onclick = () => dash.setParams({ [cfg.param]: y });
+      el.append(b);
+    });
+  });
+  const rowsFor = (id) => {
+    const d = dash.data(id);
+    if (d.status !== 'ok') return { status: d.status, rows: null };
+    const s = season();
+    return { status: 'ok', rows: d.data.filter(r => String(r.season) === s) };
+  };
+  dash.draw(p + 'ladder-chart', el => {
+    const d = rowsFor(cfg.ladder), f = rowsFor(cfg.finals);
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'The ladder could not be loaded.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.rows.map(r => ({ ...r, pos: +r.pos, pts: +r.pts, pd: +r.pd, won: +r.won, lost: +r.lost, drawn: +r.drawn })).sort((a, b) => a.pos - b.pos);
+    const finalists = new Set((f.rows || []).flatMap(r => [r.winner, r.loser]));
+    const cut = finalists.size || 8;
+    const W = Math.max(280, el.clientWidth), rowH = 24, top = 4;
+    const H = rows.length * rowH + top + 4;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Competition points by team, ' + season() + ' final ladder');
+    const labels = svg.append('g');
+    labels.selectAll('text').data(rows).join('text').attr('y', (r, i) => top + i * rowH + rowH / 2).attr('dy', '0.35em').text(r => r.pos + '. ' + r.team);
+    let left = 0; labels.selectAll('text').each(function () { left = Math.max(left, this.getComputedTextLength()); });
+    left += 10;
+    labels.selectAll('text').attr('x', left - 8).attr('text-anchor', 'end');
+    const right = 34;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, r => r.pts) || 1]).range([left, W - right]);
+    const tip = d3.select(el).append('div').attr('class', 'nrl-tip').style('display', 'none');
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', left).attr('y', (r, i) => top + i * rowH + 4).attr('height', rowH - 8)
+      .attr('width', r => Math.max(0, x(r.pts) - left)).attr('rx', 2)
+      .style('fill', r => CLUB[r.team] || 'var(--nrl-accent)').style('fill-opacity', r => r.pos <= cut ? 1 : 0.35)
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.style('display', null).text(`${r.team}: ${r.pts} pts · ${r.won}–${r.drawn ? r.drawn + '–' : ''}${r.lost} · PD ${signed(r.pd)}`);
+        const [mx, my] = d3.pointer(ev, el);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, mx + 12), el.clientWidth - tw) + 'px').style('top', (my + 12) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'val')
+      .attr('x', r => x(r.pts) + 4).attr('y', (r, i) => top + i * rowH + rowH / 2).attr('dy', '0.35em').text(r => r.pts);
+    if (cut < rows.length) svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', top + cut * rowH).attr('y2', top + cut * rowH)
+      .style('stroke', 'var(--nrl-muted)').style('stroke-dasharray', '3 3');
+  });
+  const rowsInto = (tbody, id, keys, cols, decorate) => {
+    const d = rowsFor(id);
+    tbody.replaceChildren();
+    if (d.status !== 'ok') {
+      const td = tbody.insertRow().insertCell(); td.colSpan = cols.length; td.className = 'muted';
+      td.textContent = d.status === 'error' ? 'Could not load this table.' : '—';
+      return;
+    }
+    d.rows.forEach((r, i) => {
+      const tr = tbody.insertRow();
+      tr.dataset.key = keys.map(k => encodeURIComponent(r[k])).join(',');
+      cols.forEach(c => { const td = tr.insertCell(); td.textContent = r[c.f] == null ? '' : r[c.f]; if (c.cls) td.className = c.cls; });
+      if (decorate) decorate(tr, r, i);
+    });
+  };
+  dash.draw(p + 'ladder-rows', tb => {
+    const f = rowsFor(cfg.finals);
+    const cut = new Set((f.rows || []).flatMap(r => [r.winner, r.loser])).size || 8;
+    rowsInto(tb, cfg.ladder, ['season', 'team'], [
+      { f: 'pos', cls: 'n' }, { f: 'team', cls: 'win' }, { f: 'played', cls: 'n' }, { f: 'won', cls: 'n' }, { f: 'drawn', cls: 'n' }, { f: 'lost', cls: 'n' },
+      { f: 'pd', cls: 'n' }, { f: 'pts', cls: 'n' }, { f: 'finish', cls: 'muted' }
+    ], (tr, r) => {
+      const pd = tr.cells[6]; pd.textContent = signed(r.pd); pd.classList.add(+r.pd >= 0 ? 'pos' : 'neg');
+      if (+r.pos === cut) tr.className = 'cut';
+      dotCell(tr.cells[1], r.team);
+    });
+  });
+  dash.draw(p + 'finals-rows', tb => rowsInto(tb, cfg.finals, ['season', 'id'], [
+    { f: 'stage', cls: 'muted' }, { f: 'winner', cls: 'win' }, { f: 'winner_score', cls: 'n win' }, { f: 'loser_score', cls: 'n' }, { f: 'loser' }, { f: 'venue', cls: 'muted' }
+  ], (tr, r) => { dotCell(tr.cells[1], r.winner); dotCell(tr.cells[4], r.loser); }));
+  dash.draw(p + 'award-rows', tb => rowsInto(tb, cfg.awards, ['season', 'award'], [
+    { f: 'award', cls: 'muted' }, { f: 'winner', cls: 'win' }, { f: 'club' }, { f: 'detail', cls: 'muted' }
+  ], (tr, r) => dotCell(tr.cells[2], r.club)));
+}
+seasonModule({ p: '', ladder: 'ladder', finals: 'finals', awards: 'awards', view: 'season_view', param: 'season', def: '2026', medal: 'Clive Churchill Medal',
+  title: 'Chosen NRL season summary', description: 'Premier, runner-up, grand final, minor premier, Dally M, Clive Churchill and wooden spoon for the NRL season picked under Previous years.' });
+
+// ---------- news ----------
+window.nrlNews = window.nrlNews || { team: '', limit: 10 };
+function nrlNewsRows() {
+  const d = dash.data('news');
+  if (d.status !== 'ok') return null;
+  let rows = d.data.map(r => ({ ...r, teamList: (r.teams || '').split(';').map(t => t.trim()).filter(Boolean) }));
+  const isW = (r) => r.league ? r.league === 'NRLW' : /NRLW|Women/i.test(r.headline || '');
+  rows = rows.filter(r => window.nrlUI.league === 'nrlw' ? isW(r) : !isW(r));
+  return rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id));
+}
+function nrlNewsFiltered() {
+  const all = nrlNewsRows();
+  if (!all) return null;
+  const t = window.nrlNews.team;
+  return t ? all.filter(r => r.teamList.includes(t)) : all;
+}
+function nrlNewsMore() {
+  const f = nrlNewsFiltered();
+  document.querySelectorAll('#news-more').forEach(b => { b.hidden = !f || f.length <= window.nrlNews.limit; });
+}
+document.querySelectorAll('#news-more').forEach(b => b.addEventListener('click', () => { window.nrlNews.limit += 10; dash.draw('news-list'); nrlNewsMore(); }));
+dash.onData(() => nrlNewsMore());
+dash.draw('news-team', sel => {
+  const all = nrlNewsRows();
+  const counts = {};
+  (all || []).forEach(r => r.teamList.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+  sel.replaceChildren(new Option((window.nrlUI.league === 'nrlw' ? 'All NRLW news' : 'All NRL news') + (all ? ' (' + all.length + ')' : ''), ''),
+    ...Object.keys(CLUB).sort().map(c => new Option(c + ' (' + (counts[c] || 0) + ')', c)));
+  sel.value = window.nrlNews.team;
+  sel.onchange = () => { window.nrlNews.team = sel.value; window.nrlNews.limit = 10; ['news-list', 'news-count'].forEach(n => dash.draw(n)); nrlNewsMore(); };
+});
+dash.draw('news-league', el => { el.textContent = window.nrlUI.league === 'nrlw' ? 'NRLW' : 'NRL'; });
+dash.draw('news-count', el => { const f = nrlNewsFiltered(); el.textContent = f ? f.length + (f.length === 1 ? ' story' : ' stories') : '—'; });
+const fmtNewsDay = d3.utcFormat('%a %-d %b');
+function nrlNewsItem(r) {
+  const li = mk('li', 'nrl-story');
+  const meta = mk('div', 'nrl-story-meta');
+  meta.append(mk('span', 'nrl-src ' + (r.source === 'NRL.com' ? 'is-nrl' : 'is-code'), r.source));
+  const t = Date.parse((r.date || '') + 'T00:00:00Z');
+  meta.append(mk('span', null, isNaN(t) ? '' : (r.date_exact === 'yes' ? '' : 'Seen ') + fmtNewsDay(new Date(t))));
+  const hd = mk('details', 'nrl-story-more');
+  const sm = mk('summary'); sm.append(mk('span', 'hd', r.headline)); hd.append(sm);
+  const body = mk('div', 'nrl-story-body');
+  if (r.summary) body.append(mk('p', 'nrl-story-sum', r.summary));
+  if (/^https:\/\//.test(r.url || '')) { const a = mk('a', 'nrl-story-link', 'Read the full story on ' + (r.source || 'the source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; body.append(a); }
+  hd.append(body);
+  const chips = mk('div', 'nrl-chips');
+  (r.teamList.length ? r.teamList : ['General']).forEach(tm => {
+    const c = mk('span', 'nrl-chip'); const dot = mk('i'); dot.style.background = CLUB[tm] || 'var(--nrl-muted)';
+    c.append(dot, mk('span', null, tm)); chips.append(c);
+  });
+  const foot = mk('div', 'nrl-story-foot');
+  const ig = mk('button', 'nrl-ig-btn'); ig.type = 'button';
+  ig.setAttribute('aria-label', 'Make an Instagram story graphic for: ' + (r.headline || 'this story'));
+  const igIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); igIcon.setAttribute('viewBox', '0 0 24 24'); igIcon.setAttribute('aria-hidden', 'true');
+  igIcon.innerHTML = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/>';
+  ig.append(igIcon, mk('span', null, 'Story graphic'));
+  const panel = mk('div', 'nrl-ig-panel'); panel.hidden = true;
+  ig.addEventListener('click', () => {
+    if (!panel.hidden) { panel.hidden = true; panel.replaceChildren(); return; }
+    panel.hidden = false;
+    if (window.nrlStoryGraphic) window.nrlStoryGraphic(r, panel);
+  });
+  foot.append(chips, ig);
+  li.append(meta, hd, foot, panel);
+  return li;
+}
+dash.draw('news-list', ul => {
+  ul.replaceChildren();
+  const f = nrlNewsFiltered();
+  if (!f) { ul.append(mk('li', 'nrl-story', dash.data('news').status === 'error' ? 'Could not load the news.' : '—')); return; }
+  if (!f.length) { ul.append(mk('li', 'nrl-story', window.nrlNews.team ? 'No recent stories about the ' + window.nrlNews.team + ' yet.' : 'No recent stories yet.')); return; }
+  f.slice(0, window.nrlNews.limit).forEach(r => ul.append(nrlNewsItem(r)));
+});
+
+// ---------- navigation: league switch + bottom menu ----------
+function paneId(section, league) {
+  if (section === 'home' || section === 'news-pane' || section === 'teams') return section;
+  return (league === 'nrlw' ? 'w-' : '') + section;
+}
+function nrlShow(push) {
+  const { section, league } = window.nrlUI;
+  const id = paneId(section, league);
+  document.querySelectorAll('.nrl-pane').forEach(p => { p.hidden = p.id !== id; });
+  document.querySelectorAll('.nrl-nav').forEach(t => { t.setAttribute('aria-selected', String(t.dataset.tab === section)); });
+  document.querySelectorAll('.nrl-lg').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.league === league)); });
+  if (push) dash.setLink(id);
+}
+document.querySelectorAll('.nrl-nav').forEach(t => t.addEventListener('click', () => {
+  window.nrlUI.section = t.dataset.tab;
+  nrlShow(true); window.scrollTo({ top: 0 });
+}));
+document.querySelectorAll('.nrl-lg').forEach(b => b.addEventListener('click', () => {
+  window.nrlUI.league = b.dataset.league; window.nrlNews.team = ''; window.nrlNews.limit = 10;
+  nrlShow(true); ['news-league', 'news-team', 'news-count', 'news-list'].forEach(n => dash.draw(n)); nrlNewsMore();
+}));
+(function () {
+  const h = (location.hash || '').slice(1);
+  const known = ['home', 'current', 'season26', 'ladder27', 'squads', 'previous', 'news-pane', 'teams', 'market', 'teamnews', 'w-current', 'w-squads', 'w-previous'];
+  if (known.includes(h)) {
+    window.nrlUI.league = 'nrl';
+    const s = h.replace(/^w-/, '');
+    window.nrlUI.section = s === 'squads' ? 'teams' : (s === 'market' || s === 'teamnews') ? 'news-pane' : s;
+  }
+  nrlShow(false);
+})();
+window.addEventListener('beforeprint', () => { document.querySelectorAll('.nrl-pane').forEach(p => { p.hidden = false; }); });
+window.addEventListener('afterprint', () => nrlShow(false));
+
+// ---------- home page: five newest NRL stories ----------
+dash.draw('home-news', ul => {
+  ul.replaceChildren();
+  const d = dash.data('news');
+  if (d.status !== 'ok') { ul.append(mk('li', 'nrl-story', d.status === 'error' ? 'Could not load the news.' : '—')); return; }
+  const rows = d.data.filter(r => (r.league || 'NRL') === 'NRL')
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id)).slice(0, 5);
+  if (!rows.length) { ul.append(mk('li', 'nrl-story', 'No recent stories yet.')); return; }
+  rows.forEach(r => {
+    const li = mk('li', 'nrl-story');
+    const meta = mk('div', 'nrl-story-meta');
+    meta.append(mk('span', 'nrl-src ' + (r.source === 'NRL.com' ? 'is-nrl' : 'is-code'), r.source));
+    const t = Date.parse((r.date || '') + 'T00:00:00Z');
+    meta.append(mk('span', null, isNaN(t) ? '' : (r.date_exact === 'yes' ? '' : 'Seen ') + fmtNewsDay(new Date(t))));
+    const hd = mk('details', 'nrl-story-more');
+    const sm = mk('summary'); sm.append(mk('span', 'hd', r.headline)); hd.append(sm);
+    const body = mk('div', 'nrl-story-body');
+    if (r.summary) body.append(mk('p', 'nrl-story-sum', r.summary));
+    if (/^https:\/\//.test(r.url || '')) { const a = mk('a', 'nrl-story-link', 'Read the full story on ' + (r.source || 'the source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; body.append(a); }
+    hd.append(body);
+    const chips = mk('div', 'nrl-chips');
+    (r.teams || '').split(';').map(s => s.trim()).filter(Boolean).forEach(tm => {
+      const c = mk('span', 'nrl-chip'); const dot = mk('i'); dot.style.background = CLUB[tm] || 'var(--nrl-muted)';
+      c.append(dot, mk('span', null, tm)); chips.append(c);
+    });
+    li.append(meta, hd, chips); ul.append(li);
+  });
+});
+document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('click', () => {
+  const nav = document.getElementById('nav-news'); if (nav) nav.click();
+}));
+
+})();

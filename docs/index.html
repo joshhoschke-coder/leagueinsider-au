@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>League Insider AU · NRL draw, ladder, news &amp; signings</title>
+<meta name="description" content="League Insider AU: the 2027 NRL draw, ladder, team news, signings tracker, squads, judiciary and casualty ward, plus previous seasons.">
+<meta name="theme-color" content="#0A1A2F">
+<meta property="og:title" content="League Insider AU">
+<meta property="og:description" content="NRL stats, previews and form: draw, ladder, news, signings and squads.">
+<meta property="og:url" content="https://leagueinsider.au/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 156'%3E%3Cpath d='M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z' fill='%2312804A' stroke='%23F5B800' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="dash-shim.js" data-base="data/"></script>
+</head>
+<body>
+<div id="dash-root">
+<link rel="stylesheet" href="style.css">
+<style>
+.nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
+.nrl-bottomnav{grid-template-columns:repeat(7,1fr)}
+.nrl-reset svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<div class="nrl">
+  <header id="top" class="nrl-bar">
+    <div class="nrl-mark" aria-hidden="true"><svg viewBox="0 0 132 156"><path d="M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z" fill="#12804A" stroke="#F5B800" stroke-width="7"></path><rect x="36" y="88" width="14" height="30" rx="2" fill="#F5B800"></rect><rect x="59" y="68" width="14" height="50" rx="2" fill="#FFFFFF"></rect><rect x="82" y="46" width="14" height="72" rx="2" fill="#F5B800"></rect><ellipse cx="66" cy="34" rx="20" ry="11" fill="none" stroke="#FFFFFF" stroke-width="4"></ellipse><line x1="58" y1="34" x2="74" y2="34" stroke="#FFFFFF" stroke-width="3"></line></svg></div>
+    <div class="nrl-brand">
+      <h1>League <span>Insider</span><span class="nrl-au">AU</span></h1>
+      <div class="nrl-tag">NRL <span>stats · previews · form</span></div>
+    </div>
+    <div class="nrl-updated" id="last-updated">
+      <div class="nrl-updated-row"><span class="lbl">Last updated</span> <b data-draw="last-updated">—</b></div>
+    </div>
+    <button type="button" class="nrl-reset" id="nrl-reset" title="Clear filters and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Reset</button>
+  </header>
+
+  <div class="nrl-pane" id="home" role="tabpanel" aria-labelledby="nav-home">
+  <section class="nrl-next" id="next-game">
+    <div class="nrl-cd-top">
+      <span class="nrl-kicker"><span data-draw="next-round" data-source="draw_2027">—</span> kicks off</span>
+      <span class="nrl-cd-when" data-draw="next-when" data-source="draw_2027">—</span>
+    </div>
+    <div class="nrl-clock" role="timer" aria-label="Countdown to the next NRL game">
+      <div class="unit-box"><div class="num" data-draw="cd-d">—</div><div class="unit">days</div></div>
+      <div class="unit-box"><div class="num" data-draw="cd-h">—</div><div class="unit">hrs</div></div>
+      <div class="unit-box"><div class="num" data-draw="cd-m">—</div><div class="unit">mins</div></div>
+      <div class="unit-box"><div class="num" data-draw="cd-s">—</div><div class="unit">secs</div></div>
+    </div>
+    <div class="nrl-cd-match"><b data-draw="next-match" data-source="draw_2027">—</b> · <span data-draw="next-venue" data-source="draw_2027">—</span></div>
+    <p class="sub">Sydney time. Where a kick-off time isn't announced yet, the clock counts to the start of that day.</p>
+  </section>
+  <section id="home-news" class="nrl-newsbox">
+    <h2>Latest news</h2>
+    <p class="sub">The five newest NRL stories from CODE Sports, NRL.com and Zero Tackle. Tap a headline for a quick summary and a link to the full story.</p>
+    <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
+    <button type="button" class="nrl-more" id="home-news-all">See all news</button>
+  </section>
+
+  <section id="latest-signings">
+    <h2>Latest signings</h2>
+    <p class="sub">The five newest moves from the signings tracker. "Reported" moves aren't confirmed by the club yet.</p>
+    <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
+    <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+  </section>
+  <section id="team-lists">
+    <h2>Team lists</h2>
+    <p class="sub">From NRL.com. Round 1 sides are named on the Tuesday of Round 1 week.</p>
+    <div class="nrl-tiles">
+      <div class="nrl-tile"><div class="lbl">Round 1 team lists</div><div class="big"><span data-draw="r1-named" data-source="r1_lists" data-field="named" data-row="0">—</span> of <span data-draw="r1-games" data-source="r1_lists" data-field="games" data-row="0">—</span></div><div class="note">games named</div></div>
+    </div>
+    <h3 class="nrl-rh">Round 1, 2027</h3>
+    <div class="nrl-wrap">
+      <table data-source="draw_2027" data-row-key="id">
+        <thead><tr><th data-field="kickoff_utc">Date</th><th data-field="home">Home</th><th data-field="away">Away</th><th>Team lists</th></tr></thead>
+        <tbody data-draw="r1-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="current" role="tabpanel" aria-labelledby="nav-current" hidden="">
+  <div class="nrl-strip" id="fixture-strip" data-draw="strip" data-source="draw_2027" aria-label="Upcoming fixtures"></div>
+
+  <section id="season-2027" class="nrl-season">
+    <h2>2027 season draw</h2>
+    <p class="sub"><span data-draw="sum-rounds" data-source="draw_summary" data-field="rounds" data-row="0">—</span> rounds, <span data-draw="sum-games" data-source="draw_summary" data-field="games" data-row="0">—</span> games and <span data-draw="sum-teams" data-source="draw_summary" data-field="teams" data-row="0">—</span> clubs, with the Perth Bears joining as the 18th. Rounds with fewer than nine games have byes. All times are Sydney time.</p>
+    <div class="nrl-controls">
+      <button type="button" class="nrl-btn" id="round-prev" aria-label="Previous round">‹</button>
+      <select class="dash-select" data-draw="round-select" aria-label="Round" data-source="draw_2027"></select>
+      <button type="button" class="nrl-btn" id="round-next" aria-label="Next round">›</button>
+      <select class="dash-select" data-draw="team-select" aria-label="Team" data-source="draw_2027"></select>
+    </div>
+    <h3 class="nrl-rh" id="round-heading" data-draw="round-heading">—</h3>
+    <div class="nrl-wrap">
+      <table data-source="draw_2027" data-row-key="id">
+        <thead><tr><th data-field="round" class="n">Rd</th><th data-field="kickoff_utc">Date</th><th>Time</th><th data-field="home">Home</th><th data-field="away">Away</th><th data-field="venue">Venue</th></tr></thead>
+        <tbody data-draw="draw-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="season26" role="tabpanel" aria-labelledby="nav-season26" hidden="">
+  <div class="nrl-yearhead">
+    <span class="nrl-kicker">Draw</span>
+    <h2 class="nrl-year" data-draw="s26-year-title">—</h2>
+  </div>
+  <p class="lede" data-only-year="2027">The 2027 draw has <b data-draw="s27-games" data-source="s27_summary" data-field="games" data-row="0">—</b> games over <b data-draw="s27-rounds" data-source="s27_summary" data-field="rounds" data-row="0">—</b> rounds for <b data-draw="s27-clubs" data-source="s27_summary" data-field="clubs" data-row="0">—</b> clubs, with the Perth Bears joining. It kicks off on <span data-draw="s27-start" data-source="s27_summary" data-field="first_kickoff" data-row="0">—</span> in <span data-draw="s27-city" data-source="s27_summary" data-field="first_city" data-row="0">—</span>.</p>
+
+  <section id="s26-results">
+    <h2>Games</h2>
+    <p class="sub">Every game in NRL.com's 2027 draw, in Sydney time. Open Head to head &amp; form on any game for the clubs' last five meetings and each club's last five results. Pick a round, or a club to see its whole season.</p>
+    <div class="nrl-controls">
+      <button type="button" class="nrl-btn" id="s26-prev" aria-label="Previous round">‹</button>
+      <select class="dash-select" data-draw="s26-round" aria-label="Round" data-source="results_2026"></select>
+      <button type="button" class="nrl-btn" id="s26-next" aria-label="Next round">›</button>
+      <select class="dash-select" data-draw="s26-team" aria-label="Club" data-source="results_2026"></select>
+    </div>
+    <h3 class="nrl-rh" id="s26-heading" data-draw="s26-heading">—</h3>
+    <p class="sub" data-draw="s26-byes"></p>
+    <ul class="s26-list" data-draw="s26-games" data-source="results_2026 results_2027 scoring_2026"></ul>
+  </section>
+
+  </div>
+
+  <div class="nrl-pane" id="ladder27" role="tabpanel" aria-labelledby="nav-ladder27" hidden="">
+  <div class="nrl-yearhead">
+    <span class="nrl-kicker">Ladder</span>
+    <h2 class="nrl-year">2027 NRL ladder</h2>
+  </div>
+  <p class="lede">Where every club stands, worked out from each 2027 result. Two points for a win, one for a draw and two for a bye. Teams level on points are split by points difference. The top eight make the finals.</p>
+  <section id="lad27-panel">
+    <h2>Standings</h2>
+    <p class="sub" data-draw="lad27-sub" data-source="ladder_2027">—</p>
+    <div class="nrl-wrap lad27-wrap">
+      <table class="lad27" data-source="ladder_2027" data-row-key="club">
+        <thead><tr><th scope="col" class="c" data-field="pos">#</th><th scope="col" data-field="club">Club</th><th scope="col" class="n" data-field="p" title="Played">P</th><th scope="col" class="n" data-field="w" title="Won">W</th><th scope="col" class="n hide-sm" data-field="d" title="Drawn">D</th><th scope="col" class="n" data-field="l" title="Lost">L</th><th scope="col" class="n hide-sm" data-field="b" title="Byes">B</th><th scope="col" class="n hide-sm" data-field="pf" title="Points for">F</th><th scope="col" class="n hide-sm" data-field="pa" title="Points against">A</th><th scope="col" class="n" data-field="diff" title="Points difference">+/−</th><th scope="col" class="n pts" data-field="pts">Pts</th><th scope="col" class="hide-sm" data-field="form">Form</th><th scope="col" class="hide-sm" data-field="next_opp">Next game</th></tr></thead>
+        <tbody data-draw="lad27-rows"></tbody>
+      </table>
+    </div>
+    <p class="lad27-key"><span class="lad27-sw"></span>Top eight make the finals. The top four get a second chance in week one. Tap a club for its page.</p>
+    <div class="lad27-acts"><button type="button" class="nrl-ig-btn" id="lad27-post"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>Post graphic</button></div>
+    <div class="nrl-ig-panel lad27-ig" data-draw="lad27-ig"></div>
+  </section>
+  <p class="lad27-foot">A bye counts once every game in its round is played. The ladder updates as results are added to the draw.</p>
+  </div>
+
+  <div class="nrl-pane" id="previous" role="tabpanel" aria-labelledby="nav-previous" hidden="">
+  <div class="nrl-p26" id="p26-season">
+  <div class="nrl-yearhead">
+    <span class="nrl-kicker">Previous season</span>
+    <h2 class="nrl-year">2026 season</h2>
+  </div>
+  <p class="lede">The <b data-draw="s26-premier" data-source="s26_summary" data-field="premier" data-row="0">—</b> won the 2026 premiership, beating the <b data-draw="s26-runnerup" data-source="s26_summary" data-field="runner_up" data-row="0">—</b> <span data-draw="s26-gfw" data-source="s26_summary" data-field="gf_w" data-row="0">—</span>–<span data-draw="s26-gfl" data-source="s26_summary" data-field="gf_l" data-row="0">—</span> in the grand final at <span data-draw="s26-gfv" data-source="s26_summary" data-field="gf_venue" data-row="0">—</span>.</p>
+
+  <section class="nrl-tiles" id="s26-tiles">
+    <div class="nrl-tile"><div class="lbl">Games</div><div class="big" data-draw="s26-games-n" data-source="s26_summary" data-field="games" data-row="0">—</div><div class="note">Regular season and finals</div></div>
+    <div class="nrl-tile"><div class="lbl">Tries scored</div><div class="big" data-draw="s26-tries-n" data-source="s26_summary" data-field="tries" data-row="0">—</div><div class="note"><span data-draw="s26-gp-n" data-source="s26_summary" data-field="golden_point" data-row="0">—</span> games went to golden point</div></div>
+    <div class="nrl-tile"><div class="lbl">Top try scorer</div><div class="big" data-draw="s26-top-try" data-source="s26_summary" data-field="top_try" data-row="0">—</div><div class="note"><span data-draw="s26-top-try-n" data-source="s26_summary" data-field="top_try_n" data-row="0">—</span> tries · <span data-draw="s26-top-try-team" data-source="s26_summary" data-field="top_try_team" data-row="0">—</span></div></div>
+    <div class="nrl-tile"><div class="lbl">Top point scorer</div><div class="big" data-draw="s26-top-pts" data-source="s26_summary" data-field="top_pts" data-row="0">—</div><div class="note"><span data-draw="s26-top-pts-n" data-source="s26_summary" data-field="top_pts_n" data-row="0">—</span> points · <span data-draw="s26-top-pts-team" data-source="s26_summary" data-field="top_pts_team" data-row="0">—</span></div></div>
+  </section>
+
+  <section id="p26-results">
+    <h2>2026 games</h2>
+    <p class="sub">Every game from NRL.com's 2026 draw, in Sydney time. Each game shows the score, half-time score, try scorers and goal kickers with the minute they scored, and team stats. Open Head to head &amp; form on any game for the clubs' last five meetings and each club's last five results. Pick a round, or a club to see its whole season.</p>
+    <div class="nrl-controls">
+      <button type="button" class="nrl-btn" id="p26-prev" aria-label="Previous round">‹</button>
+      <select class="dash-select" data-draw="p26-round" aria-label="Round" data-source="results_2026"></select>
+      <button type="button" class="nrl-btn" id="p26-next" aria-label="Next round">›</button>
+      <select class="dash-select" data-draw="p26-team" aria-label="Club" data-source="results_2026"></select>
+    </div>
+    <h3 class="nrl-rh" id="p26-heading" data-draw="p26-heading">—</h3>
+    <p class="sub" data-draw="p26-byes"></p>
+    <ul class="s26-list" data-draw="p26-games" data-source="results_2026 scoring_2026"></ul>
+  </section>
+  </div>
+  <div class="nrl-two" id="s26-leaders">
+    <section id="s26-tryscorers">
+      <h2>Top try scorers</h2>
+      <p class="sub">All clubs, regular season and finals.</p>
+      <div class="s26-podium" data-draw="s26-try-podium" data-source="s26_leaders" role="list" aria-label="Top three try scorers"></div>
+      <div class="nrl-wrap">
+        <table data-source="s26_leaders" data-row-key="player,team">
+          <thead><tr><th class="n">#</th><th data-field="player">Player</th><th data-field="team">Club</th><th data-field="tries" class="n">Tries</th></tr></thead>
+          <tbody data-draw="s26-try-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="s26-pointscorers">
+      <h2>Top point scorers</h2>
+      <p class="sub">A try is worth 4 points, a goal 2 and a field goal 1 (2 from beyond 40 metres).</p>
+      <div class="s26-podium" data-draw="s26-pts-podium" data-source="s26_leaders" role="list" aria-label="Top three point scorers"></div>
+      <div class="nrl-wrap">
+        <table data-source="s26_leaders" data-row-key="player,team">
+          <thead><tr><th class="n">#</th><th data-field="player">Player</th><th data-field="team">Club</th><th data-field="tries" class="n">T</th><th data-field="goals" class="n">G</th><th data-field="field_goals" class="n">FG</th><th data-field="points" class="n">Pts</th></tr></thead>
+          <tbody data-draw="s26-pts-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="nrl-yearhead">
+    <span class="nrl-kicker">Previous years</span>
+    <h2 class="nrl-year"><span data-draw="yr-title" data-source="season_view" data-field="season" data-row="0">—</span> season</h2>
+  </div>
+  <div class="nrl-years" role="group" aria-label="Season" data-draw="year-chips" data-source="ladder"></div>
+  <p class="lede">The <b data-draw="premier" data-source="season_view" data-field="premier" data-row="0">—</b> won the premiership, beating the <b data-draw="runnerup" data-source="season_view" data-field="runner_up" data-row="0">—</b> <span data-draw="gfw" data-source="season_view" data-field="gf_w" data-row="0">—</span>–<span data-draw="gfl" data-source="season_view" data-field="gf_l" data-row="0">—</span> in the grand final at <span data-draw="gfv" data-source="season_view" data-field="gf_venue" data-row="0">—</span>.</p>
+
+  <section class="nrl-tiles" id="tiles">
+    <div class="nrl-tile"><div class="lbl">Premiers</div><div class="big" data-draw="t-premier" data-source="season_view" data-field="premier" data-row="0">—</div><div class="note">Grand final winners</div></div>
+    <div class="nrl-tile"><div class="lbl">Minor premiers</div><div class="big" data-draw="t-minor" data-source="season_view" data-field="minor" data-row="0">—</div><div class="note"><span data-draw="t-minor-pts" data-source="season_view" data-field="minor_pts" data-row="0">—</span> pts · PD <span data-draw="t-minor-pd" data-source="season_view" data-field="minor_pd" data-row="0">—</span></div></div>
+    <div class="nrl-tile"><div class="lbl">Dally M Medal</div><div class="big" data-draw="t-dallym" data-source="season_view" data-field="dally" data-row="0">—</div><div class="note" data-draw="t-dallym-club" data-source="season_view" data-field="dally_club" data-row="0">—</div></div>
+    <div class="nrl-tile"><div class="lbl">Clive Churchill Medal</div><div class="big" data-draw="t-medal" data-source="season_view" data-field="medal" data-row="0">—</div><div class="note">Grand final best on ground</div></div>
+    <div class="nrl-tile"><div class="lbl">Wooden spoon</div><div class="big" data-draw="t-spoon" data-source="season_view" data-field="spoon" data-row="0">—</div><div class="note"><span data-draw="t-spoon-w" data-source="season_view" data-field="spoon_won" data-row="0">—</span> wins from <span data-draw="t-spoon-p" data-source="season_view" data-field="spoon_played" data-row="0">—</span></div></div>
+  </section>
+
+  <section id="ladder">
+    <h2>Final ladder</h2>
+    <p class="sub">Competition points at the end of the regular season. Points differential broke ties.</p>
+    <div class="nrl-legend"><span>Bars in club colours</span><span><i style="background: var(--nrl-fg)"></i>Solid: made finals</span><span><i style="background: var(--nrl-fg); opacity: 0.35"></i>Faded: missed finals</span></div>
+    <div class="nrl-chart" data-draw="ladder-chart" data-source="ladder" role="img" aria-label="Bar chart of NRL competition points by team for the chosen season"></div>
+  </section>
+
+  <section id="ladder-table">
+    <h2>Ladder detail</h2>
+    <div class="nrl-wrap">
+      <table data-source="ladder" data-row-key="season,team">
+        <thead><tr><th data-field="pos" class="n">#</th><th data-field="team">Team</th><th data-field="played" class="n">P</th><th data-field="won" class="n">W</th><th data-field="drawn" class="n">D</th><th data-field="lost" class="n">L</th><th data-field="pd" class="n">PD</th><th data-field="pts" class="n">Pts</th><th data-field="finish">Finished</th></tr></thead>
+        <tbody data-draw="ladder-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="finals">
+    <h2>Finals series</h2>
+    <p class="sub">Every result from the first week of finals to the grand final.</p>
+    <div class="nrl-wrap">
+      <table data-source="finals" data-row-key="season,id">
+        <thead><tr><th data-field="stage">Stage</th><th data-field="winner">Winner</th><th data-field="winner_score" class="n">Score</th><th data-field="loser_score" class="n"></th><th data-field="loser">Loser</th><th data-field="venue">Venue</th></tr></thead>
+        <tbody data-draw="finals-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="awards">
+    <h2>Honours</h2>
+    <p class="sub">Season awards and titles.</p>
+    <div class="nrl-wrap">
+      <table data-source="awards" data-row-key="season,award">
+        <thead><tr><th data-field="award">Award</th><th data-field="winner">Winner</th><th data-field="club">Club</th><th data-field="detail">Detail</th></tr></thead>
+        <tbody data-draw="award-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="news-pane" role="tabpanel" aria-labelledby="nav-news" hidden="">
+  <section id="news" class="nrl-newsbox">
+    <h2>Latest <span data-draw="news-league">—</span> news</h2>
+    <p class="sub">Latest NRL stories from CODE Sports, NRL.com and Zero Tackle, newest first. Tap a headline for a quick summary and a link to the full story, or Story graphic to make an Instagram story image of it. Pick a club to see only its stories.</p>
+    <div class="nrl-controls">
+      <select class="dash-select" data-draw="news-team" aria-label="Filter news by club" data-source="news"></select>
+      <span class="nrl-count" data-draw="news-count" data-source="news">—</span>
+    </div>
+    <ul class="nrl-news" data-draw="news-list" data-source="news"></ul>
+    <button type="button" class="nrl-more" id="news-more" hidden="">Show more stories</button>
+  </section>
+  <section id="signings-tracker">
+    <h2>Signings tracker</h2>
+    <p class="sub">Every signing, re-signing and departure since the end of August, newest first, from Full Set. "Reported" moves come from media reports and aren't confirmed by the club yet. Each move has Story and Post buttons for Instagram graphics, and Caption for a ready-to-paste caption.</p>
+    <div class="nrl-controls">
+      <select class="dash-select" data-draw="sg-club" aria-label="Filter signings by club" data-source="signings"></select>
+      <span class="nrl-count" data-draw="sg-count" data-source="signings">—</span>
+    </div>
+    <ul class="nrl-moves" data-draw="sg-list" data-source="signings"></ul>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="teams" role="tabpanel" aria-labelledby="nav-teams" hidden="">
+  <section id="team-picker">
+    <h2>Teams</h2>
+    <p class="sub">Pick a club to see its squad, news and signings.</p>
+    <div class="nrl-teamgrid" data-draw="team-list" data-source="squads"></div>
+  </section>
+
+  <div class="nrl-team-banner" id="team-banner" data-draw="team-banner" data-source="squads">—</div>
+
+  <section id="team-games">
+    <h2>Next 5 games</h2>
+    <p class="sub">From the 2027 NRL draw, in Sydney time.</p>
+    <ul class="nrl-tgames" data-draw="team-games" data-source="draw_2027"></ul>
+  </section>
+
+  <div class="nrl-team-feed" id="team-feed">
+  <section id="team-news" class="nrl-newsbox">
+    <h2>News</h2>
+    <p class="sub">NRL stories that mention this club, newest first.</p>
+    <div class="nrl-controls"><span class="nrl-count" data-draw="team-news-count" data-source="news">—</span></div>
+    <ul class="nrl-news" data-draw="team-news-list" data-source="news"></ul>
+    <button type="button" class="nrl-more" data-more="news" data-expand="yes" hidden="">Show all stories</button>
+    <button type="button" class="nrl-more" data-more="news" data-expand="no" hidden="">Show fewer</button>
+  </section>
+  <section id="team-moves">
+    <h2>Signings</h2>
+    <p class="sub">Every signing, re-signing and departure to or from this club, newest first. "Reported" moves aren't confirmed by the club yet.</p>
+    <div class="nrl-controls"><span class="nrl-count" data-draw="team-moves-count" data-source="signings">—</span></div>
+    <ul class="nrl-moves" data-draw="team-moves-list" data-source="signings"></ul>
+    <button type="button" class="nrl-more" data-more="moves" data-expand="yes" hidden="">Show all moves</button>
+    <button type="button" class="nrl-more" data-more="moves" data-expand="no" hidden="">Show fewer</button>
+  </section>
+  </div>
+
+  <div class="nrl-team-feed" id="team-status">
+  <section id="team-injuries">
+    <h2>Casualty ward</h2>
+    <p class="sub">NRL.com's casualty ward, updated 25 November. "2027" means the player is expected back during the 2027 season.</p>
+    <div class="nrl-tiles">
+      <div class="nrl-tile"><div class="lbl">Players injured</div><div class="big" data-draw="team-inj-count" data-source="inj_by_club">—</div><div class="note">on the casualty ward</div></div>
+    </div>
+    <ul class="nrl-teaminj" data-draw="team-inj-list" data-source="injuries"></ul>
+  </section>
+  <section id="team-judiciary">
+    <h2>Judiciary</h2>
+    <p class="sub">This club's charges in NRL.com's 2026 judiciary report, from the pre-season to the World Cup. World Cup bans carry into the 2027 NRL season. Origin fines are a share of match fees and aren't in the dollar total.</p>
+    <div class="nrl-tiles">
+      <div class="nrl-tile"><div class="lbl">Charges</div><div class="big" data-draw="team-jud-charges" data-source="jud_by_club">—</div><div class="note">in 2026</div></div>
+      <div class="nrl-tile"><div class="lbl">Suspensions</div><div class="big" data-draw="team-jud-suspensions" data-source="jud_by_club">—</div><div class="note"><span data-draw="team-jud-games" data-source="jud_by_club">—</span> matches banned</div></div>
+      <div class="nrl-tile"><div class="lbl">Dollar fines</div><div class="big" data-draw="team-jud-fines" data-source="jud_by_club">—</div><div class="note">in 2026</div></div>
+    </div>
+    <div class="nrl-wrap nrl-jud-full">
+      <table data-source="judiciary" data-row-key="id">
+        <thead><tr><th data-field="player">Player</th><th data-field="stage">Match</th><th data-field="offence">Offence</th><th data-field="penalty">Penalty</th></tr></thead>
+        <tbody data-draw="team-jud-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <section id="squad-list" class="nrl-squadbox">
+    <h2>Squad</h2>
+    <p class="sub">Every player NRL.com's signings tracker lists as contracted for 2027 or later, by club, with a column for each season up to the longest deal in the league. A filled box means he's contracted for that season, a shaded, striped box is an option year (the line under the player's name says whether it's a club or player option), and "?" means the length hasn't been reported. Players are listed longest contract first, five at a time until you press Show all. Development and train-and-trial players are listed separately below, unless their deal already moves them into the top 30 in a later season. Clubs still add players over the summer, so this may not be every name.</p>
+    <div class="nrl-controls">
+      <span class="nrl-count" data-draw="squad-count" data-source="squads">—</span>
+    </div>
+    <div class="nrl-tiles ct-tiles" data-draw="squad-tiles" data-source="squads"></div>
+    <div class="nrl-wrap ct-wrap">
+      <table class="ct-table" data-source="squads" data-row-key="id">
+        <thead data-draw="squad-years" data-source="contract_years"></thead>
+        <tbody data-draw="squad-rows"></tbody>
+      </table>
+    </div>
+    <button type="button" class="nrl-more" data-more="squad" data-expand="yes" hidden="">Show all players</button>
+    <button type="button" class="nrl-more" data-more="squad" data-expand="no" hidden="">Show fewer</button>
+  </section>
+
+  <section id="squad-dev" class="nrl-squadbox">
+    <h2>Development and train-and-trial</h2>
+    <p class="sub">Development list and train-and-trial players who aren't yet signed to move into the top 30. Same boxes as the squad above.</p>
+    <div class="nrl-controls"><span class="nrl-count" data-draw="squad-dev-count" data-source="squads">—</span></div>
+    <div class="nrl-wrap ct-wrap">
+      <table class="ct-table" data-source="squads" data-row-key="id">
+        <thead data-draw="squad-dev-years" data-source="contract_years"></thead>
+        <tbody data-draw="squad-dev-rows"></tbody>
+      </table>
+    </div>
+    <button type="button" class="nrl-more" data-more="dev" data-expand="yes" hidden="">Show all players</button>
+    <button type="button" class="nrl-more" data-more="dev" data-expand="no" hidden="">Show fewer</button>
+  </section>
+
+
+  </div>
+
+
+  <nav class="nrl-bottomnav" id="nrl-nav" role="tablist" aria-label="Sections">
+    <button type="button" class="nrl-nav" role="tab" id="nav-home" data-tab="home" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-current" data-tab="current" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+      <span>Upcoming</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-season26" data-tab="season26" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M12 5v14M7 10v4M17 10h-2v4h2"></path></svg>
+      <span>Draw</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-ladder27" data-tab="ladder27" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v18"></path></svg>
+      <span>Ladder</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-previous" data-tab="previous" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
+      <span>Previous years</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-news" data-tab="news-pane" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h10M7 17h6"></path></svg>
+      <span>News</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-teams" data-tab="teams" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 4 2.2 4 5"></path></svg>
+      <span>Teams</span>
+    </button>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+<script src="market.js"></script>
+<script src="contracts.js"></script>
+<script src="season26.js"></script>
+<script src="refresh.js"></script>
+<script src="ig.js"></script>
+<script src="signings-ig.js"></script>
+<script src="ladder-ig.js"></script>
+<script>(function () {
+/* Reset: rounds, clubs, filters, season and open panels back to how the page first opens */
+document.querySelectorAll('#nrl-reset').forEach((btn) => btn.addEventListener('click', () => {
+  if (window.nrlState) { window.nrlState.round = null; window.nrlState.team = ''; }
+  if (window.nrlSquad) window.nrlSquad.club = '';
+  if (window.nrlTeam) Object.keys(window.nrlTeam).forEach((k) => { window.nrlTeam[k] = false; });
+  if (window.nrlTeamMore) window.nrlTeamMore();
+  if (window.nrlNews) { window.nrlNews.team = ''; window.nrlNews.limit = 10; }
+  if (window.nrlUI) window.nrlUI.league = 'nrl';
+  if (window.s26) {
+    window.s26.round = null; window.s26.team = '';
+  }
+  if (window.p26) {
+    window.p26.round = null; window.p26.team = '';
+  }
+  try { dash.resetParams(); } catch (e) { /* no filters stored */ }
+  document.querySelectorAll('.nrl select').forEach((s) => {
+    if (![...s.options].some((o) => o.value === '')) return;
+    s.value = '';
+    s.dispatchEvent(new Event('change'));
+  });
+  document.querySelectorAll('.nrl details[open]').forEach((d) => { d.open = false; });
+  document.querySelectorAll('.nrl-ig-panel').forEach((p) => { p.hidden = true; });
+  ['round-select', 'round-heading', 'draw-rows', 'team-list', 'team-banner', 'team-games', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'news-league', 'news-list', 's26-round', 's26-heading', 's26-byes', 's26-games', 's26-year-title', 'lad27-rows', 'lad27-sub', 'p26-round', 'p26-team', 'p26-heading', 'p26-byes', 'p26-games']
+    .forEach((n) => dash.draw(n));
+  document.querySelectorAll('#nav-home').forEach((b) => b.click());
+}));
+})();</script>
+
+</div>
+<footer class="site-foot">League Insider AU is an independent fan site and isn't affiliated with the NRL or its clubs. Follow <a href="https://www.instagram.com/leagueinsider.au/">@leagueinsider.au</a>.</footer>
+</body>
+</html>
