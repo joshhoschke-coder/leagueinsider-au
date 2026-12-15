@@ -1,0 +1,64 @@
+season,id,week,stage,winner,winner_score,loser,loser_score,venue
+2026,QF1,Week 1,Qualifying final,Panthers,19,Roosters,12,CommBank Stadium
+2026,QF2,Week 1,Qualifying final,Dolphins,26,Warriors,16,Go Media Stadium
+2026,EF1,Week 1,Elimination final,Knights,20,Rabbitohs,10,Allianz Stadium
+2026,EF2,Week 1,Elimination final,Sharks,26,Cowboys,16,
+2026,SF1,Week 2,Semi-final,Roosters,46,Sharks,10,Allianz Stadium
+2026,SF2,Week 2,Semi-final,Knights,12,Warriors,10,Eden Park
+2026,PF1,Week 3,Preliminary final,Roosters,36,Dolphins,20,Suncorp Stadium
+2026,PF2,Week 3,Preliminary final,Knights,22,Panthers,14,Accor Stadium
+2026,GF,Week 4,Grand final,Roosters,19,Knights,18,Accor Stadium
+2025,QF1,Week 1,Qualifying final,Broncos,29,Raiders,28,GIO Stadium
+2025,QF2,Week 1,Qualifying final,Storm,26,Bulldogs,18,AAMI Park
+2025,EF1,Week 1,Elimination final,Sharks,20,Roosters,10,Ocean Protect Stadium
+2025,EF2,Week 1,Elimination final,Panthers,24,Warriors,8,Go Media Stadium
+2025,SF1,Week 2,Semi-final,Sharks,32,Raiders,12,GIO Stadium
+2025,SF2,Week 2,Semi-final,Panthers,46,Bulldogs,26,Accor Stadium
+2025,PF1,Week 3,Preliminary final,Storm,22,Sharks,14,AAMI Park
+2025,PF2,Week 3,Preliminary final,Broncos,16,Panthers,14,Suncorp Stadium
+2025,GF,Week 4,Grand final,Broncos,26,Storm,22,Accor Stadium
+2024,QF1,Week 1,Qualifying final,Storm,37,Sharks,10,AAMI Park
+2024,QF2,Week 1,Qualifying final,Panthers,30,Roosters,10,BlueBet Stadium
+2024,EF1,Week 1,Elimination final,Cowboys,28,Knights,16,Queensland Country Bank Stadium
+2024,EF2,Week 1,Elimination final,Sea Eagles,24,Bulldogs,22,Accor Stadium
+2024,SF1,Week 2,Semi-final,Sharks,26,Cowboys,18,Allianz Stadium
+2024,SF2,Week 2,Semi-final,Roosters,40,Sea Eagles,16,Allianz Stadium
+2024,PF1,Week 3,Preliminary final,Storm,48,Roosters,18,AAMI Park
+2024,PF2,Week 3,Preliminary final,Panthers,26,Sharks,6,Accor Stadium
+2024,GF,Week 4,Grand final,Panthers,14,Storm,6,Accor Stadium
+2023,QF1,Week 1,Qualifying final,Panthers,32,Warriors,6,BlueBet Stadium
+2023,QF2,Week 1,Qualifying final,Broncos,26,Storm,0,Suncorp Stadium
+2023,EF1,Week 1,Elimination final,Knights,30,Raiders,28,McDonald Jones Stadium
+2023,EF2,Week 1,Elimination final,Roosters,13,Sharks,12,PointsBet Stadium
+2023,SF1,Week 2,Semi-final,Storm,18,Roosters,13,AAMI Park
+2023,SF2,Week 2,Semi-final,Warriors,40,Knights,10,Go Media Stadium
+2023,PF1,Week 3,Preliminary final,Panthers,38,Storm,4,Accor Stadium
+2023,PF2,Week 3,Preliminary final,Broncos,42,Warriors,12,Suncorp Stadium
+2023,GF,Week 4,Grand final,Panthers,26,Broncos,24,Accor Stadium
+2022,QF1,Week 1,Qualifying final,Panthers,27,Eels,8,BlueBet Stadium
+2022,QF2,Week 1,Qualifying final,Cowboys,32,Sharks,30,PointsBet Stadium
+2022,EF1,Week 1,Elimination final,Raiders,28,Storm,20,AAMI Park
+2022,EF2,Week 1,Elimination final,Rabbitohs,30,Roosters,14,Allianz Stadium
+2022,SF1,Week 2,Semi-final,Eels,40,Raiders,4,CommBank Stadium
+2022,SF2,Week 2,Semi-final,Rabbitohs,38,Sharks,12,Allianz Stadium
+2022,PF1,Week 3,Preliminary final,Eels,24,Cowboys,20,Queensland Country Bank Stadium
+2022,PF2,Week 3,Preliminary final,Panthers,32,Rabbitohs,12,Accor Stadium
+2022,GF,Week 4,Grand final,Panthers,28,Eels,12,Accor Stadium
+2021,QF1,Week 1,Qualifying final,Storm,40,Sea Eagles,12,Sunshine Coast Stadium
+2021,QF2,Week 1,Qualifying final,Rabbitohs,16,Panthers,10,Queensland Country Bank Stadium
+2021,EF1,Week 1,Elimination final,Roosters,25,Titans,24,Queensland Country Bank Stadium
+2021,EF2,Week 1,Elimination final,Eels,28,Knights,20,Browne Park
+2021,SF1,Week 2,Semi-final,Sea Eagles,42,Roosters,6,BB Print Stadium
+2021,SF2,Week 2,Semi-final,Panthers,8,Eels,6,BB Print Stadium
+2021,PF1,Week 3,Preliminary final,Rabbitohs,36,Sea Eagles,16,Suncorp Stadium
+2021,PF2,Week 3,Preliminary final,Panthers,10,Storm,6,Suncorp Stadium
+2021,GF,Week 4,Grand final,Panthers,14,Rabbitohs,12,Suncorp Stadium
+2020,QF1,Week 1,Qualifying final,Panthers,29,Roosters,28,Panthers Stadium
+2020,QF2,Week 1,Qualifying final,Storm,36,Eels,24,Suncorp Stadium
+2020,EF1,Week 1,Elimination final,Raiders,32,Sharks,20,GIO Stadium
+2020,EF2,Week 1,Elimination final,Rabbitohs,46,Knights,20,ANZ Stadium
+2020,SF1,Week 2,Semi-final,Raiders,22,Roosters,18,SCG
+2020,SF2,Week 2,Semi-final,Rabbitohs,38,Eels,24,Bankwest Stadium
+2020,PF1,Week 3,Preliminary final,Storm,30,Raiders,10,Suncorp Stadium
+2020,PF2,Week 3,Preliminary final,Panthers,20,Rabbitohs,16,ANZ Stadium
+2020,GF,Week 4,Grand final,Storm,26,Panthers,20,ANZ Stadium

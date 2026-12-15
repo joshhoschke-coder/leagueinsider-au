@@ -1,0 +1,57 @@
+id,club,player,injury,expected_return
+i01,Broncos,Cory Paix,shoulder,2027
+i02,Raiders,Hudson Young,Achilles,2027
+i03,Raiders,Joe Tapine,knee,2027
+i04,Raiders,Zac Hosking,hamstring,2027
+i05,Raiders,Savelio Tamale,knee,2027
+i06,Bulldogs,Jethro Rinakama,knee,2027
+i07,Bulldogs,Viliame Kikau,ankle,2027
+i08,Bulldogs,Sitili Tupouniua,hamstring,2027
+i09,Bulldogs,Sam Hughes,neck,2027
+i10,Sharks,Braydon Trindall,shoulder,2027
+i11,Sharks,Toby Rudolf,knee,2027
+i12,Titans,Lachlan Ilias,back,2027
+i13,Titans,Jaylan de Groot,knee,2027
+i14,Titans,Zane Harrison,hamstring,2027
+i15,Titans,Jensen Taumoepeau,ankle,2027
+i16,Titans,Jaimin Jolliffe,knee,2027
+i17,Sea Eagles,Onitoni Large,ACL,TBC
+i18,Sea Eagles,Taniela Paseka,knee,2027
+i19,Sea Eagles,Joey Walsh,jaw,2027
+i20,Sea Eagles,Luke Brooks,knee,2027
+i21,Sea Eagles,Kobe Hetherington,bicep,2027
+i22,Storm,Jack Howarth,shoulder,2027
+i23,Storm,Xavier Coates,Achilles,2027
+i24,Storm,Ativalu Lisati,syndesmosis,2027
+i25,Knights,Dylan Brown,ACL,2027
+i26,Knights,Trey Mooney,shoulder,2027
+i27,Cowboys,Jesse Ramien,pectoral,2027
+i28,Eels,Jack de Belin,ribs,2027
+i29,Eels,Mitchell Moses,lower leg,2027
+i30,Eels,Isaiah Iongi,knee,2027
+i31,Eels,Charlie Guymer,knee,2027
+i32,Eels,J'maine Hopgood,ACL,2027
+i33,Eels,Matt Doorey,ACL,2027
+i34,Eels,Sam Tuivaiti,knee,2027
+i35,Panthers,Isaah Yeo,pectoral,"Round 3-4, 2027"
+i36,Panthers,Nathan Cleary,leg,2027
+i37,Panthers,Dylan Edwards,knee,2027
+i38,Panthers,Blaize Talagi,Achilles,2027
+i39,Rabbitohs,Cody Walker,calf,2027
+i40,Rabbitohs,Euan Aitken,shoulder,2027
+i41,Rabbitohs,Payne Haas,finger,pre-season
+i42,Dragons,Jacob Liddle,calf,2027
+i43,Dragons,Clint Gutherson,knee,2027
+i44,Dragons,Hayden Buchanan,shoulder,2027
+i45,Roosters,Lindsay Collins,foot,2027
+i46,Roosters,Blake Steep,knee,2027
+i47,Warriors,Chanel Harris-Tavita,hamstring,2027
+i48,Warriors,Will Warbrick,Achilles,2027
+i49,Warriors,Jacob Laban,leg,2027
+i50,Warriors,Jackson Ford,ankle,2027
+i51,Warriors,Tanah Boyd,ACL,2027
+i52,Wests Tigers,Api Koroisau,facial fracture,2027
+i53,Wests Tigers,Jahream Bula,shoulder,2027
+i54,Wests Tigers,Adam Doueihi,shoulder,2027
+i55,Wests Tigers,Taylan May,shoulder,2027
+i56,Wests Tigers,Royce Hunt,pectoral,2027

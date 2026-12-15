@@ -1,0 +1,353 @@
+id,club,player,competition,stage,offence,outcome,games,fine_aud,penalty
+j001,Broncos,Aublix Tawha,Regular season,Round 26,Dangerous Contact,Fine,0,1000,$1000 fine
+j002,Broncos,Pat Carrigan,Regular season,Round 25,Careless High Tackle,Fine,0,1800,$1800 fine
+j003,Broncos,Kotoni Staggs,Regular season,Round 23,Careless High Tackle,Fine,0,1800,$1800 fine
+j004,Broncos,Reece Walsh,Regular season,Round 22,Contrary Conduct,Fine,0,1000,$1000 fine
+j005,Broncos,Ben Talty,Regular season,Round 20,Careless High Tackle,Fine,0,1000,$1000 fine
+j006,Broncos,Kotoni Staggs,State of Origin,Origin Two,Careless High Tackle,Fine,0,,13% of match fee fine
+j007,Broncos,Brendan Piakura,Regular season,Round 13,Dangerous Contact,Fine,0,1800,$1800 fine
+j008,Broncos,Adam Reynolds,Regular season,Round 13,Dangerous Contact,Fine,0,750,$750 fine
+j009,Broncos,Preston Riki,Regular season,Round 11,Dangerous Contact,Fine,0,3000,$3000 fine
+j010,Broncos,Preston Riki,Regular season,Round 10,Dangerous Contact,Fine,0,1800,$1800 fine
+j011,Broncos,Kotoni Staggs,Regular season,Round 9,Dangerous Contact,Suspension,2,,Suspended 2 matches
+j012,Broncos,Ezra Mam,Regular season,Round 8,Dangerous Contact [Tripping],Fine,0,1000,$1000 fine
+j013,Broncos,Preston Riki,Regular season,Round 8,Careless High Tackle,Suspension,1,,Suspended 1 match
+j014,Broncos,Brendan Piakura,Regular season,Round 7,Crusher Tackle,Fine,0,3000,$3000 fine
+j015,Broncos,Pat Carrigan,Regular season,Round 6,Careless High Tackle,Suspension,2,,Suspended 2 matches
+j016,Broncos,Kotoni Staggs,Regular season,Round 3,Careless High Tackle,Fine,0,1000,$1000 fine
+j017,Broncos,Aublix Tawha,Regular season,Round 1,Dangerous Contact,Fine,0,1800,$1800 fine
+j018,Raiders,Matty Nicholson,Regular season,Round 27,Dangerous Contact,Fine,0,1000,$1000 fine
+j019,Raiders,Noah Martin,Regular season,Round 27,Dangerous Contact,Fine,0,1000,$1000 fine
+j020,Raiders,Ata Mariota,Regular season,Round 23,Crusher Tackle,Fine,0,1000,$1000 fine
+j021,Raiders,Corey Horsburgh,Regular season,Round 23,Contrary Conduct,Fine,0,1800,$1800 fine
+j022,Raiders,Ethan Strange,Regular season,Round 23,Careless High Tackle,Fine,0,1800,$1800 fine
+j023,Raiders,Joe Tapine,Regular season,Round 22,Careless High Tackle,Fine,0,1000,$1000 fine
+j024,Raiders,Owen Pattie,Regular season,Round 20,Dangerous Contact,Suspension,1,,Suspended 1 match
+j025,Raiders,Ethan Sanders,Regular season,Round 20,Careless High Tackle,Fine,0,1000,$1000 fine
+j026,Raiders,Hudson Young,State of Origin,Origin Three,Dangerous Throw,Fine,0,,7% of match fee fine
+j027,Raiders,Ethan Sanders,Regular season,Round 17,Careless High Tackle,Fine,0,1000,$1000 fine
+j028,Raiders,Morgan Smithies,Regular season,Round 16,Dangerous Contact,Fine,0,1000,$1000 fine
+j029,Raiders,Corey Horsburgh,Regular season,Round 15,Careless High Tackle,Fine,0,3000,$3000 fine
+j030,Raiders,Corey Horsburgh,Regular season,Round 10,Careless High Tackle,Fine,0,1800,$1800 fine
+j031,Raiders,Corey Horsburgh,Regular season,Round 8,Careless High Tackle,Fine,0,1000,$1000 fine
+j032,Raiders,Hudson Young,Regular season,Round 7,Careless High Tackle,Suspension,2,,Suspended 2 matches
+j033,Raiders,Hudson Young,Regular season,Round 5,Contrary Conduct,Fine,0,1000,$1000 fine
+j034,Raiders,Kaeo Weekes,Regular season,Round 5,Careless High Tackle,Fine,0,1000,$1000 fine
+j035,Raiders,Josh Papalii,Regular season,Round 3,Careless High Tackle,Suspension,1,,Suspended 1 match
+j036,Raiders,Joe Tapine,Regular season,Round 3,Careless High Tackle,Fine,0,1000,$1000 fine
+j037,Raiders,Mark Tuilalii,Pre-season,Pre-Season Round 2,Dangerous Contact,Suspension,1,,Suspended 1 match
+j038,Bulldogs,Viliame Kikau,Regular season,Round 26,Dangerous Contact,Fine,0,1000,$1000 fine
+j039,Bulldogs,Jonathan Sua,Regular season,Round 25,Dangerous Contact,Suspension,1,,Suspended 1 match
+j040,Bulldogs,Jacob Kiraz,Regular season,Round 25,Dangerous Contact,Fine,0,1000,$1000 fine
+j041,Bulldogs,Jaeman Salmon,Regular season,Round 25,Dangerous Contact,Fine,0,1000,$1000 fine
+j042,Bulldogs,Jaeman Salmon,Regular season,Round 25,Careless High Tackle,Fine,0,1000,$1000 fine
+j043,Bulldogs,Jake Turpin,Regular season,Round 25,Careless High Tackle,Fine,0,1000,$1000 fine
+j044,Bulldogs,Kurt Mann,Regular season,Round 23,Dangerous Contact,Fine,0,1000,$1000 fine
+j045,Bulldogs,Kurt Mann,Regular season,Round 23,Careless High Tackle,Fine,0,1000,$1000 fine
+j046,Bulldogs,Harry Hayes,Regular season,Round 23,Careless High Tackle,Fine,0,1800,$1800 fine
+j047,Bulldogs,Max King,Regular season,Round 22,Careless High Tackle,Fine,0,1800,$1800 fine
+j048,Bulldogs,Enari Tuala,Regular season,Round 20,Careless High Tackle,Fine,0,750,$750 fine
+j049,Bulldogs,Matt Burton,Regular season,Round 17,Dangerous Contact,Fine,0,3000,$3000 fine
+j050,Bulldogs,Sitili Tupouniua,Regular season,Round 13,Shoulder Charge,Fine,0,3000,$3000 fine
+j051,Bulldogs,Max King,Regular season,Round 12,Careless High Tackle,Fine,0,1000,$1000 fine
+j052,Bulldogs,Connor Tracey,Regular season,Round 11,Careless High Tackle,Fine,0,750,$750 fine
+j053,Bulldogs,Jacob Preston,Regular season,Round 10,Dangerous Contact,Fine,0,1000,$1000 fine
+j054,Bulldogs,Jonathan Sua,Regular season,Round 9,Careless High Tackle,Fine,0,1000,$1000 fine
+j055,Bulldogs,Harry Hayes,Regular season,Round 8,Dangerous Contact [Tripping],Suspension,1,,Suspended 1 match
+j056,Bulldogs,Matt Burton,Regular season,Round 8,Dangerous Throw,Fine,0,2500,$2500 fine
+j057,Bulldogs,Stephen Crichton,Regular season,Round 8,Dangerous Contact [Tripping],Fine,0,1000,$1000 fine
+j058,Bulldogs,Sitili Tupouniua,Regular season,Round 7,Shoulder Charge,Fine,0,1500,$1500 fine
+j059,Bulldogs,Matt Burton,Regular season,Round 7,Careless High Tackle,Fine,0,1000,$1000 fine
+j060,Bulldogs,Kurt Mann,Regular season,Round 6,Careless High Tackle,Fine,0,1000,$1000 fine
+j061,Bulldogs,Sean O'Sullivan,Regular season,Round 5,Careless High Tackle,Fine,0,1000,$1000 fine
+j062,Bulldogs,Viliame Kikau,Regular season,Round 4,Dangerous Contact,Fine,0,1500,$1500 fine
+j063,Bulldogs,Lachlan Galvin,Regular season,Round 4,Dangerous Contact,Fine,0,1800,$1800 fine
+j064,Bulldogs,Lachlan Galvin,Regular season,Round 3,Dangerous Contact,Fine,0,1000,$1000 fine
+j065,Bulldogs,Josh Curran,Pre-season,Pre-Season Round 2,Dangerous Contact,Fine,0,1000,$1000 fine
+j066,Bulldogs,Zyon Mai'u,Pre-season,Pre-Season Round 1,Dangerous Contact,Fine,0,1000,$1000 fine
+j067,Sharks,Ronaldo Mulitalo,World Cup,World Cup round 3,Careless High Tackle,Suspension,1,,Suspended 1 match
+j068,Sharks,KL Iro,Finals,Finals Week 1,Careless High Tackle,Fine,0,1000,$1000 fine
+j069,Sharks,Michael Gabrael,Regular season,Round 27,Careless High Tackle,Suspension,2,,Suspended 2 matches
+j070,Sharks,Ronaldo Mulitalo,Regular season,Round 27,Contrary Conduct,Fine,0,1000,$1000 fine
+j071,Sharks,Addin Fonua-Blake,Regular season,Round 27,Dangerous Contact,Fine,0,1800,$1800 fine
+j072,Sharks,Tom Hazelton,Regular season,Round 26,Dangerous Contact,Suspension,1,,Suspended 1 match
+j073,Sharks,Briton Nikora,Regular season,Round 25,Dangerous Contact,Fine,0,1000,$1000 fine
+j074,Sharks,Addin Fonua-Blake,Regular season,Round 23,Careless High Tackle,Suspension,1,,Suspended 1 match
+j075,Sharks,Teig Wilton,Regular season,Round 22,Crusher Tackle,Fine,0,3000,$3000 fine
+j076,Sharks,Teig Wilton,Regular season,Round 22,Careless High Tackle,Fine,0,1800,$1800 fine
+j077,Sharks,Teig Wilton,Regular season,Round 22,Careless High Tackle,Fine,0,1800,$1800 fine
+j078,Sharks,Sione Katoa,Regular season,Round 19,Careless High Tackle,Fine,0,1000,$1000 fine
+j079,Sharks,Jesse Ramien,Regular season,Round 18,Careless High Tackle,Fine,0,1800,$1800 fine
+j080,Sharks,Ronaldo Mulitalo,Regular season,Round 15,Careless High Tackle,Fine,0,1000,$1000 fine
+j081,Sharks,Cam McInnes,Regular season,Round 15,Careless High Tackle,Fine,0,1800,$1800 fine
+j082,Sharks,Jesse Ramien,Regular season,Round 13,Dangerous Contact,Fine,0,3000,$3000 fine
+j083,Sharks,Teig Wilton,Regular season,Round 13,Dangerous Contact,Fine,0,1000,$1000 fine
+j084,Sharks,Tom Hazelton,Regular season,Round 10,Careless High Tackle,Fine,0,1800,$1800 fine
+j085,Sharks,Jesse Colquhoun,Regular season,Round 10,Dangerous Contact,Fine,0,1800,$1800 fine
+j086,Sharks,Cam McInnes,Regular season,Round 10,Careless High Tackle,Fine,0,1000,$1000 fine
+j087,Sharks,Tom Hazelton,Regular season,Round 9,Dangerous Contact,Fine,0,1000,$1000 fine
+j088,Sharks,Billy Burns,Regular season,Round 8,Dangerous Contact,Fine,0,1800,$1800 fine
+j089,Sharks,Billy Burns,Regular season,Round 6,Careless High Tackle,Fine,0,1800,$1800 fine
+j090,Sharks,Jesse Ramien,Regular season,Round 3,Careless High Tackle,Fine,0,1800,$1800 fine
+j091,Sharks,Blayke Brailey,Regular season,Round 3,Dangerous Contact [Tripping],Fine,0,100,$100 fine
+j092,Sharks,Jesse Ramien,Regular season,Round 2,Shoulder Charge,Fine,0,1500,$1500 fine
+j093,Sharks,Briton Nikora,Regular season,Round 1,Dangerous Contact,Fine,0,1800,$1800 fine
+j094,Sharks,Sam Stonestreet,Pre-season,Pre-Season Round 2,Dangerous Contact,Fine,0,1000,$1000 fine
+j095,Dolphins,Morgan Knowles,Finals,Finals Week 3,Careless High Tackle,Fine,0,750,$750 fine
+j096,Dolphins,Isaiya Katoa,Finals,Finals Week 3,Careless High Tackle,Fine,0,3000,$3000 fine
+j097,Dolphins,Selwyn Cobbo,Finals,Finals Week 1,Contrary Conduct,Fine,0,750,$750 fine
+j098,Dolphins,Jamayne Isaako,Regular season,Round 27,Dangerous Contact [Tripping],Fine,0,750,$750 fine
+j099,Dolphins,Thomas Flegler,Regular season,Round 26,Crusher Tackle,Fine,0,3000,$3000 fine
+j100,Dolphins,Kurt Donoghoe,Regular season,Round 26,Careless High Tackle,Fine,0,1800,$1800 fine
+j101,Dolphins,Morgan Knowles,Regular season,Round 26,Dangerous Contact,Fine,0,3000,$3000 fine
+j102,Dolphins,Thomas Flegler,Regular season,Round 25,Dangerous Contact,Fine,0,1000,$1000 fine
+j103,Dolphins,Jack Bostock,Regular season,Round 25,Dangerous Throw,Fine,0,1000,$1000 fine
+j104,Dolphins,Connelly Lemuelu,Regular season,Round 24,Dangerous Contact,Fine,0,1000,$1000 fine
+j105,Dolphins,Morgan Knowles,Regular season,Round 23,Careless High Tackle,Fine,0,1800,$1800 fine
+j106,Dolphins,Morgan Knowles,Regular season,Round 20,Careless High Tackle,Fine,0,1000,$1000 fine
+j107,Dolphins,Kurt Donoghoe,Regular season,Round 15,Careless High Tackle,Fine,0,1000,$1000 fine
+j108,Dolphins,Tom Flegler,Regular season,Round 10,Careless High Tackle,Fine,0,1800,$1800 fine
+j109,Dolphins,Kulikefu Finefeuiaki,Regular season,Round 9,Careless High Tackle,Fine,0,1000,$1000 fine
+j110,Dolphins,Kodi Nikorima,Regular season,Round 7,Dangerous Contact,Suspension,2,,Suspended 2 matches
+j111,Dolphins,Morgan Knowles,Regular season,Round 7,Dangerous Contact,Fine,0,1000,$1000 fine
+j112,Dolphins,Tom Gilbert,Regular season,Round 7,Dangerous Contact,Fine,0,1000,$1000 fine
+j113,Dolphins,Connelly Lemuelu,Regular season,Round 5,Careless High Tackle,Fine,0,1000,$1000 fine
+j114,Dolphins,Brad Schneider,Regular season,Round 2,Dangerous Throw,Fine,0,2500,$2500 fine
+j115,Dolphins,Francis Molo,Pre-season,Pre-Season Round 3,Careless High Tackle,Suspension,3,,Suspended 3 matches
+j116,Dolphins,Francis Molo,Pre-season,Pre-Season Round 3,Careless High Tackle,Fine,0,3000,$3000 fine
+j117,Dolphins,Tom Flegler,Pre-season,Pre-Season Round 3,Careless High Tackle,Fine,0,750,$750 fine
+j118,Dolphins,Noah Fien,Pre-season,Pre-Season Round 2,Dangerous Contact,Fine,0,1000,$1000 fine
+j119,Titans,Tino Fa'asuamaleaui,World Cup,World Cup semi-final,Careless High Tackle,Warning,0,,Warning
+j120,Titans,Moeaki Fotuaika,Regular season,Round 27,Contrary Conduct,Fine,0,3000,$3000 fine
+j121,Titans,Moeaki Fotuaika,Regular season,Round 24,Careless High Tackle,Fine,0,1800,$1800 fine
+j122,Titans,Chris Randall,Regular season,Round 24,Careless High Tackle,Fine,0,1000,$1000 fine
+j123,Titans,Oliver Pascoe,Regular season,Round 21,Careless High Tackle,Fine,0,1000,$1000 fine
+j124,Titans,Dean Ieremia,Regular season,Round 20,Dangerous Contact,Fine,0,750,$750 fine
+j125,Titans,Moeaki Fotuaika,Regular season,Round 17,Careless High Tackle,Fine,0,1800,$1800 fine
+j126,Titans,Sam Verrills,Regular season,Round 16,Careless High Tackle,Fine,0,1000,$1000 fine
+j127,Titans,Jaylan De Groot,Regular season,Round 12,Dangerous Contact,Fine,0,1000,$1000 fine
+j128,Titans,Arama Hau,Regular season,Round 11,Dangerous Contact [Tripping],Fine,0,1000,$1000 fine
+j129,Titans,Moeaki Fotuaika,Regular season,Round 10,Dangerous Contact,Fine,0,3000,$3000 fine
+j130,Titans,AJ Brimson,Regular season,Round 5,Dangerous Contact,Fine,0,1000,$1000 fine
+j131,Titans,Moeaki Fotuaika,Regular season,Round 4,Careless High Tackle,Fine,0,1000,$1000 fine
+j132,Titans,Sam Verrills,Regular season,Round 3,Careless High Tackle,Fine,0,1000,$1000 fine
+j133,Titans,Moeaki Fotuaika,Regular season,Round 2,Careless High Tackle,Fine,0,1000,$1000 fine
+j134,Titans,Tino Fa'asuamaleaui,Regular season,Round 1,Shoulder Charge,Fine,0,1500,$1500 fine
+j135,Titans,Tuki Simpkins,Regular season,Round 1,Careless High Tackle,Fine,0,1000,$1000 fine
+j136,Titans,Tony Francis,Pre-season,Pre-Season Round 2,Shoulder Charge,Fine,0,1500,$1500 fine
+j137,Sea Eagles,Brandon Wakeham,World Cup,World Cup round 3,Striking,Suspension,1,,Suspended 1 match
+j138,Sea Eagles,Ben Trbojevic,Regular season,Round 27,Dangerous Contact,Fine,0,1000,$1000 fine
+j139,Sea Eagles,Simione Laiafi,Regular season,Round 24,Careless High Tackle,Fine,0,1000,$1000 fine
+j140,Sea Eagles,Jason Saab,Regular season,Round 23,Careless High Tackle,Fine,0,1800,$1800 fine
+j141,Sea Eagles,Josh Feledy,Regular season,Round 21,Careless High Tackle,Fine,0,750,$750 fine
+j142,Sea Eagles,Lehi Hopoate,Regular season,Round 19,Careless High Tackle,Fine,0,1800,$1800 fine
+j143,Sea Eagles,Jake Trbojevic,Regular season,Round 19,Dangerous Contact,Fine,0,1000,$1000 fine
+j144,Sea Eagles,Taniela Paseka,Regular season,Round 17,Careless High Tackle,Fine,0,1000,$1000 fine
+j145,Sea Eagles,Jake Simpkin,Regular season,Round 14,Dangerous Contact,Fine,0,1000,$1000 fine
+j146,Sea Eagles,Lehi Hopoate,Regular season,Round 11,Contrary Conduct,Suspension,1,,Suspended 1 match
+j147,Sea Eagles,Brandon Wakeham,Regular season,Round 10,Careless High Tackle,Suspension,1,,Suspended 1 match
+j148,Sea Eagles,Ben Trbojevic,Regular season,Round 9,Careless High Tackle,Fine,0,1800,$1800 fine
+j149,Sea Eagles,Luke Brooks,Regular season,Round 9,Dangerous Contact [Tripping],Fine,0,1800,$1800 fine
+j150,Sea Eagles,Haumole Olakau'atu,Regular season,Round 8,Careless High Tackle,Fine,0,1800,$1800 fine
+j151,Sea Eagles,Haumole Olakau'atu,Regular season,Round 8,Careless High Tackle,Fine,0,1800,$1800 fine
+j152,Sea Eagles,Clayton Faulalo,Regular season,Round 7,Dangerous Contact,Fine,0,1000,$1000 fine
+j153,Sea Eagles,Haumole Olakau'atu,Regular season,Round 6,Careless High Tackle,Fine,0,1000,$1000 fine
+j154,Sea Eagles,Jason Saab,Regular season,Round 4,Careless High Tackle,Suspension,1,,Suspended 1 match
+j155,Sea Eagles,Ben Trbojevic,Regular season,Round 4,Dangerous Contact,Fine,0,1000,$1000 fine
+j156,Sea Eagles,Luke Brooks,Regular season,Round 4,Dangerous Contact,Fine,0,1000,$1000 fine
+j157,Sea Eagles,Reuben Garrick,Regular season,Round 2,Dangerous Contact,Fine,0,1000,$1000 fine
+j158,Sea Eagles,Jake Trbojevic,Regular season,Round 1,Crusher Tackle,Fine,0,1000,$1000 fine
+j159,Sea Eagles,Nathan Brown,Pre-season,Pre-Season Round 3,Careless High Tackle,Fine,0,1000,$1000 fine
+j160,Storm,Josh King,Regular season,Round 27,Crusher Tackle,Fine,0,3000,$3000 fine
+j161,Storm,Moses Leo,Regular season,Round 26,Careless High Tackle,Fine,0,1000,$1000 fine
+j162,Storm,Harry Grant,Regular season,Round 26,Careless High Tackle,Fine,0,1000,$1000 fine
+j163,Storm,Josh King,Regular season,Round 25,Dangerous Contact,Fine,0,1000,$1000 fine
+j164,Storm,Cameron Munster,Regular season,Round 23,Dangerous Contact,Fine,0,750,$750 fine
+j165,Storm,Trent Toelau,Regular season,Round 22,Careless High Tackle,Fine,0,1000,$1000 fine
+j166,Storm,Oryn Keeley,Regular season,Round 22,Dangerous Contact,Fine,0,1800,$1800 fine
+j167,Storm,Jack Hetherington,Regular season,Round 20,Careless High Tackle,Fine,0,1000,$1000 fine
+j168,Storm,Jack Howarth,Regular season,Round 20,Crusher Tackle,Fine,0,1500,$1500 fine
+j169,Storm,Oryn Keeley,Regular season,Round 19,Dangerous Contact [Tripping],Fine,0,1000,$1000 fine
+j170,Storm,Harry Grant,State of Origin,Origin One,Careless High Tackle,Fine,0,,7% of match fee fine
+j171,Storm,Nick Meaney,Regular season,Round 8,Careless High Tackle,Fine,0,1000,$1000 fine
+j172,Storm,Manaia Waitere,Regular season,Round 7,Careless High Tackle,Fine,0,1800,$1800 fine
+j173,Storm,Jahrome Hughes,Regular season,Round 6,Careless High Tackle,Fine,0,1000,$1000 fine
+j174,Storm,Trent Loiero,Regular season,Round 6,Careless High Tackle,Fine,0,3000,$3000 fine
+j175,Storm,Trent Loiero,Regular season,Round 5,Dangerous Contact,Fine,0,3000,$3000 fine
+j176,Storm,Manaia Waitere,Regular season,Round 4,Careless High Tackle,Fine,0,1000,$1000 fine
+j177,Knights,Kalyn Ponga,Finals,Grand Final,Careless High Tackle,Fine,0,1000,$1000 fine
+j178,Knights,Phoenix Crossland,Finals,Finals Week 3,Dangerous Contact,Suspension,4,,Suspended 4 matches
+j179,Knights,Jacob Saifiti,Regular season,Round 26,Reckless High Tackle,Suspension,4,,Suspended 4 matches
+j180,Knights,Tyson Frizell,Regular season,Round 25,Dangerous Contact,Suspension,1,,Suspended 1 match
+j181,Knights,Dom Young,Regular season,Round 25,Dangerous Contact,Suspension,1,,Suspended 1 match
+j182,Knights,Jermaine McEwen,Regular season,Round 25,Careless High Tackle,Fine,0,3000,$3000 fine
+j183,Knights,Dane Gagai,Regular season,Round 23,Dangerous Throw,Fine,0,1000,$1000 fine
+j184,Knights,Jermaine McEwen,Regular season,Round 22,Contrary Conduct,Fine,0,1000,$1000 fine
+j185,Knights,Jermaine McEwen,Regular season,Round 22,Dangerous Contact,Fine,0,1000,$1000 fine
+j186,Knights,Lachlan Crouch,Regular season,Round 20,Dangerous Throw,Fine,0,1000,$1000 fine
+j187,Knights,Trey Mooney,Regular season,Round 17,Careless High Tackle,Fine,0,1800,$1800 fine
+j188,Knights,Greg Marzhew,Regular season,Round 16,Careless High Tackle,Fine,0,1800,$1800 fine
+j189,Knights,Kalyn Ponga,State of Origin,Origin One,Shoulder Charge,Fine,0,,23% of match fee fine
+j190,Knights,Dylan Brown,Regular season,Round 9,Dangerous Contact,Fine,0,1000,$1000 fine
+j191,Knights,Greg Marzhew,Regular season,Round 5,Dangerous Contact,Fine,0,1000,$1000 fine
+j192,Knights,Trey Mooney,Regular season,Round 3,Dangerous Contact,Suspension,1,,Suspended 1 match
+j193,Knights,Phoenix Crossland,Regular season,Round 3,Dangerous Contact,Fine,0,1000,$1000 fine
+j194,Knights,Dane Gagai,Regular season,Round 3,Dangerous Contact,Fine,0,1000,$1000 fine
+j195,Knights,Tyson Frizell,Regular season,Round 1,Dangerous Contact,Fine,0,1000,$1000 fine
+j196,Cowboys,Griffin Neame,Finals,Finals Week 1,Careless High Tackle,Fine,0,1800,$1800 fine
+j197,Cowboys,Heilum Luki,Regular season,Round 24,Careless High Tackle,Fine,0,3000,$3000 fine
+j198,Cowboys,Griffin Neame,Regular season,Round 21,Careless High Tackle,Suspension,1,,Suspended 1 match
+j199,Cowboys,Jaxon Purdue,Regular season,Round 21,Dangerous Contact,Fine,0,1000,$1000 fine
+j200,Cowboys,Heilum Luki,Regular season,Round 20,Dangerous Contact,Fine,0,1800,$1800 fine
+j201,Cowboys,Tom Chester,Regular season,Round 19,Careless High Tackle,Fine,0,3000,$3000 fine
+j202,Cowboys,Heilum Luki,Regular season,Round 17,Careless High Tackle,Fine,0,1000,$1000 fine
+j203,Cowboys,Jason Taumalolo,Regular season,Round 16,Dangerous Throw,Fine,0,750,$750 fine
+j204,Cowboys,Tom Chester,Regular season,Round 14,Careless High Tackle,Fine,0,3000,$3000 fine
+j205,Cowboys,Tom Chester,Regular season,Round 11,Dangerous Contact,Fine,0,1800,$1800 fine
+j206,Cowboys,Matt Lodge,Regular season,Round 11,Careless High Tackle,Fine,0,750,$750 fine
+j207,Cowboys,Scott Drinkwater,Regular season,Round 10,Dangerous Contact,Fine,0,1000,$1000 fine
+j208,Cowboys,Reuben Cotter,Regular season,Round 8,Dangerous Contact,Fine,0,1000,$1000 fine
+j209,Cowboys,Reuben Cotter,Regular season,Round 8,Careless High Tackle,Fine,0,1000,$1000 fine
+j210,Cowboys,Reed Mahoney,Regular season,Round 8,Contrary Conduct,Fine,0,1000,$1000 fine
+j211,Cowboys,Coen Hess,Regular season,Round 7,Dangerous Contact,Fine,0,1800,$1800 fine
+j212,Cowboys,Heilum Luki,Regular season,Round 5,Dangerous Contact,Fine,0,1800,$1800 fine
+j213,Cowboys,Tom Chester,Regular season,Round 3,Careless High Tackle,Suspension,1,,Suspended 1 match
+j214,Cowboys,Heilum Luki,Regular season,Round 2,Careless High Tackle,Fine,0,1000,$1000 fine
+j215,Cowboys,Braidon Burns,Regular season,Round 1,Careless High Tackle,Fine,0,1800,$1800 fine
+j216,Cowboys,Zac Laybutt,Pre-season,Pre-Season Round 2,Dangerous Throw,Suspension,2,,Suspended 2 matches
+j217,Cowboys,Zac Herdegen,Pre-season,Pre-Season Round 1,Dangerous Contact,Fine,0,1000,$1000 fine
+j218,Eels,Ronald Volkman,World Cup,World Cup semi-final,Dangerous Contact,Warning,0,,Warning
+j219,Eels,Junior Paulo,World Cup,World Cup round 3,Shoulder Charge,Warning,0,,Warning
+j220,Eels,Jack Williams,Regular season,Round 27,Dangerous Contact,Fine,0,1800,$1800 fine
+j221,Eels,Junior Paulo,Regular season,Round 26,Dangerous Contact,Fine,0,1800,$1800 fine
+j222,Eels,Will Penisini,Regular season,Round 25,Careless High Tackle,Fine,0,1000,$1000 fine
+j223,Eels,Jack de Belin,Regular season,Round 23,Dangerous Contact,Fine,0,1000,$1000 fine
+j224,Eels,Junior Paulo,Regular season,Round 22,Dangerous Contact,Fine,0,750,$750 fine
+j225,Eels,Jack Williams,Regular season,Round 22,Careless High Tackle,Fine,0,1800,$1800 fine
+j226,Eels,Jordan Samrani,Regular season,Round 19,Shoulder Charge,Fine,0,1500,$1500 fine
+j227,Eels,Sean Russell,Regular season,Round 17,Dangerous Contact,Fine,0,1800,$1800 fine
+j228,Eels,Tallyn Da Silva,Regular season,Round 14,Careless High Tackle,Fine,0,1800,$1800 fine
+j229,Eels,Jack Williams,Regular season,Round 14,Careless High Tackle,Fine,0,1000,$1000 fine
+j230,Eels,Kitione Kautoga,Regular season,Round 14,Dangerous Contact [Tripping],Fine,0,750,$750 fine
+j231,Eels,Kelma Tuilagi,Regular season,Round 14,Dangerous Contact,Fine,0,1000,$1000 fine
+j232,Eels,Tallyn Da Silva,Regular season,Round 8,Dangerous Throw,Fine,0,1000,$1000 fine
+j233,Eels,Toni Mataele,Regular season,Round 7,Careless High Tackle,Fine,0,1000,$1000 fine
+j234,Eels,Sean Russell,Regular season,Round 5,Dangerous Contact,Fine,0,750,$750 fine
+j235,Eels,J'maine Hopgood,Regular season,Round 1,Careless High Tackle,Suspension,1,,Suspended 1 match
+j236,Eels,Jack Williams,Pre-season,Pre-Season Round 3,Careless High Tackle,Fine,0,1000,$1000 fine
+j237,Panthers,Nathan Cleary,Finals,Finals Week 1,Dangerous Contact,Fine,0,1000,$1000 fine
+j238,Panthers,Isaiah Papali'i,Regular season,Round 27,Dangerous Contact,Fine,0,1000,$1000 fine
+j239,Panthers,Jack Cogger,Regular season,Round 25,Careless High Tackle,Suspension,3,,Suspended 3 matches
+j240,Panthers,Jack Cogger,Regular season,Round 25,Dangerous Contact,Fine,0,3000,$3000 fine
+j241,Panthers,Freddy Lussick,Regular season,Round 24,Dangerous Contact,Fine,0,1800,$1800 fine
+j242,Panthers,Paul Alamoti,Regular season,Round 23,Dangerous Throw,Fine,0,1000,$1000 fine
+j243,Panthers,Moses Leota,Regular season,Round 22,Crusher Tackle,Fine,0,3000,$3000 fine
+j244,Panthers,Freddy Lussick,Regular season,Round 20,Dangerous Contact,Fine,0,750,$750 fine
+j245,Panthers,Jack Cogger,Regular season,Round 18,Careless High Tackle,Suspension,2,,Suspended 2 matches
+j246,Panthers,Moses Leota,Regular season,Round 17,Contrary Conduct,Fine,0,1000,$1000 fine
+j247,Panthers,Jack Cogger,Regular season,Round 9,Careless High Tackle,Suspension,1,,Suspended 1 match
+j248,Panthers,Casey McLean,Regular season,Round 6,Careless High Tackle,Suspension,1,,Suspended 1 match
+j249,Panthers,Mitch Kenny,Regular season,Round 4,Dangerous Contact,Suspension,1,,Suspended 1 match
+j250,Panthers,Nathan Cleary,Pre-season,Pre-Season Round 3,Careless High Tackle,Fine,0,1800,$1800 fine
+j251,Rabbitohs,Cody Walker,Finals,Finals Week 1,Careless High Tackle,Fine,0,1800,$1800 fine
+j252,Rabbitohs,Brandon Smith,Regular season,Round 26,Careless High Tackle,Fine,0,1800,$1800 fine
+j253,Rabbitohs,Latrell Mitchell,Regular season,Round 26,Careless High Tackle,Fine,0,1000,$1000 fine
+j254,Rabbitohs,Sean Keppie,Regular season,Round 23,Dangerous Contact,Fine,0,1000,$1000 fine
+j255,Rabbitohs,Brandon Smith,Regular season,Round 22,Careless High Tackle,Fine,0,750,$750 fine
+j256,Rabbitohs,David Fifita,Regular season,Round 20,Dangerous Contact,Suspension,2,,Suspended 2 matches
+j257,Rabbitohs,Cameron Murray,Regular season,Round 19,Careless High Tackle,Fine,0,1000,$1000 fine
+j258,Rabbitohs,Cody Walker,Regular season,Round 18,Contrary Conduct,Suspension,1,,Suspended 1 match
+j259,Rabbitohs,Bronson Garlick,Regular season,Round 14,Careless High Tackle,Fine,0,750,$750 fine
+j260,Rabbitohs,Campbell Graham,Regular season,Round 11,Dangerous Contact [Tripping],Fine,0,750,$750 fine
+j261,Rabbitohs,Peter Mamouzelos,Regular season,Round 7,Dangerous Contact,Fine,0,750,$750 fine
+j262,Rabbitohs,Peter Mamouzelos,Regular season,Round 7,Careless High Tackle,Fine,0,750,$750 fine
+j263,Rabbitohs,Latrell Mitchell,Regular season,Round 6,Careless High Tackle,Fine,0,1800,$1800 fine
+j264,Rabbitohs,Latrell Mitchell,Regular season,Round 3,Careless High Tackle,Fine,0,1000,$1000 fine
+j265,Rabbitohs,David Fifita,Regular season,Round 2,Careless High Tackle,Fine,0,1000,$1000 fine
+j266,Dragons,Blake Lawrie,Regular season,Round 27,Shoulder Charge,Suspension,2,,Suspended 2 matches
+j267,Dragons,Kyle Flanagan,Regular season,Round 27,Dangerous Contact,Fine,0,1000,$1000 fine
+j268,Dragons,Tyrell Sloan,Regular season,Round 27,Contrary Conduct,Fine,0,1000,$1000 fine
+j269,Dragons,Connor Muhleisen,Regular season,Round 26,Dangerous Contact,Fine,0,750,$750 fine
+j270,Dragons,Setu Tu,Regular season,Round 22,Dangerous Contact,Fine,0,1000,$1000 fine
+j271,Dragons,Toby Couchman,Regular season,Round 21,Careless High Tackle,Fine,0,1800,$1800 fine
+j272,Dragons,Josh Kerr,Regular season,Round 21,Dangerous Contact,Fine,0,1000,$1000 fine
+j273,Dragons,Ryan Couchman,Regular season,Round 13,Dangerous Contact,Fine,0,1800,$1800 fine
+j274,Dragons,Toby Couchman,Regular season,Round 13,Shoulder Charge,Fine,0,1500,$1500 fine
+j275,Dragons,Luciano Leilua,Regular season,Round 11,Dangerous Contact,Fine,0,1800,$1800 fine
+j276,Dragons,Loko Pasifiki Tonga,Regular season,Round 11,Shoulder Charge,Fine,0,1500,$1500 fine
+j277,Dragons,Luciano Leilua,Regular season,Round 8,Dangerous Contact,Suspension,1,,Suspended 1 match
+j278,Dragons,Jaydn Su'A,Regular season,Round 7,Shoulder Charge,Suspension,3,,Suspended 3 matches
+j279,Dragons,Emre Guler,Regular season,Round 7,Dangerous Contact,Fine,0,1800,$1800 fine
+j280,Dragons,Emre Guler,Regular season,Round 7,Dangerous Contact,Fine,0,1800,$1800 fine
+j281,Dragons,David Fale,Regular season,Round 5,Dangerous Contact,Suspension,1,,Suspended 1 match
+j282,Dragons,Hame Sele,Regular season,Round 5,Crusher Tackle,Fine,0,1500,$1500 fine
+j283,Dragons,Ryan Couchman,Regular season,Round 3,Dangerous Contact,Suspension,4,,Suspended 4 matches
+j284,Dragons,Emre Guler,Regular season,Round 2,Careless High Tackle,Fine,0,1000,$1000 fine
+j285,Dragons,Christian Tuipulotu,Regular season,Round 1,Shoulder Charge,Fine,0,1500,$1500 fine
+j286,Roosters,Spencer Leniu,World Cup,World Cup semi-final,Contrary Conduct,Suspension,2,,Suspended 2 matches
+j287,Roosters,Victor Radley,Finals,Finals Week 3,Dangerous Contact,Fine,0,3000,$3000 fine
+j288,Roosters,Lindsay Collins,Finals,Finals Week 2,Dangerous Contact,Fine,0,1000,$1000 fine
+j289,Roosters,Billy Smith,Finals,Finals Week 2,Dangerous Contact,Fine,0,1000,$1000 fine
+j290,Roosters,Daly Cherry-Evans,Finals,Finals Week 2,Dangerous Contact [Tripping],Fine,0,1000,$1000 fine
+j291,Roosters,Tommy Talau,Regular season,Round 27,Dangerous Contact,Fine,0,750,$750 fine
+j292,Roosters,Siua Wong,Regular season,Round 26,Careless High Tackle,Fine,0,1000,$1000 fine
+j293,Roosters,Victor Radley,Regular season,Round 26,Careless High Tackle,Fine,0,3000,$3000 fine
+j294,Roosters,Victor Radley,Regular season,Round 24,Careless High Tackle,Fine,0,3000,$3000 fine
+j295,Roosters,Victor Radley,Regular season,Round 23,Careless High Tackle,Fine,0,1800,$1800 fine
+j296,Roosters,Egan Butcher,Regular season,Round 21,Careless High Tackle,Fine,0,750,$750 fine
+j297,Roosters,Nat Butcher,Regular season,Round 21,Careless High Tackle,Fine,0,1800,$1800 fine
+j298,Roosters,Cody Ramsey,Regular season,Round 20,Dangerous Contact,Fine,0,1000,$1000 fine
+j299,Roosters,Nat Butcher,Regular season,Round 17,Dangerous Contact,Suspension,1,,Suspended 1 match
+j300,Roosters,Lindsay Collins,Regular season,Round 17,Careless High Tackle,Fine,0,1000,$1000 fine
+j301,Roosters,Sam Walker,Regular season,Round 17,Shoulder Charge,Fine,0,1500,$1500 fine
+j302,Roosters,Victor Radley,State of Origin,Origin Two,Dangerous Contact,Fine,0,,7% of match fee fine
+j303,Roosters,Hugo Savala,Regular season,Round 14,Careless High Tackle,Fine,0,1000,$1000 fine
+j304,Roosters,Siua Wong,Regular season,Round 13,Contrary Conduct,Fine,0,1800,$1800 fine
+j305,Roosters,Victor Radley,Regular season,Round 10,Careless High Tackle,Suspension,1,,Suspended 1 match
+j306,Roosters,Lindsay Collins,Regular season,Round 2,Shoulder Charge,Fine,0,1500,$1500 fine
+j307,Roosters,Siua Wong,Regular season,Round 2,Shoulder Charge,Fine,0,1500,$1500 fine
+j308,Warriors,James Fisher-Harris,World Cup,World Cup semi-final,Dangerous Contact,Warning,0,,Warning
+j309,Warriors,Ali Leiataua,Finals,Finals Week 2,Careless High Tackle,Fine,0,1000,$1000 fine
+j310,Warriors,Adam Pompey,Finals,Finals Week 1,Shoulder Charge,Fine,0,3000,$3000 fine
+j311,Warriors,Kurt Capewell,Finals,Finals Week 1,Contrary Conduct,Fine,0,750,$750 fine
+j312,Warriors,Charnze Nicoll-Klokstad,Regular season,Round 24,Dangerous Contact,Suspension,2,,Suspended 2 matches
+j313,Warriors,Jacob Laban,Regular season,Round 24,Dangerous Contact,Fine,0,1000,$1000 fine
+j314,Warriors,Tanner Stowers-Smith,Regular season,Round 24,Careless High Tackle,Fine,0,1000,$1000 fine
+j315,Warriors,James Fisher-Harris,Regular season,Round 19,Dangerous Contact,Fine,0,1000,$1000 fine
+j316,Warriors,Erin Clark,Regular season,Round 16,Dangerous Contact,Fine,0,1000,$1000 fine
+j317,Warriors,Eddie Ieremia-Toeava,Regular season,Round 15,Careless High Tackle,Fine,0,1000,$1000 fine
+j318,Warriors,Te Maire Martin,Regular season,Round 12,Dangerous Contact,Fine,0,1000,$1000 fine
+j319,Warriors,Alofiana Khan-Pereira,Regular season,Round 11,Careless High Tackle,Fine,0,1000,$1000 fine
+j320,Warriors,Chanel Harris-Tavita,Regular season,Round 8,Dangerous Contact,Fine,0,1000,$1000 fine
+j321,Warriors,Wayde Egan,Regular season,Round 7,Careless High Tackle,Fine,0,1000,$1000 fine
+j322,Warriors,Adam Pompey,Regular season,Round 5,Dangerous Contact,Suspension,2,,Suspended 2 matches
+j323,Warriors,Jackson Ford,Pre-season,Pre-Season Round 3,Dangerous Contact,Fine,0,3000,$3000 fine
+j324,Wests Tigers,Jarome Luai,World Cup,World Cup semi-final,Dangerous Throw,Warning,0,,Warning
+j325,Wests Tigers,Junior Tupou,Regular season,Round 26,Crusher Tackle,Fine,0,1000,$1000 fine
+j326,Wests Tigers,Jock Madden,Regular season,Round 25,Careless High Tackle,Fine,0,1000,$1000 fine
+j327,Wests Tigers,Tony Sukkar,Regular season,Round 24,Careless High Tackle,Fine,0,1000,$1000 fine
+j328,Wests Tigers,Alex Twal,Regular season,Round 22,Careless High Tackle,Fine,0,1800,$1800 fine
+j329,Wests Tigers,Latu Fainu,Regular season,Round 20,Dangerous Contact,Suspension,3,,Suspended 3 matches
+j330,Wests Tigers,Adam Doueihi,Regular season,Round 20,Careless High Tackle,Fine,0,1000,$1000 fine
+j331,Wests Tigers,Heamasi Makasini,Regular season,Round 20,Careless High Tackle,Fine,0,1000,$1000 fine
+j332,Wests Tigers,Alex Twal,Regular season,Round 20,Contrary Conduct,Fine,0,1800,$1800 fine
+j333,Wests Tigers,Bunty Afoa,Regular season,Round 19,Dangerous Contact,Suspension,1,,Suspended 1 match
+j334,Wests Tigers,Patrick Herbert,Regular season,Round 15,Dangerous Contact,Fine,0,3000,$3000 fine
+j335,Wests Tigers,Alex Seyfarth,Regular season,Round 15,Dangerous Contact,Fine,0,3000,$3000 fine
+j336,Wests Tigers,Jarome Luai,Regular season,Round 15,Careless High Tackle,Fine,0,1000,$1000 fine
+j337,Wests Tigers,Mavrik Geyer,Regular season,Round 14,Careless High Tackle,Fine,0,1000,$1000 fine
+j338,Wests Tigers,Patrick Herbert,Regular season,Round 11,Dangerous Contact,Suspension,2,,Suspended 2 matches
+j339,Wests Tigers,Patrick Herbert,Regular season,Round 11,Dangerous Contact,Fine,0,1800,$1800 fine
+j340,Wests Tigers,Jock Madden,Regular season,Round 11,Careless High Tackle,Fine,0,750,$750 fine
+j341,Wests Tigers,Terrell May,Regular season,Round 11,Careless High Tackle,Fine,0,750,$750 fine
+j342,Wests Tigers,Alex Twal,Regular season,Round 10,Dangerous Contact,Fine,0,1000,$1000 fine
+j343,Wests Tigers,Kai Pearce-Paul,Regular season,Round 10,Dangerous Contact,Fine,0,1000,$1000 fine
+j344,Wests Tigers,Alex Seyfarth,Regular season,Round 9,Dangerous Contact,Fine,0,1800,$1800 fine
+j345,Wests Tigers,Api Koroisau,Regular season,Round 8,Dangerous Contact,Suspension,3,,Suspended 3 matches
+j346,Wests Tigers,Fonua Pole,Regular season,Round 8,Shoulder Charge,Fine,0,1500,$1500 fine
+j347,Wests Tigers,Patrick Herbert,Regular season,Round 7,Dangerous Contact,Fine,0,1000,$1000 fine
+j348,Wests Tigers,Samuela Fainu,Regular season,Round 6,Dangerous Contact,Fine,0,1000,$1000 fine
+j349,Wests Tigers,Luke Laulilii,Regular season,Round 5,Dangerous Contact,Suspension,1,,Suspended 1 match
+j350,Wests Tigers,Api Koroisau,Regular season,Round 5,Dangerous Contact,Fine,0,3000,$3000 fine
+j351,Wests Tigers,Api Koroisau,Regular season,Round 3,Dangerous Contact [Tripping],Fine,0,1800,$1800 fine
+j352,Wests Tigers,Api Koroisau,Regular season,Round 2,Dangerous Contact,Fine,0,1000,$1000 fine

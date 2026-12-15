@@ -1,0 +1,117 @@
+season,pos,team,played,won,drawn,lost,pd,pts,finish
+2026,1,Panthers,24,18,0,6,336,42,Lost preliminary final
+2026,2,Warriors,24,18,0,6,310,42,Lost semi-final
+2026,3,Dolphins,24,17,0,7,156,40,Lost preliminary final
+2026,4,Roosters,24,16,0,8,118,38,Premiers
+2026,5,Sharks,24,14,0,10,149,34,Lost semi-final
+2026,6,Rabbitohs,24,14,0,10,113,34,Lost elimination final
+2026,7,Knights,24,14,0,10,42,34,Runners-up
+2026,8,Cowboys,24,13,0,11,-84,32,Lost elimination final
+2026,9,Sea Eagles,24,11,0,13,99,28,
+2026,10,Storm,24,11,0,13,18,28,
+2026,11,Raiders,24,11,0,13,-45,28,
+2026,12,Bulldogs,24,11,0,13,-60,28,
+2026,13,Eels,24,9,0,15,-181,24,
+2026,14,Broncos,24,8,0,16,-206,22,
+2026,15,Wests Tigers,24,8,0,16,-254,22,
+2026,16,Titans,24,6,0,18,-186,18,
+2026,17,Dragons,24,5,0,19,-325,16,Wooden spoon
+2025,1,Raiders,24,19,0,5,148,44,Lost semi-final
+2025,2,Storm,24,17,0,7,212,40,Runners-up
+2025,3,Bulldogs,24,16,0,8,120,38,Lost semi-final
+2025,4,Broncos,24,15,0,9,172,36,Premiers
+2025,5,Sharks,24,15,0,9,109,36,Lost preliminary final
+2025,6,Warriors,24,14,0,10,21,34,Lost elimination final
+2025,7,Panthers,24,13,1,10,107,33,Lost preliminary final
+2025,8,Roosters,24,13,0,11,132,32,Lost elimination final
+2025,9,Dolphins,24,12,0,12,125,30,
+2025,10,Sea Eagles,24,12,0,12,21,30,
+2025,11,Eels,24,10,0,14,-76,26,
+2025,12,Cowboys,24,9,1,14,-146,25,
+2025,13,Wests Tigers,24,9,0,15,-135,24,
+2025,14,Rabbitohs,24,9,0,15,-181,24,
+2025,15,Dragons,24,8,0,16,-130,22,
+2025,16,Titans,24,6,0,18,-199,18,
+2025,17,Knights,24,6,0,18,-300,18,Wooden spoon
+2024,1,Storm,24,19,0,5,243,44,Runners-up
+2024,2,Panthers,24,17,0,7,186,40,Premiers
+2024,3,Roosters,24,16,0,8,275,38,Lost preliminary final
+2024,4,Sharks,24,16,0,8,222,38,Lost preliminary final
+2024,5,Cowboys,24,15,0,9,89,36,Lost semi-final
+2024,6,Bulldogs,24,14,0,10,96,34,Lost elimination final
+2024,7,Sea Eagles,24,13,1,10,113,33,Lost semi-final
+2024,8,Knights,24,12,0,12,-40,30,Lost elimination final
+2024,9,Raiders,24,12,0,12,-127,30,
+2024,10,Dolphins,24,11,0,13,-1,28,
+2024,11,Dragons,24,11,0,13,-126,28,
+2024,12,Broncos,24,10,0,14,-70,26,
+2024,13,Warriors,24,9,1,14,-62,25,
+2024,14,Titans,24,8,0,16,-168,22,
+2024,15,Eels,24,7,0,17,-155,20,
+2024,16,Rabbitohs,24,7,0,17,-188,20,
+2024,17,Wests Tigers,24,6,0,18,-287,18,Wooden spoon
+2023,1,Panthers,24,18,0,6,333,42,Premiers
+2023,2,Broncos,24,18,0,6,214,42,Runners-up
+2023,3,Storm,24,16,0,8,168,38,Lost preliminary final
+2023,4,Warriors,24,16,0,8,124,38,Lost preliminary final
+2023,5,Knights,24,14,1,9,175,35,Lost semi-final
+2023,6,Sharks,24,14,0,10,122,34,Lost elimination final
+2023,7,Roosters,24,13,0,11,-24,32,Lost semi-final
+2023,8,Raiders,24,13,0,11,-137,32,Lost elimination final
+2023,9,Rabbitohs,24,12,0,12,59,30,
+2023,10,Eels,24,12,0,12,13,30,
+2023,11,Cowboys,24,12,0,12,4,30,
+2023,12,Sea Eagles,24,11,1,12,6,29,
+2023,13,Dolphins,24,9,0,15,-111,24,
+2023,14,Titans,24,9,0,15,-126,24,
+2023,15,Bulldogs,24,7,0,17,-331,20,
+2023,16,Dragons,24,5,0,19,-199,16,
+2023,17,Wests Tigers,24,4,0,20,-290,14,Wooden spoon
+2022,1,Panthers,24,20,0,4,306,42,Premiers
+2022,2,Sharks,24,18,0,6,209,38,Lost semi-final
+2022,3,Cowboys,24,17,0,7,272,36,Lost preliminary final
+2022,4,Eels,24,16,0,8,119,34,Runners-up
+2022,5,Storm,24,15,0,9,247,32,Lost elimination final
+2022,6,Roosters,24,15,0,9,201,32,Lost elimination final
+2022,7,Rabbitohs,24,14,0,10,130,30,Lost preliminary final
+2022,8,Raiders,24,14,0,10,63,30,Lost semi-final
+2022,9,Broncos,24,13,0,11,-36,28,
+2022,10,Dragons,24,12,0,12,-100,26,
+2022,11,Sea Eagles,24,9,0,15,-105,20,
+2022,12,Bulldogs,24,7,0,17,-192,16,
+2022,13,Titans,24,6,0,18,-205,14,
+2022,14,Knights,24,6,0,18,-290,14,
+2022,15,Warriors,24,6,0,18,-292,14,
+2022,16,Wests Tigers,24,4,0,20,-327,10,Wooden spoon
+2021,1,Storm,24,21,0,3,499,44,Lost preliminary final
+2021,2,Panthers,24,21,0,3,390,44,Premiers
+2021,3,Rabbitohs,24,20,0,4,322,42,Runners-up
+2021,4,Sea Eagles,24,16,0,8,252,34,Lost preliminary final
+2021,5,Roosters,24,16,0,8,141,34,Lost semi-final
+2021,6,Eels,24,15,0,9,109,32,Lost semi-final
+2021,7,Knights,24,12,0,12,-143,26,Lost elimination final
+2021,8,Titans,24,10,0,14,-3,22,Lost elimination final
+2021,9,Sharks,24,10,0,14,-36,22,
+2021,10,Raiders,24,10,0,14,-97,22,
+2021,11,Dragons,24,8,0,16,-142,18,
+2021,12,Warriors,24,8,0,16,-171,18,
+2021,13,Wests Tigers,24,8,0,16,-214,18,
+2021,14,Broncos,24,7,0,17,-249,16,
+2021,15,Cowboys,24,7,0,17,-288,16,
+2021,16,Bulldogs,24,3,0,21,-370,8,Wooden spoon
+2020,1,Panthers,20,18,1,1,299,37,Runners-up
+2020,2,Storm,20,16,0,4,258,32,Premiers
+2020,3,Eels,20,15,0,5,104,30,Lost semi-final
+2020,4,Roosters,20,14,0,6,230,28,Lost semi-final
+2020,5,Raiders,20,14,0,6,128,28,Lost preliminary final
+2020,6,Rabbitohs,20,12,0,8,169,24,Lost preliminary final
+2020,7,Knights,20,11,1,8,47,23,Lost elimination final
+2020,8,Sharks,20,10,0,10,0,20,Lost elimination final
+2020,9,Titans,20,9,0,11,-117,18,
+2020,10,Warriors,20,8,0,12,-115,16,
+2020,11,Wests Tigers,20,7,0,13,-65,14,
+2020,12,Dragons,20,7,0,13,-74,14,
+2020,13,Sea Eagles,20,7,0,13,-134,14,
+2020,14,Cowboys,20,5,0,15,-152,10,
+2020,15,Bulldogs,20,3,0,17,-222,6,
+2020,16,Broncos,20,3,0,17,-356,6,Wooden spoon

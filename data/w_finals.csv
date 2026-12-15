@@ -1,0 +1,26 @@
+season,id,stage,winner,winner_score,loser,loser_score,venue
+2026,EF1,Elimination final,Raiders,6,Wests Tigers,0,Campbelltown Stadium
+2026,EF2,Elimination final,Broncos,40,Knights,16,Totally Workwear Stadium
+2026,PF1,Preliminary final,Roosters,20,Raiders,10,Allianz Stadium
+2026,PF2,Preliminary final,Broncos,20,Titans,8,Cbus Super Stadium
+2026,GF,Grand final,Roosters,30,Broncos,6,Accor Stadium
+2025,EF1,Elimination final,Knights,34,Titans,20,McDonald Jones Stadium
+2025,EF2,Elimination final,Sharks,24,Cowboys,18,Queensland Country Bank Stadium
+2025,PF1,Preliminary final,Roosters,17,Sharks,16,Polytec Stadium
+2025,PF2,Preliminary final,Broncos,30,Knights,6,Suncorp Stadium
+2025,GF,Grand final,Broncos,22,Roosters,18,Accor Stadium
+2024,SF1,Semi-final,Sharks,14,Broncos,0,Totally Workwear Stadium
+2024,SF2,Semi-final,Roosters,25,Knights,16,Allianz Stadium
+2024,GF,Grand final,Roosters,32,Sharks,28,Accor Stadium
+2023,SF1,Semi-final,Knights,30,Broncos,24,McDonald Jones Stadium
+2023,SF2,Semi-final,Titans,12,Roosters,0,Allianz Stadium
+2023,GF,Grand final,Knights,24,Titans,18,Accor Stadium
+2022,SF1,Semi-final,Knights,30,Dragons,6,Suncorp Stadium
+2022,SF2,Semi-final,Eels,24,Roosters,10,Suncorp Stadium
+2022,GF,Grand final,Knights,32,Eels,12,Accor Stadium
+2021,SF1,Semi-final,Dragons,24,Titans,18,Leichhardt Oval
+2021,SF2,Semi-final,Roosters,22,Broncos,16,Leichhardt Oval
+2021,GF,Grand final,Roosters,16,Dragons,4,Moreton Daily Stadium
+2020,GF,Grand final,Broncos,20,Roosters,10,ANZ Stadium
+2019,GF,Grand final,Broncos,30,Dragons,6,ANZ Stadium
+2018,GF,Grand final,Broncos,34,Roosters,12,

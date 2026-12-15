@@ -1,0 +1,39 @@
+id,match,date,team,slot,jersey,position,role,player
+wcf-aus-1,World Cup Final,2026-11-15,Australia,1,1,Fullback,Starting,Reece Walsh
+wcf-nz-1,World Cup Final,2026-11-15,New Zealand,1,1,Fullback,Starting,Kalyn Ponga
+wcf-aus-2,World Cup Final,2026-11-15,Australia,2,2,Winger,Starting,Jack Bostock
+wcf-nz-2,World Cup Final,2026-11-15,New Zealand,2,2,Winger,Starting,Jamayne Isaako
+wcf-aus-3,World Cup Final,2026-11-15,Australia,3,3,Centre,Starting,Kotoni Staggs
+wcf-nz-3,World Cup Final,2026-11-15,New Zealand,3,3,Centre,Starting,Dane Gagai
+wcf-aus-4,World Cup Final,2026-11-15,Australia,4,4,Centre,Starting,Bradman Best
+wcf-nz-4,World Cup Final,2026-11-15,New Zealand,4,4,Centre,Starting,Casey McLean
+wcf-aus-5,World Cup Final,2026-11-15,Australia,5,5,Winger,Starting,Tom Trbojevic
+wcf-nz-5,World Cup Final,2026-11-15,New Zealand,5,5,Winger,Starting,Ronaldo Mulitalo
+wcf-aus-6,World Cup Final,2026-11-15,Australia,6,6,Five-eighth,Starting,Cameron Munster
+wcf-nz-6,World Cup Final,2026-11-15,New Zealand,6,6,Five-eighth,Starting,Kodi Nikorima
+wcf-aus-7,World Cup Final,2026-11-15,Australia,7,7,Halfback,Starting,Tom Dearden
+wcf-nz-7,World Cup Final,2026-11-15,New Zealand,7,7,Halfback,Starting,Jahrome Hughes
+wcf-aus-8,World Cup Final,2026-11-15,Australia,8,10,Prop,Starting,Tino Fa'asuamaleaui
+wcf-nz-8,World Cup Final,2026-11-15,New Zealand,8,8,Prop,Starting,James Fisher-Harris
+wcf-aus-9,World Cup Final,2026-11-15,Australia,9,9,Hooker,Starting,Harry Grant
+wcf-nz-9,World Cup Final,2026-11-15,New Zealand,9,9,Hooker,Starting,Jeremy Marshall-King
+wcf-aus-10,World Cup Final,2026-11-15,Australia,10,15,Prop,Starting,Keaon Koloamatangi
+wcf-nz-10,World Cup Final,2026-11-15,New Zealand,10,10,Prop,Starting,Moses Leota
+wcf-aus-11,World Cup Final,2026-11-15,Australia,11,11,2nd Row,Starting,Jacob Preston
+wcf-nz-11,World Cup Final,2026-11-15,New Zealand,11,11,2nd Row,Starting,Isaiah Papali'i
+wcf-aus-12,World Cup Final,2026-11-15,Australia,12,12,2nd Row,Starting,Liam Martin
+wcf-nz-12,World Cup Final,2026-11-15,New Zealand,12,12,2nd Row,Starting,Briton Nikora
+wcf-aus-13,World Cup Final,2026-11-15,Australia,13,13,Lock,Starting,Isaah Yeo
+wcf-nz-13,World Cup Final,2026-11-15,New Zealand,13,13,Lock,Starting,Joseph Tapine
+wcf-aus-14,World Cup Final,2026-11-15,Australia,14,8,Interchange,Interchange,Patrick Carrigan
+wcf-nz-14,World Cup Final,2026-11-15,New Zealand,14,15,Interchange,Interchange,Naufahu Whyte
+wcf-aus-15,World Cup Final,2026-11-15,Australia,15,16,Interchange,Interchange,Cameron Murray
+wcf-nz-15,World Cup Final,2026-11-15,New Zealand,15,16,Interchange,Interchange,Erin Clark
+wcf-aus-16,World Cup Final,2026-11-15,Australia,16,17,Interchange,Interchange,Reuben Cotter
+wcf-nz-16,World Cup Final,2026-11-15,New Zealand,16,17,Interchange,Interchange,Xavier Willison
+wcf-aus-17,World Cup Final,2026-11-15,Australia,17,22,Interchange,Interchange,James Tedesco
+wcf-nz-17,World Cup Final,2026-11-15,New Zealand,17,19,Interchange,Interchange,Phoenix Crossland
+wcf-aus-18,World Cup Final,2026-11-15,Australia,18,14,Reserve,Reserve,Ethan Strange
+wcf-nz-18,World Cup Final,2026-11-15,New Zealand,18,14,Reserve,Reserve,Te Maire Martin
+wcf-aus-19,World Cup Final,2026-11-15,Australia,19,19,Reserve,Reserve,Sam Walker
+wcf-nz-19,World Cup Final,2026-11-15,New Zealand,19,20,Reserve,Reserve,Charnze Nicoll-Klokstad

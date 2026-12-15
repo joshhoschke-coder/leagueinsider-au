@@ -3,174 +3,205 @@
   "awards": {
    "file": "awards.csv",
    "format": "csv",
+   "blob": "4f38c8d629b5cfcee1711c1208e53638",
+   "title": "NRL season honours 2020–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
-   },
-   "title": "NRL season honours 2020\u20132026"
+   }
   },
   "draw_2027": {
    "file": "draw_2027.csv",
    "format": "csv",
+   "blob": "2f7577faf5056148167d06f7e6aa5adf",
+   "title": "2027 NRL draw",
    "updated": {
     "at": "2026-12-14T20:18:42Z",
     "by": "Claude"
-   },
-   "title": "2027 NRL draw"
+   }
   },
   "finals": {
    "file": "finals.csv",
    "format": "csv",
+   "blob": "f1abbf2b2df6dc333df73fd03928ef11",
+   "title": "NRL finals results 2020–2026",
    "updated": {
     "at": "2026-11-23T11:20:00Z",
     "by": "Claude"
-   },
-   "title": "NRL finals results 2020\u20132026"
+   }
   },
   "free_agents": {
    "file": "free_agents.csv",
    "format": "csv",
+   "blob": "dd533d4d091cbdd47f878c546589f8c5",
+   "title": "Top 2028 free agents",
    "updated": {
     "at": "2026-11-30T04:30:00Z",
     "by": "Claude"
-   },
-   "title": "Top 2028 free agents"
+   }
   },
   "h2h_history": {
    "file": "h2h_history.csv",
    "format": "csv",
+   "blob": "074fbe35237934a546a953a03202acfd",
+   "title": "NRL results 2022–2025",
    "updated": {
     "at": "2026-12-14T09:29:00Z",
     "by": "Claude"
-   },
-   "title": "NRL results 2022\u20132025"
+   }
   },
   "injuries": {
    "file": "injuries.csv",
    "format": "csv",
+   "blob": "4b81983a16711633716495152e20bfbd",
+   "title": "NRL casualty ward",
    "updated": {
     "at": "2026-11-25T10:05:00Z",
     "by": "Claude"
-   },
-   "title": "NRL casualty ward"
+   }
   },
   "judiciary": {
    "file": "judiciary.csv",
    "format": "csv",
+   "blob": "cb802bb9a84d84b4465491e3b1e6baeb",
+   "title": "2026 NRL judiciary report",
    "updated": {
     "at": "2026-11-25T10:05:00Z",
     "by": "Claude"
-   },
-   "title": "2026 NRL judiciary report"
+   }
   },
   "ladder": {
    "file": "ladder.csv",
    "format": "csv",
+   "blob": "93d70cc7b9b890035ef5d347492d42c5",
+   "title": "Final NRL ladders 2020–2026",
    "updated": {
     "at": "2026-11-23T11:20:00Z",
     "by": "Claude"
-   },
-   "title": "Final NRL ladders 2020\u20132026"
+   }
   },
   "news": {
    "file": "news.csv",
    "format": "csv",
+   "blob": "16534b4795192b2c98c59401e0bfb61c",
+   "title": "Latest NRL news stories",
    "updated": {
     "at": "2026-12-15T09:06:00Z",
     "by": "Claude"
-   },
-   "title": "Latest NRL news stories"
+   }
   },
   "results_2026": {
    "file": "results_2026.csv",
    "format": "csv",
+   "blob": "1d145a8dea4f74754bda8b1f7abfb69d",
+   "title": "2026 NRL results and match stats",
    "updated": {
     "at": "2026-11-25T11:20:00Z",
     "by": "Claude"
-   },
-   "title": "2026 NRL results and match stats"
+   }
   },
   "results_2027": {
    "file": "results_2027.csv",
    "format": "csv",
+   "blob": "d9b278ead4f8041318c8b7cf844162b4",
+   "title": "2027 NRL draw",
    "updated": {
     "at": "2026-12-14T20:18:42Z",
     "by": "Claude"
-   },
-   "title": "2027 NRL draw"
+   }
   },
   "scoring_2026": {
    "file": "scoring_2026.csv",
    "format": "csv",
+   "blob": "db72d376cad1fc12c67abbbd75d301a2",
+   "title": "2026 NRL scorers and sin bins",
    "updated": {
     "at": "2026-11-25T20:40:00Z",
     "by": "Claude"
-   },
-   "title": "2026 NRL scorers and sin bins"
+   }
   },
   "signings": {
    "file": "signings.csv",
    "format": "csv",
+   "blob": "744903c5fab004a19e911fa425060f8a",
+   "title": "Signings tracker",
    "updated": {
     "at": "2026-12-15T09:06:00Z",
     "by": "Claude"
-   },
-   "title": "Signings tracker"
+   }
   },
   "squads": {
    "file": "squads.csv",
    "format": "csv",
+   "blob": "6d74fa8c04ae91cbb3fa7b44096275f6",
+   "title": "2027 NRL squads and contract lengths",
    "updated": {
     "at": "2026-12-15T09:06:00Z",
     "by": "Claude"
-   },
-   "title": "2027 NRL squads and contract lengths"
+   }
   },
   "team_lists": {
    "file": "team_lists.csv",
    "format": "csv",
+   "blob": "8b0166c74c1fea811f30ad2fec5f6c62",
+   "title": "Latest NRL.com team lists",
    "updated": {
     "at": "2026-11-25T10:05:00Z",
     "by": "Claude"
-   },
-   "title": "Latest NRL.com team lists"
+   }
   },
   "w_awards": {
    "file": "w_awards.csv",
    "format": "csv",
+   "blob": "98354bda44d52baa83b9e23bb038fc30",
+   "title": "NRLW season honours 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
-   },
-   "title": "NRLW season honours 2018\u20132026"
+   }
   },
   "w_draw_2027": {
    "file": "w_draw_2027.csv",
    "format": "csv",
+   "blob": "ebbee226daf13c7c9c9cb2a3b7357919",
+   "title": "2027 NRLW announced fixtures",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
-   },
-   "title": "2027 NRLW announced fixtures"
+   }
   },
   "w_finals": {
    "file": "w_finals.csv",
    "format": "csv",
+   "blob": "663a306373b66ad0857146da2107bfbd",
+   "title": "NRLW finals results 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
-   },
-   "title": "NRLW finals results 2018\u20132026"
+   }
   },
   "w_ladder": {
    "file": "w_ladder.csv",
    "format": "csv",
+   "blob": "e46da108bea82d99241e889c5c20400e",
+   "title": "Final NRLW ladders 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
-   },
-   "title": "Final NRLW ladders 2018\u20132026"
+   }
   }
+ },
+ "files": {
+  "app.js": "10aeb1e24ff6b1f1",
+  "contracts.js": "9e3ee8a57715580b",
+  "ig.js": "6b3b4b015e18d2b5",
+  "index.html": "bc4b6ce7959b17b4",
+  "ladder-ig.js": "25f336e48acad52c",
+  "market.js": "562b8cab8f301fbf",
+  "refresh.js": "65bcdf374c313179",
+  "season26.js": "8613dd03d63805d1",
+  "signings-ig.js": "68a3ce4a79aa6741",
+  "style.css": "490f7f601254f272"
  },
  "params": {
   "season": "2026",

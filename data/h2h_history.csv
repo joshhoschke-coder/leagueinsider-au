@@ -1,0 +1,841 @@
+id,season,date,round,stage,home,home_score,away,away_score
+2022-01-pan-sea,2022,2022-03-10,1,Round 1,Panthers,28,Sea Eagles,6
+2022-01-bro-rab,2022,2022-03-11,1,Round 1,Broncos,11,Rabbitohs,4
+2022-01-rai-sha,2022,2022-03-11,1,Round 1,Raiders,24,Sharks,19
+2022-01-roo-kni,2022,2022-03-12,1,Round 1,Roosters,6,Knights,20
+2022-01-war-dra,2022,2022-03-12,1,Round 1,Warriors,16,Dragons,28
+2022-01-wes-sto,2022,2022-03-12,1,Round 1,Wests Tigers,16,Storm,26
+2022-01-cow-bul,2022,2022-03-13,1,Round 1,Cowboys,4,Bulldogs,6
+2022-01-eel-tit,2022,2022-03-13,1,Round 1,Eels,32,Titans,28
+2022-02-sto-rab,2022,2022-03-17,2,Round 2,Storm,15,Rabbitohs,14
+2022-02-dra-pan,2022,2022-03-18,2,Round 2,Dragons,16,Panthers,20
+2022-02-roo-sea,2022,2022-03-18,2,Round 2,Roosters,26,Sea Eagles,12
+2022-02-cow-rai,2022,2022-03-19,2,Round 2,Cowboys,26,Raiders,6
+2022-02-sha-eel,2022,2022-03-19,2,Round 2,Sharks,18,Eels,16
+2022-02-tit-war,2022,2022-03-19,2,Round 2,Titans,20,Warriors,18
+2022-02-bul-bro,2022,2022-03-20,2,Round 2,Bulldogs,10,Broncos,16
+2022-02-kni-wes,2022,2022-03-20,2,Round 2,Knights,26,Wests Tigers,4
+2022-03-dra-sha,2022,2022-03-24,3,Round 3,Dragons,12,Sharks,36
+2022-03-rab-roo,2022,2022-03-25,3,Round 3,Rabbitohs,28,Roosters,16
+2022-03-wes-war,2022,2022-03-25,3,Round 3,Wests Tigers,12,Warriors,16
+2022-03-pan-kni,2022,2022-03-26,3,Round 3,Panthers,38,Knights,20
+2022-03-rai-tit,2022,2022-03-26,3,Round 3,Raiders,24,Titans,22
+2022-03-sto-eel,2022,2022-03-26,3,Round 3,Storm,24,Eels,28
+2022-03-bro-cow,2022,2022-03-27,3,Round 3,Broncos,12,Cowboys,38
+2022-03-sea-bul,2022,2022-03-27,3,Round 3,Sea Eagles,13,Bulldogs,12
+2022-04-tit-wes,2022,2022-03-31,4,Round 4,Titans,8,Wests Tigers,6
+2022-04-pan-rab,2022,2022-04-01,4,Round 4,Panthers,26,Rabbitohs,12
+2022-04-sha-kni,2022,2022-04-01,4,Round 4,Sharks,18,Knights,0
+2022-04-cow-roo,2022,2022-04-02,4,Round 4,Cowboys,4,Roosters,28
+2022-04-sea-rai,2022,2022-04-02,4,Round 4,Sea Eagles,25,Raiders,6
+2022-04-war-bro,2022,2022-04-02,4,Round 4,Warriors,20,Broncos,6
+2022-04-eel-dra,2022,2022-04-03,4,Round 4,Eels,48,Dragons,14
+2022-04-sto-bul,2022,2022-04-03,4,Round 4,Storm,44,Bulldogs,0
+2022-05-kni-sea,2022,2022-04-07,5,Round 5,Knights,6,Sea Eagles,30
+2022-05-bro-roo,2022,2022-04-08,5,Round 5,Broncos,20,Roosters,24
+2022-05-war-cow,2022,2022-04-08,5,Round 5,Warriors,25,Cowboys,24
+2022-05-rab-dra,2022,2022-04-09,5,Round 5,Rabbitohs,24,Dragons,12
+2022-05-rai-sto,2022,2022-04-09,5,Round 5,Raiders,16,Storm,30
+2022-05-tit-eel,2022,2022-04-09,5,Round 5,Titans,20,Eels,26
+2022-05-bul-pan,2022,2022-04-10,5,Round 5,Bulldogs,12,Panthers,32
+2022-05-sha-wes,2022,2022-04-10,5,Round 5,Sharks,30,Wests Tigers,4
+2022-06-rai-cow,2022,2022-04-14,6,Round 6,Raiders,12,Cowboys,18
+2022-06-pan-bro,2022,2022-04-15,6,Round 6,Panthers,40,Broncos,12
+2022-06-rab-bul,2022,2022-04-15,6,Round 6,Rabbitohs,36,Bulldogs,16
+2022-06-sea-tit,2022,2022-04-16,6,Round 6,Sea Eagles,26,Titans,18
+2022-06-sto-sha,2022,2022-04-16,6,Round 6,Storm,34,Sharks,18
+2022-06-dra-kni,2022,2022-04-17,6,Round 6,Dragons,21,Knights,16
+2022-06-roo-war,2022,2022-04-17,6,Round 6,Roosters,22,Warriors,14
+2022-06-eel-wes,2022,2022-04-18,6,Round 6,Eels,20,Wests Tigers,21
+2022-07-sha-sea,2022,2022-04-21,7,Round 7,Sharks,34,Sea Eagles,22
+2022-07-bro-bul,2022,2022-04-22,7,Round 7,Broncos,34,Bulldogs,14
+2022-07-cow-tit,2022,2022-04-23,7,Round 7,Cowboys,30,Titans,4
+2022-07-wes-rab,2022,2022-04-23,7,Round 7,Wests Tigers,23,Rabbitohs,22
+2022-07-kni-eel,2022,2022-04-24,7,Round 7,Knights,2,Eels,39
+2022-07-pan-rai,2022,2022-04-24,7,Round 7,Panthers,36,Raiders,6
+2022-07-dra-roo,2022,2022-04-25,7,Round 7,Dragons,14,Roosters,12
+2022-07-sto-war,2022,2022-04-25,7,Round 7,Storm,70,Warriors,10
+2022-08-bro-sha,2022,2022-04-28,8,Round 8,Broncos,16,Sharks,7
+2022-08-rab-sea,2022,2022-04-29,8,Round 8,Rabbitohs,40,Sea Eagles,22
+2022-08-tit-pan,2022,2022-04-29,8,Round 8,Titans,4,Panthers,18
+2022-08-bul-roo,2022,2022-04-30,8,Round 8,Bulldogs,16,Roosters,12
+2022-08-eel-cow,2022,2022-04-30,8,Round 8,Eels,4,Cowboys,35
+2022-08-war-rai,2022,2022-04-30,8,Round 8,Warriors,21,Raiders,20
+2022-08-dra-wes,2022,2022-05-01,8,Round 8,Dragons,12,Wests Tigers,6
+2022-08-kni-sto,2022,2022-05-01,8,Round 8,Knights,2,Storm,50
+2022-09-rab-bro,2022,2022-05-05,9,Round 9,Rabbitohs,12,Broncos,32
+2022-09-pan-eel,2022,2022-05-06,9,Round 9,Panthers,20,Eels,22
+2022-09-rai-bul,2022,2022-05-06,9,Round 9,Raiders,14,Bulldogs,4
+2022-09-cow-kni,2022,2022-05-07,9,Round 9,Cowboys,36,Knights,16
+2022-09-roo-tit,2022,2022-05-07,9,Round 9,Roosters,44,Titans,16
+2022-09-sea-wes,2022,2022-05-07,9,Round 9,Sea Eagles,36,Wests Tigers,22
+2022-09-sha-war,2022,2022-05-08,9,Round 9,Sharks,29,Warriors,10
+2022-09-sto-dra,2022,2022-05-08,9,Round 9,Storm,42,Dragons,6
+2022-10-bul-kni,2022,2022-05-13,10,Round 10,Bulldogs,6,Knights,16
+2022-10-sea-bro,2022,2022-05-13,10,Round 10,Sea Eagles,0,Broncos,38
+2022-10-sto-pan,2022,2022-05-14,10,Round 10,Storm,6,Panthers,32
+2022-10-tit-dra,2022,2022-05-14,10,Round 10,Titans,20,Dragons,16
+2022-10-war-rab,2022,2022-05-14,10,Round 10,Warriors,30,Rabbitohs,32
+2022-10-roo-eel,2022,2022-05-15,10,Round 10,Roosters,31,Eels,24
+2022-10-sha-rai,2022,2022-05-15,10,Round 10,Sharks,10,Raiders,30
+2022-10-wes-cow,2022,2022-05-15,10,Round 10,Wests Tigers,12,Cowboys,36
+2022-11-kni-bro,2022,2022-05-19,11,Round 11,Knights,12,Broncos,36
+2022-11-eel-sea,2022,2022-05-20,11,Round 11,Eels,22,Sea Eagles,20
+2022-11-wes-bul,2022,2022-05-20,11,Round 11,Wests Tigers,36,Bulldogs,22
+2022-11-cow-sto,2022,2022-05-21,11,Round 11,Cowboys,36,Storm,6
+2022-11-dra-war,2022,2022-05-21,11,Round 11,Dragons,24,Warriors,18
+2022-11-roo-pan,2022,2022-05-21,11,Round 11,Roosters,12,Panthers,32
+2022-11-rab-rai,2022,2022-05-22,11,Round 11,Rabbitohs,12,Raiders,32
+2022-11-tit-sha,2022,2022-05-22,11,Round 11,Titans,18,Sharks,25
+2022-12-sto-sea,2022,2022-05-26,12,Round 12,Storm,28,Sea Eagles,8
+2022-12-bro-tit,2022,2022-05-27,12,Round 12,Broncos,35,Titans,24
+2022-12-pan-cow,2022,2022-05-27,12,Round 12,Panthers,22,Cowboys,0
+2022-12-rab-wes,2022,2022-05-28,12,Round 12,Rabbitohs,44,Wests Tigers,18
+2022-12-sha-roo,2022,2022-05-28,12,Round 12,Sharks,16,Roosters,36
+2022-12-war-kni,2022,2022-05-28,12,Round 12,Warriors,16,Knights,24
+2022-12-bul-dra,2022,2022-05-29,12,Round 12,Bulldogs,24,Dragons,34
+2022-12-rai-eel,2022,2022-05-29,12,Round 12,Raiders,20,Eels,28
+2022-13-tit-cow,2022,2022-06-02,13,Round 13,Titans,6,Cowboys,32
+2022-13-pan-bul,2022,2022-06-03,13,Round 13,Panthers,30,Bulldogs,18
+2022-13-sea-war,2022,2022-06-04,13,Round 13,Sea Eagles,44,Warriors,12
+2022-13-rai-roo,2022,2022-06-05,13,Round 13,Raiders,22,Roosters,16
+2022-14-cow-dra,2022,2022-06-10,14,Round 14,Cowboys,31,Dragons,12
+2022-14-bro-rai,2022,2022-06-11,14,Round 14,Broncos,24,Raiders,18
+2022-14-roo-sto,2022,2022-06-11,14,Round 14,Roosters,18,Storm,26
+2022-14-tit-rab,2022,2022-06-11,14,Round 14,Titans,16,Rabbitohs,30
+2022-14-kni-pan,2022,2022-06-12,14,Round 14,Knights,6,Panthers,42
+2022-14-war-sha,2022,2022-06-12,14,Round 14,Warriors,16,Sharks,38
+2022-14-wes-sea,2022,2022-06-12,14,Round 14,Wests Tigers,4,Sea Eagles,30
+2022-14-bul-eel,2022,2022-06-13,14,Round 14,Bulldogs,34,Eels,4
+2022-15-dra-rab,2022,2022-06-16,15,Round 15,Dragons,32,Rabbitohs,12
+2022-15-sea-cow,2022,2022-06-17,15,Round 15,Sea Eagles,26,Cowboys,28
+2022-15-sto-bro,2022,2022-06-17,15,Round 15,Storm,32,Broncos,20
+2022-15-eel-roo,2022,2022-06-18,15,Round 15,Eels,26,Roosters,16
+2022-15-sha-tit,2022,2022-06-18,15,Round 15,Sharks,18,Titans,10
+2022-15-war-pan,2022,2022-06-18,15,Round 15,Warriors,6,Panthers,40
+2022-15-bul-wes,2022,2022-06-19,15,Round 15,Bulldogs,36,Wests Tigers,12
+2022-15-rai-kni,2022,2022-06-19,15,Round 15,Raiders,20,Knights,18
+2022-16-sea-sto,2022,2022-06-30,16,Round 16,Sea Eagles,36,Storm,30
+2022-16-kni-tit,2022,2022-07-01,16,Round 16,Knights,38,Titans,12
+2022-16-pan-roo,2022,2022-07-01,16,Round 16,Panthers,26,Roosters,18
+2022-16-bul-sha,2022,2022-07-02,16,Round 16,Bulldogs,6,Sharks,18
+2022-16-cow-bro,2022,2022-07-02,16,Round 16,Cowboys,40,Broncos,26
+2022-16-rab-eel,2022,2022-07-02,16,Round 16,Rabbitohs,30,Eels,12
+2022-16-dra-rai,2022,2022-07-03,16,Round 16,Dragons,12,Raiders,10
+2022-16-war-wes,2022,2022-07-03,16,Round 16,Warriors,22,Wests Tigers,2
+2022-17-sha-sto,2022,2022-07-07,17,Round 17,Sharks,28,Storm,6
+2022-17-kni-rab,2022,2022-07-08,17,Round 17,Knights,28,Rabbitohs,40
+2022-17-wes-eel,2022,2022-07-09,17,Round 17,Wests Tigers,20,Eels,28
+2022-17-bro-dra,2022,2022-07-10,17,Round 17,Broncos,32,Dragons,18
+2022-18-cow-sha,2022,2022-07-15,18,Round 18,Cowboys,12,Sharks,26
+2022-18-eel-war,2022,2022-07-15,18,Round 18,Eels,28,Warriors,18
+2022-18-roo-dra,2022,2022-07-16,18,Round 18,Roosters,54,Dragons,26
+2022-18-sea-kni,2022,2022-07-16,18,Round 18,Sea Eagles,42,Knights,12
+2022-18-tit-bro,2022,2022-07-16,18,Round 18,Titans,12,Broncos,16
+2022-18-bul-rab,2022,2022-07-17,18,Round 18,Bulldogs,28,Rabbitohs,36
+2022-18-sto-rai,2022,2022-07-17,18,Round 18,Storm,16,Raiders,20
+2022-18-wes-pan,2022,2022-07-17,18,Round 18,Wests Tigers,16,Panthers,18
+2022-19-eel-bro,2022,2022-07-21,19,Round 19,Eels,14,Broncos,36
+2022-19-dra-sea,2022,2022-07-22,19,Round 19,Dragons,20,Sea Eagles,6
+2022-19-kni-roo,2022,2022-07-22,19,Round 19,Knights,12,Roosters,42
+2022-19-pan-sha,2022,2022-07-23,19,Round 19,Panthers,20,Sharks,10
+2022-19-rab-sto,2022,2022-07-23,19,Round 19,Rabbitohs,24,Storm,12
+2022-19-rai-war,2022,2022-07-23,19,Round 19,Raiders,26,Warriors,14
+2022-19-bul-tit,2022,2022-07-24,19,Round 19,Bulldogs,36,Titans,26
+2022-19-cow-wes,2022,2022-07-24,19,Round 19,Cowboys,27,Wests Tigers,26
+2022-20-sea-roo,2022,2022-07-28,20,Round 20,Sea Eagles,10,Roosters,20
+2022-20-eel-pan,2022,2022-07-29,20,Round 20,Eels,34,Panthers,10
+2022-20-war-sto,2022,2022-07-29,20,Round 20,Warriors,12,Storm,24
+2022-20-bro-wes,2022,2022-07-30,20,Round 20,Broncos,18,Wests Tigers,32
+2022-20-sha-rab,2022,2022-07-30,20,Round 20,Sharks,21,Rabbitohs,20
+2022-20-tit-rai,2022,2022-07-30,20,Round 20,Titans,24,Raiders,36
+2022-20-dra-cow,2022,2022-07-31,20,Round 20,Dragons,8,Cowboys,34
+2022-20-kni-bul,2022,2022-07-31,20,Round 20,Knights,10,Bulldogs,24
+2022-21-roo-bro,2022,2022-08-04,21,Round 21,Roosters,34,Broncos,16
+2022-21-sea-eel,2022,2022-08-05,21,Round 21,Sea Eagles,20,Eels,36
+2022-21-sto-tit,2022,2022-08-05,21,Round 21,Storm,32,Titans,14
+2022-21-rab-war,2022,2022-08-06,21,Round 21,Rabbitohs,48,Warriors,10
+2022-21-rai-pan,2022,2022-08-06,21,Round 21,Raiders,6,Panthers,26
+2022-21-sha-dra,2022,2022-08-06,21,Round 21,Sharks,24,Dragons,18
+2022-21-bul-cow,2022,2022-08-07,21,Round 21,Bulldogs,14,Cowboys,28
+2022-21-wes-kni,2022,2022-08-07,21,Round 21,Wests Tigers,10,Knights,14
+2022-22-pan-sto,2022,2022-08-11,22,Round 22,Panthers,0,Storm,16
+2022-22-eel-rab,2022,2022-08-12,22,Round 22,Eels,0,Rabbitohs,26
+2022-22-war-bul,2022,2022-08-12,22,Round 22,Warriors,42,Bulldogs,18
+2022-22-bro-kni,2022,2022-08-13,22,Round 22,Broncos,28,Knights,10
+2022-22-roo-cow,2022,2022-08-13,22,Round 22,Roosters,32,Cowboys,18
+2022-22-wes-sha,2022,2022-08-13,22,Round 22,Wests Tigers,12,Sharks,36
+2022-22-rai-dra,2022,2022-08-14,22,Round 22,Raiders,24,Dragons,22
+2022-22-tit-sea,2022,2022-08-14,22,Round 22,Titans,44,Sea Eagles,24
+2022-23-rab-pan,2022,2022-08-18,23,Round 23,Rabbitohs,22,Panthers,26
+2022-23-bro-sto,2022,2022-08-19,23,Round 23,Broncos,12,Storm,60
+2022-23-cow-war,2022,2022-08-19,23,Round 23,Cowboys,48,Warriors,4
+2022-23-eel-bul,2022,2022-08-20,23,Round 23,Eels,42,Bulldogs,6
+2022-23-roo-wes,2022,2022-08-20,23,Round 23,Roosters,72,Wests Tigers,6
+2022-23-sea-sha,2022,2022-08-20,23,Round 23,Sea Eagles,6,Sharks,40
+2022-23-dra-tit,2022,2022-08-21,23,Round 23,Dragons,46,Titans,26
+2022-23-kni-rai,2022,2022-08-21,23,Round 23,Knights,22,Raiders,28
+2022-24-bro-eel,2022,2022-08-25,24,Round 24,Broncos,6,Eels,53
+2022-24-pan-war,2022,2022-08-26,24,Round 24,Panthers,46,Warriors,12
+2022-24-sto-roo,2022,2022-08-26,24,Round 24,Storm,14,Roosters,18
+2022-24-rab-cow,2022,2022-08-27,24,Round 24,Rabbitohs,20,Cowboys,10
+2022-24-rai-sea,2022,2022-08-27,24,Round 24,Raiders,48,Sea Eagles,6
+2022-24-sha-bul,2022,2022-08-27,24,Round 24,Sharks,16,Bulldogs,0
+2022-24-tit-kni,2022,2022-08-28,24,Round 24,Titans,36,Knights,26
+2022-24-wes-dra,2022,2022-08-28,24,Round 24,Wests Tigers,22,Dragons,24
+2022-25-eel-sto,2022,2022-09-01,25,Round 25,Eels,22,Storm,14
+2022-25-bul-sea,2022,2022-09-02,25,Round 25,Bulldogs,21,Sea Eagles,20
+2022-25-roo-rab,2022,2022-09-02,25,Round 25,Roosters,26,Rabbitohs,16
+2022-25-cow-pan,2022,2022-09-03,25,Round 25,Cowboys,38,Panthers,8
+2022-25-dra-bro,2022,2022-09-03,25,Round 25,Dragons,22,Broncos,12
+2022-25-war-tit,2022,2022-09-03,25,Round 25,Warriors,26,Titans,27
+2022-25-kni-sha,2022,2022-09-04,25,Round 25,Knights,16,Sharks,38
+2022-25-wes-rai,2022,2022-09-04,25,Round 25,Wests Tigers,10,Raiders,56
+2022-26-cow-sha,2022,,26,Finals Week 1,Cowboys,32,Sharks,30
+2022-26-pan-eel,2022,,26,Finals Week 1,Panthers,27,Eels,8
+2022-26-rab-roo,2022,,26,Finals Week 1,Rabbitohs,30,Roosters,14
+2022-26-rai-sto,2022,,26,Finals Week 1,Raiders,28,Storm,20
+2022-27-eel-rai,2022,,27,Finals Week 2,Eels,40,Raiders,4
+2022-27-rab-sha,2022,,27,Finals Week 2,Rabbitohs,38,Sharks,12
+2022-28-eel-cow,2022,,28,Finals Week 3,Eels,24,Cowboys,20
+2022-28-pan-rab,2022,,28,Finals Week 3,Panthers,32,Rabbitohs,12
+2022-29-pan-eel,2022,,29,Grand Final,Panthers,28,Eels,12
+2023-01-eel-sto,2023,2023-03-02,1,Round 1,Eels,12,Storm,16
+2023-01-pan-bro,2023,2023-03-03,1,Round 1,Panthers,12,Broncos,13
+2023-01-war-kni,2023,2023-03-03,1,Round 1,Warriors,20,Knights,12
+2023-01-cow-rai,2023,2023-03-04,1,Round 1,Cowboys,19,Raiders,18
+2023-01-sea-bul,2023,2023-03-04,1,Round 1,Sea Eagles,31,Bulldogs,6
+2023-01-sha-rab,2023,2023-03-04,1,Round 1,Sharks,18,Rabbitohs,27
+2023-01-dol-roo,2023,2023-03-05,1,Round 1,Dolphins,28,Roosters,18
+2023-01-wes-tit,2023,2023-03-05,1,Round 1,Wests Tigers,10,Titans,22
+2023-02-pan-rab,2023,2023-03-09,2,Round 2,Panthers,16,Rabbitohs,10
+2023-02-bro-cow,2023,2023-03-10,2,Round 2,Broncos,28,Cowboys,16
+2023-02-eel-sha,2023,2023-03-10,2,Round 2,Eels,26,Sharks,30
+2023-02-dol-rai,2023,2023-03-11,2,Round 2,Dolphins,20,Raiders,14
+2023-02-roo-war,2023,2023-03-11,2,Round 2,Roosters,20,Warriors,12
+2023-02-sto-bul,2023,2023-03-11,2,Round 2,Storm,12,Bulldogs,26
+2023-02-dra-tit,2023,2023-03-12,2,Round 2,Dragons,32,Titans,18
+2023-02-wes-kni,2023,2023-03-12,2,Round 2,Wests Tigers,12,Knights,14
+2023-03-sea-eel,2023,2023-03-16,3,Round 3,Sea Eagles,34,Eels,30
+2023-03-kni-dol,2023,2023-03-17,3,Round 3,Knights,20,Dolphins,36
+2023-03-roo-rab,2023,2023-03-17,3,Round 3,Roosters,20,Rabbitohs,18
+2023-03-bro-dra,2023,2023-03-18,3,Round 3,Broncos,40,Dragons,18
+2023-03-cow-war,2023,2023-03-18,3,Round 3,Cowboys,12,Warriors,26
+2023-03-tit-sto,2023,2023-03-18,3,Round 3,Titans,38,Storm,34
+2023-03-bul-wes,2023,2023-03-19,3,Round 3,Bulldogs,26,Wests Tigers,22
+2023-03-rai-sha,2023,2023-03-19,3,Round 3,Raiders,24,Sharks,20
+2023-04-eel-pan,2023,2023-03-23,4,Round 4,Eels,17,Panthers,16
+2023-04-dol-bro,2023,2023-03-24,4,Round 4,Dolphins,12,Broncos,18
+2023-04-sto-wes,2023,2023-03-24,4,Round 4,Storm,24,Wests Tigers,12
+2023-04-cow-tit,2023,2023-03-25,4,Round 4,Cowboys,24,Titans,12
+2023-04-rab-sea,2023,2023-03-25,4,Round 4,Rabbitohs,13,Sea Eagles,12
+2023-04-dra-sha,2023,2023-03-26,4,Round 4,Dragons,8,Sharks,40
+2023-04-kni-rai,2023,2023-03-26,4,Round 4,Knights,24,Raiders,14
+2023-04-war-bul,2023,2023-03-26,4,Round 4,Warriors,16,Bulldogs,14
+2023-05-roo-eel,2023,2023-03-30,5,Round 5,Roosters,28,Eels,20
+2023-05-rab-sto,2023,2023-03-31,5,Round 5,Rabbitohs,10,Storm,18
+2023-05-rai-pan,2023,2023-03-31,5,Round 5,Raiders,12,Panthers,53
+2023-05-bro-wes,2023,2023-04-01,5,Round 5,Broncos,46,Wests Tigers,12
+2023-05-dra-dol,2023,2023-04-01,5,Round 5,Dragons,38,Dolphins,12
+2023-05-sea-kni,2023,2023-04-01,5,Round 5,Sea Eagles,32,Knights,32
+2023-05-bul-cow,2023,2023-04-02,5,Round 5,Bulldogs,15,Cowboys,14
+2023-05-sha-war,2023,2023-04-02,5,Round 5,Sharks,30,Warriors,32
+2023-06-sto-roo,2023,2023-04-06,6,Round 6,Storm,28,Roosters,8
+2023-06-bul-rab,2023,2023-04-07,6,Round 6,Bulldogs,16,Rabbitohs,50
+2023-06-cow-dol,2023,2023-04-07,6,Round 6,Cowboys,22,Dolphins,32
+2023-06-bro-rai,2023,2023-04-08,6,Round 6,Broncos,14,Raiders,20
+2023-06-pan-sea,2023,2023-04-08,6,Round 6,Panthers,44,Sea Eagles,12
+2023-06-kni-war,2023,2023-04-09,6,Round 6,Knights,34,Warriors,24
+2023-06-tit-dra,2023,2023-04-09,6,Round 6,Titans,20,Dragons,18
+2023-06-wes-eel,2023,2023-04-10,6,Round 6,Wests Tigers,22,Eels,28
+2023-07-dol-rab,2023,2023-04-13,7,Round 7,Dolphins,14,Rabbitohs,36
+2023-07-sea-sto,2023,2023-04-14,7,Round 7,Sea Eagles,18,Storm,8
+2023-07-sha-roo,2023,2023-04-14,7,Round 7,Sharks,22,Roosters,12
+2023-07-kni-pan,2023,2023-04-15,7,Round 7,Knights,15,Panthers,16
+2023-07-tit-bro,2023,2023-04-15,7,Round 7,Titans,26,Broncos,43
+2023-07-war-cow,2023,2023-04-15,7,Round 7,Warriors,22,Cowboys,14
+2023-07-eel-bul,2023,2023-04-16,7,Round 7,Eels,30,Bulldogs,4
+2023-07-rai-dra,2023,2023-04-16,7,Round 7,Raiders,20,Dragons,14
+2023-08-rab-pan,2023,2023-04-20,8,Round 8,Rabbitohs,20,Panthers,18
+2023-08-eel-bro,2023,2023-04-21,8,Round 8,Eels,16,Broncos,26
+2023-08-bul-sha,2023,2023-04-22,8,Round 8,Bulldogs,20,Sharks,33
+2023-08-cow-kni,2023,2023-04-22,8,Round 8,Cowboys,18,Knights,16
+2023-08-dol-tit,2023,2023-04-23,8,Round 8,Dolphins,28,Titans,26
+2023-08-wes-sea,2023,2023-04-23,8,Round 8,Wests Tigers,16,Sea Eagles,22
+2023-08-roo-dra,2023,2023-04-25,8,Round 8,Roosters,27,Dragons,26
+2023-08-sto-war,2023,2023-04-25,8,Round 8,Storm,30,Warriors,22
+2023-09-sha-cow,2023,2023-04-27,9,Round 9,Sharks,44,Cowboys,6
+2023-09-bro-rab,2023,2023-04-28,9,Round 9,Broncos,6,Rabbitohs,32
+2023-09-eel-kni,2023,2023-04-28,9,Round 9,Eels,43,Knights,12
+2023-09-pan-wes,2023,2023-04-29,9,Round 9,Panthers,8,Wests Tigers,12
+2023-09-rai-dol,2023,2023-04-29,9,Round 9,Raiders,31,Dolphins,30
+2023-09-sea-tit,2023,2023-04-29,9,Round 9,Sea Eagles,10,Titans,26
+2023-09-dra-bul,2023,2023-04-30,9,Round 9,Dragons,16,Bulldogs,18
+2023-09-war-roo,2023,2023-04-30,9,Round 9,Warriors,0,Roosters,14
+2023-10-bul-rai,2023,2023-05-05,10,Round 10,Bulldogs,30,Raiders,34
+2023-10-sea-bro,2023,2023-05-05,10,Round 10,Sea Eagles,6,Broncos,32
+2023-10-sha-dol,2023,2023-05-06,10,Round 10,Sharks,16,Dolphins,36
+2023-10-sto-rab,2023,2023-05-06,10,Round 10,Storm,12,Rabbitohs,28
+2023-10-war-pan,2023,2023-05-06,10,Round 10,Warriors,6,Panthers,18
+2023-10-roo-cow,2023,2023-05-07,10,Round 10,Roosters,6,Cowboys,20
+2023-10-tit-eel,2023,2023-05-07,10,Round 10,Titans,26,Eels,24
+2023-10-wes-dra,2023,2023-05-07,10,Round 10,Wests Tigers,18,Dragons,16
+2023-11-sto-bro,2023,2023-05-11,11,Round 11,Storm,24,Broncos,16
+2023-11-bul-war,2023,2023-05-12,11,Round 11,Bulldogs,12,Warriors,24
+2023-11-cow-dra,2023,2023-05-13,11,Round 11,Cowboys,42,Dragons,22
+2023-11-pan-roo,2023,2023-05-13,11,Round 11,Panthers,48,Roosters,4
+2023-11-rab-wes,2023,2023-05-13,11,Round 11,Rabbitohs,20,Wests Tigers,0
+2023-11-rai-eel,2023,2023-05-13,11,Round 11,Raiders,26,Eels,18
+2023-11-kni-tit,2023,2023-05-14,11,Round 11,Knights,46,Titans,26
+2023-11-sea-sha,2023,2023-05-14,11,Round 11,Sea Eagles,14,Sharks,20
+2023-12-bro-pan,2023,2023-05-18,12,Round 12,Broncos,4,Panthers,15
+2023-12-dra-roo,2023,2023-05-19,12,Round 12,Dragons,24,Roosters,22
+2023-12-rab-eel,2023,2023-05-19,12,Round 12,Rabbitohs,16,Eels,36
+2023-12-dol-sto,2023,2023-05-20,12,Round 12,Dolphins,16,Storm,24
+2023-12-sha-kni,2023,2023-05-20,12,Round 12,Sharks,26,Knights,6
+2023-12-wes-cow,2023,2023-05-20,12,Round 12,Wests Tigers,66,Cowboys,18
+2023-12-bul-tit,2023,2023-05-21,12,Round 12,Bulldogs,20,Titans,18
+2023-12-rai-sea,2023,2023-05-21,12,Round 12,Raiders,14,Sea Eagles,42
+2023-13-dol-dra,2023,2023-05-25,13,Round 13,Dolphins,26,Dragons,12
+2023-13-eel-cow,2023,2023-05-26,13,Round 13,Eels,24,Cowboys,16
+2023-13-rab-rai,2023,2023-05-27,13,Round 13,Rabbitohs,26,Raiders,33
+2023-13-war-bro,2023,2023-05-27,13,Round 13,Warriors,22,Broncos,26
+2023-13-kni-sea,2023,2023-05-28,13,Round 13,Knights,28,Sea Eagles,18
+2023-14-wes-rai,2023,2023-06-02,14,Round 14,Wests Tigers,19,Raiders,20
+2023-14-sha-bro,2023,2023-06-03,14,Round 14,Sharks,12,Broncos,20
+2023-14-tit-rab,2023,2023-06-03,14,Round 14,Titans,28,Rabbitohs,46
+2023-14-war-dol,2023,2023-06-03,14,Round 14,Warriors,30,Dolphins,8
+2023-14-cow-sto,2023,2023-06-04,14,Round 14,Cowboys,45,Storm,20
+2023-14-pan-dra,2023,2023-06-04,14,Round 14,Panthers,26,Dragons,18
+2023-14-roo-bul,2023,2023-06-04,14,Round 14,Roosters,25,Bulldogs,24
+2023-15-tit-wes,2023,2023-06-08,15,Round 15,Titans,28,Wests Tigers,12
+2023-15-rai-war,2023,2023-06-09,15,Round 15,Raiders,14,Warriors,36
+2023-15-sea-dol,2023,2023-06-09,15,Round 15,Sea Eagles,58,Dolphins,18
+2023-15-bro-kni,2023,2023-06-10,15,Round 15,Broncos,24,Knights,20
+2023-15-dra-rab,2023,2023-06-10,15,Round 15,Dragons,36,Rabbitohs,30
+2023-15-roo-pan,2023,2023-06-10,15,Round 15,Roosters,6,Panthers,30
+2023-15-sto-sha,2023,2023-06-11,15,Round 15,Storm,54,Sharks,10
+2023-15-bul-eel,2023,2023-06-12,15,Round 15,Bulldogs,12,Eels,34
+2023-16-cow-pan,2023,2023-06-16,16,Round 16,Cowboys,27,Panthers,23
+2023-16-eel-sea,2023,2023-06-17,16,Round 16,Eels,34,Sea Eagles,4
+2023-16-kni-roo,2023,2023-06-17,16,Round 16,Knights,16,Roosters,18
+2023-16-wes-sto,2023,2023-06-17,16,Round 16,Wests Tigers,6,Storm,28
+2023-16-sha-bul,2023,2023-06-18,16,Round 16,Sharks,48,Bulldogs,10
+2023-17-dra-war,2023,2023-06-23,17,Round 17,Dragons,18,Warriors,48
+2023-17-dol-eel,2023,2023-06-24,17,Round 17,Dolphins,20,Eels,48
+2023-17-pan-kni,2023,2023-06-24,17,Round 17,Panthers,20,Knights,12
+2023-17-sto-sea,2023,2023-06-24,17,Round 17,Storm,24,Sea Eagles,6
+2023-17-bro-tit,2023,2023-06-25,17,Round 17,Broncos,12,Titans,18
+2023-17-rab-cow,2023,2023-06-25,17,Round 17,Rabbitohs,6,Cowboys,31
+2023-17-roo-rai,2023,2023-06-25,17,Round 17,Roosters,18,Raiders,20
+2023-18-sha-dra,2023,2023-06-29,18,Round 18,Sharks,52,Dragons,16
+2023-18-sto-pan,2023,2023-06-30,18,Round 18,Storm,16,Panthers,34
+2023-18-war-rab,2023,2023-06-30,18,Round 18,Warriors,6,Rabbitohs,28
+2023-18-bro-dol,2023,2023-07-01,18,Round 18,Broncos,24,Dolphins,16
+2023-18-cow-wes,2023,2023-07-01,18,Round 18,Cowboys,74,Wests Tigers,0
+2023-18-rai-tit,2023,2023-07-01,18,Round 18,Raiders,26,Titans,22
+2023-18-bul-kni,2023,2023-07-02,18,Round 18,Bulldogs,0,Knights,66
+2023-18-sea-roo,2023,2023-07-02,18,Round 18,Sea Eagles,18,Roosters,16
+2023-19-wes-sha,2023,2023-07-06,19,Round 19,Wests Tigers,12,Sharks,36
+2023-19-dra-rai,2023,2023-07-07,19,Round 19,Dragons,26,Raiders,36
+2023-19-eel-war,2023,2023-07-08,19,Round 19,Eels,10,Warriors,46
+2023-19-rab-bul,2023,2023-07-08,19,Round 19,Rabbitohs,32,Bulldogs,36
+2023-19-tit-dol,2023,2023-07-09,19,Round 19,Titans,21,Dolphins,23
+2023-20-kni-wes,2023,2023-07-14,20,Round 20,Knights,34,Wests Tigers,18
+2023-20-bul-bro,2023,2023-07-15,20,Round 20,Bulldogs,24,Broncos,44
+2023-20-roo-sto,2023,2023-07-15,20,Round 20,Roosters,16,Storm,30
+2023-20-sea-cow,2023,2023-07-15,20,Round 20,Sea Eagles,8,Cowboys,19
+2023-20-dol-pan,2023,2023-07-16,20,Round 20,Dolphins,14,Panthers,24
+2023-20-eel-tit,2023,2023-07-16,20,Round 20,Eels,25,Titans,24
+2023-20-war-sha,2023,2023-07-16,20,Round 20,Warriors,44,Sharks,12
+2023-21-dra-wes,2023,2023-07-20,21,Round 21,Dragons,18,Wests Tigers,14
+2023-21-rab-bro,2023,2023-07-21,21,Round 21,Rabbitohs,20,Broncos,36
+2023-21-war-rai,2023,2023-07-21,21,Round 21,Warriors,21,Raiders,20
+2023-21-cow-eel,2023,2023-07-22,21,Round 21,Cowboys,24,Eels,16
+2023-21-kni-sto,2023,2023-07-22,21,Round 21,Knights,26,Storm,18
+2023-21-tit-roo,2023,2023-07-22,21,Round 21,Titans,18,Roosters,36
+2023-21-pan-bul,2023,2023-07-23,21,Round 21,Panthers,44,Bulldogs,18
+2023-21-sha-sea,2023,2023-07-23,21,Round 21,Sharks,26,Sea Eagles,30
+2023-22-bro-roo,2023,2023-07-27,22,Round 22,Broncos,32,Roosters,10
+2023-22-sto-eel,2023,2023-07-28,22,Round 22,Storm,46,Eels,16
+2023-22-wes-rab,2023,2023-07-28,22,Round 22,Wests Tigers,18,Rabbitohs,32
+2023-22-dra-sea,2023,2023-07-29,22,Round 22,Dragons,18,Sea Eagles,24
+2023-22-pan-sha,2023,2023-07-29,22,Round 22,Panthers,28,Sharks,0
+2023-22-rai-kni,2023,2023-07-29,22,Round 22,Raiders,6,Knights,28
+2023-22-bul-dol,2023,2023-07-30,22,Round 22,Bulldogs,23,Dolphins,22
+2023-22-tit-cow,2023,2023-07-30,22,Round 22,Titans,22,Cowboys,13
+2023-23-roo-sea,2023,2023-08-03,23,Round 23,Roosters,26,Sea Eagles,16
+2023-23-pan-sto,2023,2023-08-04,23,Round 23,Panthers,26,Storm,6
+2023-23-tit-war,2023,2023-08-04,23,Round 23,Titans,18,Warriors,28
+2023-23-cow-bro,2023,2023-08-05,23,Round 23,Cowboys,14,Broncos,30
+2023-23-dol-kni,2023,2023-08-05,23,Round 23,Dolphins,28,Knights,30
+2023-23-rab-sha,2023,2023-08-05,23,Round 23,Rabbitohs,16,Sharks,26
+2023-23-eel-dra,2023,2023-08-06,23,Round 23,Eels,26,Dragons,20
+2023-23-rai-wes,2023,2023-08-06,23,Round 23,Raiders,22,Wests Tigers,18
+2023-24-sea-pan,2023,2023-08-10,24,Round 24,Sea Eagles,12,Panthers,24
+2023-24-bro-eel,2023,2023-08-11,24,Round 24,Broncos,54,Eels,10
+2023-24-sha-tit,2023,2023-08-11,24,Round 24,Sharks,36,Titans,6
+2023-24-rab-dra,2023,2023-08-12,24,Round 24,Rabbitohs,36,Dragons,24
+2023-24-roo-dol,2023,2023-08-12,24,Round 24,Roosters,30,Dolphins,14
+2023-24-wes-war,2023,2023-08-12,24,Round 24,Wests Tigers,22,Warriors,30
+2023-24-kni-bul,2023,2023-08-13,24,Round 24,Knights,42,Bulldogs,6
+2023-24-sto-rai,2023,2023-08-13,24,Round 24,Storm,48,Raiders,2
+2023-25-cow-sha,2023,2023-08-17,25,Round 25,Cowboys,12,Sharks,32
+2023-25-eel-roo,2023,2023-08-18,25,Round 25,Eels,12,Roosters,34
+2023-25-war-sea,2023,2023-08-18,25,Round 25,Warriors,29,Sea Eagles,22
+2023-25-dra-sto,2023,2023-08-19,25,Round 25,Dragons,28,Storm,38
+2023-25-tit-pan,2023,2023-08-19,25,Round 25,Titans,14,Panthers,40
+2023-25-wes-dol,2023,2023-08-19,25,Round 25,Wests Tigers,24,Dolphins,23
+2023-25-kni-rab,2023,2023-08-20,25,Round 25,Knights,29,Rabbitohs,10
+2023-25-rai-bul,2023,2023-08-20,25,Round 25,Raiders,36,Bulldogs,24
+2023-26-pan-eel,2023,2023-08-24,26,Round 26,Panthers,18,Eels,32
+2023-26-dol-cow,2023,2023-08-25,26,Round 26,Dolphins,10,Cowboys,34
+2023-26-war-dra,2023,2023-08-25,26,Round 26,Warriors,18,Dragons,6
+2023-26-rai-bro,2023,2023-08-26,26,Round 26,Raiders,18,Broncos,29
+2023-26-roo-wes,2023,2023-08-26,26,Round 26,Roosters,32,Wests Tigers,8
+2023-26-sto-tit,2023,2023-08-26,26,Round 26,Storm,37,Titans,16
+2023-26-bul-sea,2023,2023-08-27,26,Round 26,Bulldogs,24,Sea Eagles,42
+2023-26-kni-sha,2023,2023-08-27,26,Round 26,Knights,32,Sharks,6
+2023-27-bro-sto,2023,2023-08-31,27,Round 27,Broncos,22,Storm,32
+2023-27-rab-roo,2023,2023-09-01,27,Round 27,Rabbitohs,12,Roosters,26
+2023-27-sea-wes,2023,2023-09-01,27,Round 27,Sea Eagles,54,Wests Tigers,12
+2023-27-dol-war,2023,2023-09-02,27,Round 27,Dolphins,34,Warriors,10
+2023-27-dra-kni,2023,2023-09-02,27,Round 27,Dragons,12,Knights,32
+2023-27-pan-cow,2023,2023-09-02,27,Round 27,Panthers,44,Cowboys,12
+2023-27-sha-rai,2023,2023-09-03,27,Round 27,Sharks,24,Raiders,6
+2023-27-tit-bul,2023,2023-09-03,27,Round 27,Titans,34,Bulldogs,30
+2023-28-bro-sto,2023,,28,Finals Week 1,Broncos,26,Storm,0
+2023-28-kni-rai,2023,,28,Finals Week 1,Knights,30,Raiders,28
+2023-28-pan-war,2023,,28,Finals Week 1,Panthers,32,Warriors,6
+2023-28-roo-sha,2023,,28,Finals Week 1,Roosters,13,Sharks,12
+2023-29-sto-roo,2023,,29,Finals Week 2,Storm,18,Roosters,13
+2023-29-war-kni,2023,,29,Finals Week 2,Warriors,40,Knights,10
+2023-30-bro-war,2023,,30,Finals Week 3,Broncos,42,Warriors,12
+2023-30-pan-sto,2023,,30,Finals Week 3,Panthers,38,Storm,4
+2023-31-pan-bro,2023,,31,Grand Final,Panthers,26,Broncos,24
+2024-01-roo-bro,2024,2024-03-03,1,Round 1,Roosters,20,Broncos,10
+2024-01-sea-rab,2024,2024-03-03,1,Round 1,Sea Eagles,36,Rabbitohs,24
+2024-01-kni-rai,2024,2024-03-07,1,Round 1,Knights,12,Raiders,28
+2024-01-sto-pan,2024,2024-03-08,1,Round 1,Storm,8,Panthers,0
+2024-01-war-sha,2024,2024-03-08,1,Round 1,Warriors,12,Sharks,16
+2024-01-eel-bul,2024,2024-03-09,1,Round 1,Eels,26,Bulldogs,8
+2024-01-tit-dra,2024,2024-03-09,1,Round 1,Titans,4,Dragons,28
+2024-01-dol-cow,2024,2024-03-10,1,Round 1,Dolphins,18,Cowboys,43
+2024-02-bro-rab,2024,2024-03-14,2,Round 2,Broncos,28,Rabbitohs,18
+2024-02-pan-eel,2024,2024-03-15,2,Round 2,Panthers,26,Eels,18
+2024-02-sha-bul,2024,2024-03-15,2,Round 2,Sharks,25,Bulldogs,6
+2024-02-cow-kni,2024,2024-03-16,2,Round 2,Cowboys,21,Knights,20
+2024-02-rai-wes,2024,2024-03-16,2,Round 2,Raiders,32,Wests Tigers,12
+2024-02-sto-war,2024,2024-03-16,2,Round 2,Storm,30,Warriors,26
+2024-02-dol-dra,2024,2024-03-17,2,Round 2,Dolphins,38,Dragons,0
+2024-02-sea-roo,2024,2024-03-17,2,Round 2,Sea Eagles,21,Roosters,14
+2024-03-pan-bro,2024,2024-03-21,3,Round 3,Panthers,34,Broncos,12
+2024-03-roo-rab,2024,2024-03-22,3,Round 3,Roosters,48,Rabbitohs,6
+2024-03-war-rai,2024,2024-03-22,3,Round 3,Warriors,18,Raiders,10
+2024-03-bul-tit,2024,2024-03-23,3,Round 3,Bulldogs,32,Titans,0
+2024-03-dra-cow,2024,2024-03-23,3,Round 3,Dragons,24,Cowboys,46
+2024-03-wes-sha,2024,2024-03-23,3,Round 3,Wests Tigers,32,Sharks,6
+2024-03-eel-sea,2024,2024-03-24,3,Round 3,Eels,28,Sea Eagles,24
+2024-03-kni-sto,2024,2024-03-24,3,Round 3,Knights,14,Storm,12
+2024-04-roo-pan,2024,2024-03-28,4,Round 4,Roosters,16,Panthers,22
+2024-04-bro-cow,2024,2024-03-29,4,Round 4,Broncos,38,Cowboys,12
+2024-04-rab-bul,2024,2024-03-29,4,Round 4,Rabbitohs,20,Bulldogs,16
+2024-04-dra-sea,2024,2024-03-30,4,Round 4,Dragons,20,Sea Eagles,12
+2024-04-tit-dol,2024,2024-03-30,4,Round 4,Titans,14,Dolphins,30
+2024-04-sha-rai,2024,2024-03-31,4,Round 4,Sharks,36,Raiders,22
+2024-04-war-kni,2024,2024-03-31,4,Round 4,Warriors,20,Knights,12
+2024-04-eel-wes,2024,2024-04-01,4,Round 4,Eels,16,Wests Tigers,17
+2024-05-sto-bro,2024,2024-04-04,5,Round 5,Storm,34,Broncos,32
+2024-05-bul-roo,2024,2024-04-05,5,Round 5,Bulldogs,30,Roosters,26
+2024-05-kni-dra,2024,2024-04-05,5,Round 5,Knights,30,Dragons,10
+2024-05-dol-wes,2024,2024-04-06,5,Round 5,Dolphins,26,Wests Tigers,16
+2024-05-rab-war,2024,2024-04-06,5,Round 5,Rabbitohs,4,Warriors,34
+2024-05-sea-pan,2024,2024-04-06,5,Round 5,Sea Eagles,32,Panthers,18
+2024-05-cow-tit,2024,2024-04-07,5,Round 5,Cowboys,35,Titans,22
+2024-05-rai-eel,2024,2024-04-07,5,Round 5,Raiders,41,Eels,8
+2024-06-kni-roo,2024,2024-04-11,6,Round 6,Knights,20,Roosters,22
+2024-06-bro-dol,2024,2024-04-12,6,Round 6,Broncos,28,Dolphins,14
+2024-06-sto-bul,2024,2024-04-12,6,Round 6,Storm,16,Bulldogs,14
+2024-06-eel-cow,2024,2024-04-13,6,Round 6,Eels,27,Cowboys,20
+2024-06-rab-sha,2024,2024-04-13,6,Round 6,Rabbitohs,22,Sharks,34
+2024-06-war-sea,2024,2024-04-13,6,Round 6,Warriors,22,Sea Eagles,22
+2024-06-rai-tit,2024,2024-04-14,6,Round 6,Raiders,21,Titans,20
+2024-06-wes-dra,2024,2024-04-14,6,Round 6,Wests Tigers,12,Dragons,24
+2024-07-roo-sto,2024,2024-04-18,7,Round 7,Roosters,12,Storm,18
+2024-07-dra-war,2024,2024-04-19,7,Round 7,Dragons,30,Warriors,12
+2024-07-eel-dol,2024,2024-04-19,7,Round 7,Eels,16,Dolphins,44
+2024-07-bro-rai,2024,2024-04-20,7,Round 7,Broncos,34,Raiders,10
+2024-07-pan-wes,2024,2024-04-20,7,Round 7,Panthers,22,Wests Tigers,6
+2024-07-tit-sea,2024,2024-04-20,7,Round 7,Titans,30,Sea Eagles,34
+2024-07-bul-kni,2024,2024-04-21,7,Round 7,Bulldogs,36,Knights,12
+2024-07-sha-cow,2024,2024-04-21,7,Round 7,Sharks,42,Cowboys,6
+2024-08-dra-roo,2024,2024-04-25,8,Round 8,Dragons,18,Roosters,60
+2024-08-sto-rab,2024,2024-04-25,8,Round 8,Storm,54,Rabbitohs,20
+2024-08-war-tit,2024,2024-04-25,8,Round 8,Warriors,24,Titans,27
+2024-08-sea-eel,2024,2024-04-26,8,Round 8,Sea Eagles,32,Eels,18
+2024-08-cow-pan,2024,2024-04-27,8,Round 8,Cowboys,20,Panthers,26
+2024-08-wes-bro,2024,2024-04-27,8,Round 8,Wests Tigers,10,Broncos,34
+2024-08-dol-kni,2024,2024-04-28,8,Round 8,Dolphins,14,Knights,18
+2024-08-rai-sha,2024,2024-04-28,8,Round 8,Raiders,0,Sharks,40
+2024-09-rab-pan,2024,2024-05-02,9,Round 9,Rabbitohs,12,Panthers,42
+2024-09-bro-roo,2024,2024-05-03,9,Round 9,Broncos,18,Roosters,40
+2024-09-sea-rai,2024,2024-05-03,9,Round 9,Sea Eagles,24,Raiders,26
+2024-09-bul-wes,2024,2024-05-04,9,Round 9,Bulldogs,22,Wests Tigers,14
+2024-09-cow-dol,2024,2024-05-04,9,Round 9,Cowboys,26,Dolphins,28
+2024-09-tit-sto,2024,2024-05-04,9,Round 9,Titans,20,Storm,22
+2024-09-kni-war,2024,2024-05-05,9,Round 9,Knights,14,Warriors,8
+2024-09-sha-dra,2024,2024-05-05,9,Round 9,Sharks,20,Dragons,10
+2024-10-dol-sea,2024,2024-05-09,10,Round 10,Dolphins,30,Sea Eagles,24
+2024-10-eel-bro,2024,2024-05-10,10,Round 10,Eels,14,Broncos,30
+2024-10-pan-bul,2024,2024-05-10,10,Round 10,Panthers,16,Bulldogs,10
+2024-10-dra-rab,2024,2024-05-11,10,Round 10,Dragons,28,Rabbitohs,14
+2024-10-sto-sha,2024,2024-05-11,10,Round 10,Storm,18,Sharks,25
+2024-10-wes-kni,2024,2024-05-11,10,Round 10,Wests Tigers,14,Knights,20
+2024-10-roo-war,2024,2024-05-12,10,Round 10,Roosters,38,Warriors,18
+2024-10-tit-cow,2024,2024-05-12,10,Round 10,Titans,20,Cowboys,18
+2024-11-rai-bul,2024,2024-05-17,11,Round 11,Raiders,24,Bulldogs,20
+2024-11-sea-bro,2024,2024-05-17,11,Round 11,Sea Eagles,12,Broncos,13
+2024-11-rab-cow,2024,2024-05-18,11,Round 11,Rabbitohs,22,Cowboys,28
+2024-11-sha-roo,2024,2024-05-18,11,Round 11,Sharks,38,Roosters,30
+2024-11-tit-kni,2024,2024-05-18,11,Round 11,Titans,24,Knights,28
+2024-11-sto-eel,2024,2024-05-19,11,Round 11,Storm,48,Eels,16
+2024-11-war-pan,2024,2024-05-19,11,Round 11,Warriors,22,Panthers,20
+2024-11-wes-dol,2024,2024-05-19,11,Round 11,Wests Tigers,12,Dolphins,24
+2024-12-bul-dra,2024,2024-05-23,12,Round 12,Bulldogs,44,Dragons,12
+2024-12-cow-wes,2024,2024-05-24,12,Round 12,Cowboys,42,Wests Tigers,28
+2024-12-sea-sto,2024,2024-05-24,12,Round 12,Sea Eagles,26,Storm,20
+2024-12-rab-eel,2024,2024-05-25,12,Round 12,Rabbitohs,42,Eels,26
+2024-12-rai-roo,2024,2024-05-25,12,Round 12,Raiders,16,Roosters,44
+2024-12-sha-pan,2024,2024-05-25,12,Round 12,Sharks,0,Panthers,42
+2024-12-bro-tit,2024,2024-05-26,12,Round 12,Broncos,34,Titans,36
+2024-12-war-dol,2024,2024-05-26,12,Round 12,Warriors,24,Dolphins,20
+2024-13-eel-sha,2024,2024-05-30,13,Round 13,Eels,34,Sharks,22
+2024-13-kni-bul,2024,2024-05-31,13,Round 13,Knights,2,Bulldogs,32
+2024-13-dol-rai,2024,2024-06-01,13,Round 13,Dolphins,25,Raiders,26
+2024-13-pan-dra,2024,2024-06-01,13,Round 13,Panthers,10,Dragons,22
+2024-13-roo-cow,2024,2024-06-02,13,Round 13,Roosters,16,Cowboys,18
+2024-14-dra-wes,2024,2024-06-07,14,Round 14,Dragons,56,Wests Tigers,14
+2024-14-bro-sha,2024,2024-06-08,14,Round 14,Broncos,12,Sharks,22
+2024-14-cow-war,2024,2024-06-08,14,Round 14,Cowboys,12,Warriors,42
+2024-14-tit-rab,2024,2024-06-08,14,Round 14,Titans,12,Rabbitohs,46
+2024-14-pan-sea,2024,2024-06-09,14,Round 14,Panthers,32,Sea Eagles,22
+2024-14-sto-kni,2024,2024-06-09,14,Round 14,Storm,36,Knights,28
+2024-14-bul-eel,2024,2024-06-10,14,Round 14,Bulldogs,22,Eels,18
+2024-15-sha-dol,2024,2024-06-13,15,Round 15,Sharks,28,Dolphins,30
+2024-15-rab-bro,2024,2024-06-14,15,Round 15,Rabbitohs,22,Broncos,12
+2024-15-rai-cow,2024,2024-06-14,15,Round 15,Raiders,16,Cowboys,34
+2024-15-eel-roo,2024,2024-06-15,15,Round 15,Eels,18,Roosters,28
+2024-15-war-sto,2024,2024-06-15,15,Round 15,Warriors,24,Storm,38
+2024-15-wes-tit,2024,2024-06-15,15,Round 15,Wests Tigers,18,Titans,10
+2024-15-kni-pan,2024,2024-06-16,15,Round 15,Knights,18,Panthers,26
+2024-15-sea-dra,2024,2024-06-16,15,Round 15,Sea Eagles,30,Dragons,14
+2024-16-dol-sto,2024,2024-06-21,16,Round 16,Dolphins,24,Storm,30
+2024-16-rab-sea,2024,2024-06-22,16,Round 16,Rabbitohs,14,Sea Eagles,0
+2024-16-roo-bul,2024,2024-06-22,16,Round 16,Roosters,26,Bulldogs,8
+2024-16-tit-war,2024,2024-06-22,16,Round 16,Titans,66,Warriors,6
+2024-16-wes-rai,2024,2024-06-23,16,Round 16,Wests Tigers,48,Raiders,24
+2024-17-bul-sha,2024,2024-06-28,17,Round 17,Bulldogs,15,Sharks,14
+2024-17-kni-eel,2024,2024-06-29,17,Round 17,Knights,34,Eels,26
+2024-17-sto-rai,2024,2024-06-29,17,Round 17,Storm,16,Raiders,6
+2024-17-war-bro,2024,2024-06-29,17,Round 17,Warriors,32,Broncos,16
+2024-17-dra-dol,2024,2024-06-30,17,Round 17,Dragons,26,Dolphins,6
+2024-17-pan-cow,2024,2024-06-30,17,Round 17,Panthers,6,Cowboys,16
+2024-17-roo-wes,2024,2024-06-30,17,Round 17,Roosters,40,Wests Tigers,6
+2024-18-eel-rab,2024,2024-07-04,18,Round 18,Eels,16,Rabbitohs,32
+2024-18-bro-pan,2024,2024-07-05,18,Round 18,Broncos,6,Panthers,14
+2024-18-sha-tit,2024,2024-07-05,18,Round 18,Sharks,16,Titans,20
+2024-18-bul-war,2024,2024-07-06,18,Round 18,Bulldogs,13,Warriors,12
+2024-18-cow-sea,2024,2024-07-06,18,Round 18,Cowboys,20,Sea Eagles,21
+2024-18-wes-sto,2024,2024-07-06,18,Round 18,Wests Tigers,28,Storm,40
+2024-18-rai-kni,2024,2024-07-07,18,Round 18,Raiders,12,Knights,16
+2024-18-roo-dra,2024,2024-07-07,18,Round 18,Roosters,42,Dragons,12
+2024-19-dol-rab,2024,2024-07-11,19,Round 19,Dolphins,36,Rabbitohs,28
+2024-19-sha-wes,2024,2024-07-12,19,Round 19,Sharks,58,Wests Tigers,6
+2024-19-bro-dra,2024,2024-07-13,19,Round 19,Broncos,26,Dragons,30
+2024-19-tit-eel,2024,2024-07-13,19,Round 19,Titans,24,Eels,16
+2024-19-sea-kni,2024,2024-07-14,19,Round 19,Sea Eagles,44,Knights,6
+2024-20-rai-war,2024,2024-07-19,20,Round 20,Raiders,20,Warriors,18
+2024-20-kni-bro,2024,2024-07-20,20,Round 20,Knights,14,Broncos,30
+2024-20-rab-wes,2024,2024-07-20,20,Round 20,Rabbitohs,42,Wests Tigers,28
+2024-20-sto-roo,2024,2024-07-20,20,Round 20,Storm,24,Roosters,8
+2024-20-cow-bul,2024,2024-07-21,20,Round 20,Cowboys,20,Bulldogs,18
+2024-20-pan-dol,2024,2024-07-21,20,Round 20,Panthers,28,Dolphins,26
+2024-20-sea-tit,2024,2024-07-21,20,Round 20,Sea Eagles,38,Titans,8
+2024-21-eel-sto,2024,2024-07-26,21,Round 21,Eels,14,Storm,32
+2024-21-war-wes,2024,2024-07-26,21,Round 21,Warriors,28,Wests Tigers,16
+2024-21-bro-bul,2024,2024-07-27,21,Round 21,Broncos,16,Bulldogs,41
+2024-21-cow-sha,2024,2024-07-27,21,Round 21,Cowboys,30,Sharks,22
+2024-21-roo-sea,2024,2024-07-27,21,Round 21,Roosters,34,Sea Eagles,30
+2024-21-dol-tit,2024,2024-07-28,21,Round 21,Dolphins,14,Titans,21
+2024-21-dra-pan,2024,2024-07-28,21,Round 21,Dragons,10,Panthers,46
+2024-21-rai-rab,2024,2024-07-28,21,Round 21,Raiders,32,Rabbitohs,12
+2024-22-wes-cow,2024,2024-08-01,22,Round 22,Wests Tigers,30,Cowboys,48
+2024-22-dol-roo,2024,2024-08-02,22,Round 22,Dolphins,34,Roosters,40
+2024-22-war-eel,2024,2024-08-02,22,Round 22,Warriors,20,Eels,30
+2024-22-sha-rab,2024,2024-08-03,22,Round 22,Sharks,20,Rabbitohs,6
+2024-22-sto-dra,2024,2024-08-03,22,Round 22,Storm,16,Dragons,18
+2024-22-tit-bro,2024,2024-08-03,22,Round 22,Titans,46,Broncos,18
+2024-22-bul-rai,2024,2024-08-04,22,Round 22,Bulldogs,22,Raiders,18
+2024-22-pan-kni,2024,2024-08-04,22,Round 22,Panthers,22,Knights,14
+2024-23-rab-sto,2024,2024-08-08,23,Round 23,Rabbitohs,16,Storm,28
+2024-23-eel-pan,2024,2024-08-09,23,Round 23,Eels,34,Panthers,36
+2024-23-tit-sha,2024,2024-08-09,23,Round 23,Titans,0,Sharks,44
+2024-23-cow-bro,2024,2024-08-10,23,Round 23,Cowboys,18,Broncos,42
+2024-23-dra-bul,2024,2024-08-10,23,Round 23,Dragons,10,Bulldogs,28
+2024-23-rai-sea,2024,2024-08-10,23,Round 23,Raiders,24,Sea Eagles,46
+2024-23-dol-war,2024,2024-08-11,23,Round 23,Dolphins,34,Warriors,32
+2024-23-kni-wes,2024,2024-08-11,23,Round 23,Knights,34,Wests Tigers,18
+2024-24-pan-sto,2024,2024-08-15,24,Round 24,Panthers,22,Storm,24
+2024-24-roo-eel,2024,2024-08-16,24,Round 24,Roosters,38,Eels,14
+2024-24-sea-war,2024,2024-08-16,24,Round 24,Sea Eagles,24,Warriors,10
+2024-24-bul-dol,2024,2024-08-17,24,Round 24,Bulldogs,30,Dolphins,10
+2024-24-cow-rai,2024,2024-08-17,24,Round 24,Cowboys,42,Raiders,4
+2024-24-wes-rab,2024,2024-08-17,24,Round 24,Wests Tigers,18,Rabbitohs,16
+2024-24-dra-tit,2024,2024-08-18,24,Round 24,Dragons,32,Titans,16
+2024-24-sha-kni,2024,2024-08-18,24,Round 24,Sharks,19,Knights,18
+2024-25-wes-sea,2024,2024-08-22,25,Round 25,Wests Tigers,34,Sea Eagles,26
+2024-25-bro-eel,2024,2024-08-23,25,Round 25,Broncos,30,Eels,24
+2024-25-war-bul,2024,2024-08-23,25,Round 25,Warriors,18,Bulldogs,34
+2024-25-rab-kni,2024,2024-08-24,25,Round 25,Rabbitohs,16,Knights,36
+2024-25-rai-pan,2024,2024-08-24,25,Round 25,Raiders,22,Panthers,18
+2024-25-sto-dol,2024,2024-08-24,25,Round 25,Storm,48,Dolphins,6
+2024-25-dra-sha,2024,2024-08-25,25,Round 25,Dragons,10,Sharks,38
+2024-25-tit-roo,2024,2024-08-25,25,Round 25,Titans,22,Roosters,48
+2024-26-cow-sto,2024,2024-08-29,26,Round 26,Cowboys,38,Storm,30
+2024-26-bul-sea,2024,2024-08-30,26,Round 26,Bulldogs,22,Sea Eagles,34
+2024-26-pan-rab,2024,2024-08-30,26,Round 26,Panthers,34,Rabbitohs,12
+2024-26-dol-bro,2024,2024-08-31,26,Round 26,Dolphins,40,Broncos,6
+2024-26-eel-dra,2024,2024-08-31,26,Round 26,Eels,44,Dragons,40
+2024-26-sha-war,2024,2024-08-31,26,Round 26,Sharks,28,Warriors,30
+2024-26-kni-tit,2024,2024-09-01,26,Round 26,Knights,36,Titans,14
+2024-26-roo-rai,2024,2024-09-01,26,Round 26,Roosters,12,Raiders,14
+2024-27-bro-sto,2024,2024-09-05,27,Round 27,Broncos,12,Storm,50
+2024-27-rab-roo,2024,2024-09-06,27,Round 27,Rabbitohs,28,Roosters,36
+2024-27-wes-eel,2024,2024-09-06,27,Round 27,Wests Tigers,26,Eels,60
+2024-27-bul-cow,2024,2024-09-07,27,Round 27,Bulldogs,6,Cowboys,44
+2024-27-dra-rai,2024,2024-09-07,27,Round 27,Dragons,24,Raiders,26
+2024-27-pan-tit,2024,2024-09-07,27,Round 27,Panthers,18,Titans,12
+2024-27-kni-dol,2024,2024-09-08,27,Round 27,Knights,14,Dolphins,6
+2024-27-sea-sha,2024,2024-09-08,27,Round 27,Sea Eagles,20,Sharks,40
+2024-28-cow-kni,2024,,28,Finals Week 1,Cowboys,28,Knights,16
+2024-28-pan-roo,2024,,28,Finals Week 1,Panthers,30,Roosters,10
+2024-28-sea-bul,2024,,28,Finals Week 1,Sea Eagles,24,Bulldogs,22
+2024-28-sto-sha,2024,,28,Finals Week 1,Storm,37,Sharks,10
+2024-29-roo-sea,2024,,29,Finals Week 2,Roosters,40,Sea Eagles,16
+2024-29-sha-cow,2024,,29,Finals Week 2,Sharks,26,Cowboys,18
+2024-30-pan-sha,2024,,30,Finals Week 3,Panthers,26,Sharks,6
+2024-30-sto-roo,2024,,30,Finals Week 3,Storm,48,Roosters,18
+2024-31-pan-sto,2024,,31,Grand Final,Panthers,14,Storm,6
+2025-01-pan-sha,2025,2025-03-01,1,Round 1,Panthers,28,Sharks,22
+2025-01-rai-war,2025,2025-03-01,1,Round 1,Raiders,30,Warriors,8
+2025-01-roo-bro,2025,2025-03-06,1,Round 1,Roosters,14,Broncos,50
+2025-01-rab-dol,2025,2025-03-07,1,Round 1,Rabbitohs,16,Dolphins,14
+2025-01-wes-kni,2025,2025-03-07,1,Round 1,Wests Tigers,8,Knights,10
+2025-01-dra-bul,2025,2025-03-08,1,Round 1,Dragons,20,Bulldogs,28
+2025-01-sea-cow,2025,2025-03-08,1,Round 1,Sea Eagles,42,Cowboys,12
+2025-01-sto-eel,2025,2025-03-09,1,Round 1,Storm,56,Eels,18
+2025-02-kni-dol,2025,2025-03-13,2,Round 2,Knights,26,Dolphins,12
+2025-02-pan-roo,2025,2025-03-14,2,Round 2,Panthers,32,Roosters,38
+2025-02-war-sea,2025,2025-03-14,2,Round 2,Warriors,36,Sea Eagles,16
+2025-02-cow-sha,2025,2025-03-15,2,Round 2,Cowboys,12,Sharks,36
+2025-02-dra-rab,2025,2025-03-15,2,Round 2,Dragons,24,Rabbitohs,25
+2025-02-rai-bro,2025,2025-03-15,2,Round 2,Raiders,32,Broncos,22
+2025-02-bul-tit,2025,2025-03-16,2,Round 2,Bulldogs,40,Titans,24
+2025-02-eel-wes,2025,2025-03-16,2,Round 2,Eels,6,Wests Tigers,32
+2025-03-sto-pan,2025,2025-03-20,3,Round 3,Storm,30,Panthers,24
+2025-03-bro-cow,2025,2025-03-21,3,Round 3,Broncos,26,Cowboys,16
+2025-03-war-roo,2025,2025-03-21,3,Round 3,Warriors,14,Roosters,6
+2025-03-dol-wes,2025,2025-03-22,3,Round 3,Dolphins,18,Wests Tigers,30
+2025-03-sha-rab,2025,2025-03-22,3,Round 3,Sharks,27,Rabbitohs,12
+2025-03-tit-kni,2025,2025-03-22,3,Round 3,Titans,26,Knights,6
+2025-03-eel-bul,2025,2025-03-23,3,Round 3,Eels,8,Bulldogs,16
+2025-03-sea-rai,2025,2025-03-23,3,Round 3,Sea Eagles,40,Raiders,12
+2025-04-rab-pan,2025,2025-03-27,4,Round 4,Rabbitohs,28,Panthers,18
+2025-04-dol-bro,2025,2025-03-28,4,Round 4,Dolphins,12,Broncos,20
+2025-04-roo-tit,2025,2025-03-28,4,Round 4,Roosters,12,Titans,30
+2025-04-cow-rai,2025,2025-03-29,4,Round 4,Cowboys,30,Raiders,20
+2025-04-dra-sto,2025,2025-03-29,4,Round 4,Dragons,14,Storm,8
+2025-04-sha-bul,2025,2025-03-29,4,Round 4,Sharks,6,Bulldogs,20
+2025-04-sea-eel,2025,2025-03-30,4,Round 4,Sea Eagles,26,Eels,12
+2025-04-wes-war,2025,2025-03-30,4,Round 4,Wests Tigers,24,Warriors,26
+2025-05-rai-sha,2025,2025-04-03,5,Round 5,Raiders,24,Sharks,20
+2025-05-pan-cow,2025,2025-04-04,5,Round 5,Panthers,18,Cowboys,22
+2025-05-rab-roo,2025,2025-04-04,5,Round 5,Rabbitohs,20,Roosters,14
+2025-05-bro-wes,2025,2025-04-05,5,Round 5,Broncos,46,Wests Tigers,24
+2025-05-eel-dra,2025,2025-04-05,5,Round 5,Eels,23,Dragons,22
+2025-05-tit-dol,2025,2025-04-05,5,Round 5,Titans,10,Dolphins,36
+2025-05-bul-kni,2025,2025-04-06,5,Round 5,Bulldogs,20,Knights,0
+2025-05-sea-sto,2025,2025-04-06,5,Round 5,Sea Eagles,24,Storm,48
+2025-06-dol-pan,2025,2025-04-10,6,Round 6,Dolphins,30,Panthers,12
+2025-06-bro-roo,2025,2025-04-11,6,Round 6,Broncos,16,Roosters,26
+2025-06-dra-tit,2025,2025-04-11,6,Round 6,Dragons,38,Titans,16
+2025-06-eel-rai,2025,2025-04-12,6,Round 6,Eels,12,Raiders,50
+2025-06-rab-cow,2025,2025-04-12,6,Round 6,Rabbitohs,16,Cowboys,24
+2025-06-sha-sea,2025,2025-04-12,6,Round 6,Sharks,24,Sea Eagles,18
+2025-06-kni-wes,2025,2025-04-13,6,Round 6,Knights,4,Wests Tigers,20
+2025-06-sto-war,2025,2025-04-13,6,Round 6,Storm,42,Warriors,14
+2025-07-sea-dra,2025,2025-04-17,7,Round 7,Sea Eagles,18,Dragons,20
+2025-07-bul-rab,2025,2025-04-18,7,Round 7,Bulldogs,32,Rabbitohs,0
+2025-07-dol-sto,2025,2025-04-18,7,Round 7,Dolphins,42,Storm,22
+2025-07-roo-pan,2025,2025-04-19,7,Round 7,Roosters,12,Panthers,40
+2025-07-war-bro,2025,2025-04-19,7,Round 7,Warriors,20,Broncos,18
+2025-07-kni-sha,2025,2025-04-20,7,Round 7,Knights,14,Sharks,34
+2025-07-tit-rai,2025,2025-04-20,7,Round 7,Titans,20,Raiders,30
+2025-07-wes-eel,2025,2025-04-21,7,Round 7,Wests Tigers,22,Eels,38
+2025-08-bro-bul,2025,2025-04-24,8,Round 8,Broncos,42,Bulldogs,18
+2025-08-roo-dra,2025,2025-04-25,8,Round 8,Roosters,46,Dragons,18
+2025-08-sto-rab,2025,2025-04-25,8,Round 8,Storm,24,Rabbitohs,16
+2025-08-war-kni,2025,2025-04-25,8,Round 8,Warriors,26,Knights,12
+2025-08-cow-tit,2025,2025-04-26,8,Round 8,Cowboys,50,Titans,18
+2025-08-pan-sea,2025,2025-04-26,8,Round 8,Panthers,10,Sea Eagles,26
+2025-08-rai-dol,2025,2025-04-27,8,Round 8,Raiders,40,Dolphins,28
+2025-08-wes-sha,2025,2025-04-27,8,Round 8,Wests Tigers,20,Sharks,18
+2025-09-roo-dol,2025,2025-05-02,9,Round 9,Roosters,36,Dolphins,26
+2025-09-sha-eel,2025,2025-05-02,9,Round 9,Sharks,28,Eels,18
+2025-09-rab-kni,2025,2025-05-03,9,Round 9,Rabbitohs,4,Knights,30
+2025-09-war-cow,2025,2025-05-03,9,Round 9,Warriors,30,Cowboys,26
+2025-09-wes-dra,2025,2025-05-03,9,Round 9,Wests Tigers,34,Dragons,28
+2025-09-pan-bro,2025,2025-05-04,9,Round 9,Panthers,32,Broncos,8
+2025-09-sto-rai,2025,2025-05-04,9,Round 9,Storm,18,Raiders,20
+2025-09-tit-bul,2025,2025-05-04,9,Round 9,Titans,18,Bulldogs,38
+2025-10-eel-dol,2025,2025-05-08,10,Round 10,Eels,16,Dolphins,20
+2025-10-kni-tit,2025,2025-05-09,10,Round 10,Knights,20,Titans,24
+2025-10-rab-bro,2025,2025-05-09,10,Round 10,Rabbitohs,22,Broncos,14
+2025-10-cow-pan,2025,2025-05-10,10,Round 10,Cowboys,30,Panthers,30
+2025-10-dra-war,2025,2025-05-10,10,Round 10,Dragons,14,Warriors,15
+2025-10-rai-bul,2025,2025-05-10,10,Round 10,Raiders,20,Bulldogs,32
+2025-10-sea-sha,2025,2025-05-11,10,Round 10,Sea Eagles,14,Sharks,30
+2025-10-sto-wes,2025,2025-05-11,10,Round 10,Storm,64,Wests Tigers,0
+2025-11-bul-roo,2025,2025-05-16,11,Round 11,Bulldogs,24,Roosters,20
+2025-11-kni-eel,2025,2025-05-16,11,Round 11,Knights,6,Eels,28
+2025-11-cow-sea,2025,2025-05-17,11,Round 11,Cowboys,6,Sea Eagles,24
+2025-11-dol-war,2025,2025-05-17,11,Round 11,Dolphins,12,Warriors,16
+2025-11-sha-sto,2025,2025-05-17,11,Round 11,Sharks,31,Storm,26
+2025-11-bro-dra,2025,2025-05-18,11,Round 11,Broncos,26,Dragons,30
+2025-11-rai-tit,2025,2025-05-18,11,Round 11,Raiders,40,Titans,24
+2025-11-wes-rab,2025,2025-05-18,11,Round 11,Wests Tigers,12,Rabbitohs,22
+2025-12-bul-dol,2025,2025-05-22,12,Round 12,Bulldogs,8,Dolphins,44
+2025-12-eel-sea,2025,2025-05-23,12,Round 12,Eels,30,Sea Eagles,10
+2025-12-pan-kni,2025,2025-05-24,12,Round 12,Panthers,6,Knights,25
+2025-12-roo-sha,2025,2025-05-24,12,Round 12,Roosters,42,Sharks,16
+2025-12-war-rai,2025,2025-05-25,12,Round 12,Warriors,10,Raiders,16
+2025-13-dra-kni,2025,2025-05-30,13,Round 13,Dragons,20,Knights,6
+2025-13-cow-wes,2025,2025-05-31,13,Round 13,Cowboys,32,Wests Tigers,28
+2025-13-sea-bro,2025,2025-05-31,13,Round 13,Sea Eagles,34,Broncos,6
+2025-13-tit-sto,2025,2025-05-31,13,Round 13,Titans,16,Storm,28
+2025-13-pan-eel,2025,2025-06-01,13,Round 13,Panthers,18,Eels,10
+2025-13-rab-war,2025,2025-06-01,13,Round 13,Rabbitohs,30,Warriors,36
+2025-13-roo-rai,2025,2025-06-01,13,Round 13,Roosters,24,Raiders,26
+2025-14-kni-sea,2025,2025-06-05,14,Round 14,Knights,26,Sea Eagles,22
+2025-14-dol-dra,2025,2025-06-06,14,Round 14,Dolphins,56,Dragons,6
+2025-14-sto-cow,2025,2025-06-06,14,Round 14,Storm,38,Cowboys,14
+2025-14-bro-tit,2025,2025-06-07,14,Round 14,Broncos,44,Titans,14
+2025-14-sha-war,2025,2025-06-07,14,Round 14,Sharks,10,Warriors,40
+2025-14-rai-rab,2025,2025-06-08,14,Round 14,Raiders,36,Rabbitohs,12
+2025-14-wes-pan,2025,2025-06-08,14,Round 14,Wests Tigers,14,Panthers,18
+2025-14-bul-eel,2025,2025-06-09,14,Round 14,Bulldogs,30,Eels,12
+2025-15-sha-dra,2025,2025-06-12,15,Round 15,Sharks,30,Dragons,18
+2025-15-tit-sea,2025,2025-06-13,15,Round 15,Titans,28,Sea Eagles,8
+2025-15-cow-dol,2025,2025-06-14,15,Round 15,Cowboys,4,Dolphins,58
+2025-15-kni-roo,2025,2025-06-14,15,Round 15,Knights,8,Roosters,12
+2025-15-rab-bul,2025,2025-06-15,15,Round 15,Rabbitohs,18,Bulldogs,24
+2025-16-wes-rai,2025,2025-06-20,16,Round 16,Wests Tigers,12,Raiders,16
+2025-16-dol-kni,2025,2025-06-21,16,Round 16,Dolphins,20,Knights,26
+2025-16-rab-sto,2025,2025-06-21,16,Round 16,Rabbitohs,24,Storm,25
+2025-16-war-pan,2025,2025-06-21,16,Round 16,Warriors,18,Panthers,28
+2025-16-bro-sha,2025,2025-06-22,16,Round 16,Broncos,34,Sharks,28
+2025-16-eel-tit,2025,2025-06-22,16,Round 16,Eels,36,Titans,20
+2025-16-roo-cow,2025,2025-06-22,16,Round 16,Roosters,42,Cowboys,8
+2025-17-pan-bul,2025,2025-06-26,17,Round 17,Panthers,8,Bulldogs,6
+2025-17-kni-rai,2025,2025-06-27,17,Round 17,Knights,18,Raiders,22
+2025-17-sea-wes,2025,2025-06-27,17,Round 17,Sea Eagles,28,Wests Tigers,10
+2025-17-bro-war,2025,2025-06-28,17,Round 17,Broncos,26,Warriors,12
+2025-17-dol-rab,2025,2025-06-28,17,Round 17,Dolphins,50,Rabbitohs,28
+2025-17-dra-eel,2025,2025-06-28,17,Round 17,Dragons,34,Eels,20
+2025-17-sto-sha,2025,2025-06-29,17,Round 17,Storm,30,Sharks,6
+2025-17-tit-cow,2025,2025-06-29,17,Round 17,Titans,24,Cowboys,30
+2025-18-bul-bro,2025,2025-07-04,18,Round 18,Bulldogs,18,Broncos,22
+2025-18-cow-sto,2025,2025-07-05,18,Round 18,Cowboys,20,Storm,26
+2025-18-rai-dra,2025,2025-07-05,18,Round 18,Raiders,28,Dragons,24
+2025-18-roo-wes,2025,2025-07-06,18,Round 18,Roosters,28,Wests Tigers,30
+2025-18-sea-rab,2025,2025-07-06,18,Round 18,Sea Eagles,30,Rabbitohs,12
+2025-19-sha-dol,2025,2025-07-11,19,Round 19,Sharks,24,Dolphins,12
+2025-19-cow-bul,2025,2025-07-12,19,Round 19,Cowboys,8,Bulldogs,12
+2025-19-dra-roo,2025,2025-07-12,19,Round 19,Dragons,24,Roosters,31
+2025-19-kni-sto,2025,2025-07-12,19,Round 19,Knights,14,Storm,32
+2025-19-eel-pan,2025,2025-07-13,19,Round 19,Eels,10,Panthers,32
+2025-19-tit-bro,2025,2025-07-13,19,Round 19,Titans,14,Broncos,26
+2025-19-war-wes,2025,2025-07-13,19,Round 19,Warriors,34,Wests Tigers,14
+2025-20-dol-cow,2025,2025-07-17,20,Round 20,Dolphins,43,Cowboys,24
+2025-20-pan-rab,2025,2025-07-18,20,Round 20,Panthers,30,Rabbitohs,10
+2025-20-sha-roo,2025,2025-07-18,20,Round 20,Sharks,31,Roosters,18
+2025-20-bul-dra,2025,2025-07-19,20,Round 20,Bulldogs,20,Dragons,18
+2025-20-rai-eel,2025,2025-07-19,20,Round 20,Raiders,40,Eels,16
+2025-20-sto-sea,2025,2025-07-19,20,Round 20,Storm,16,Sea Eagles,18
+2025-20-kni-war,2025,2025-07-20,20,Round 20,Knights,15,Warriors,20
+2025-20-wes-tit,2025,2025-07-20,20,Round 20,Wests Tigers,21,Titans,20
+2025-21-roo-sto,2025,2025-07-24,21,Round 21,Roosters,30,Storm,34
+2025-21-bro-eel,2025,2025-07-25,21,Round 21,Broncos,20,Eels,22
+2025-21-cow-dra,2025,2025-07-25,21,Round 21,Cowboys,38,Dragons,32
+2025-21-pan-wes,2025,2025-07-26,21,Round 21,Panthers,36,Wests Tigers,2
+2025-21-rab-sha,2025,2025-07-26,21,Round 21,Rabbitohs,12,Sharks,14
+2025-21-war-tit,2025,2025-07-26,21,Round 21,Warriors,16,Titans,24
+2025-21-bul-sea,2025,2025-07-27,21,Round 21,Bulldogs,42,Sea Eagles,4
+2025-21-rai-kni,2025,2025-07-27,21,Round 21,Raiders,44,Knights,18
+2025-22-eel-sto,2025,2025-07-31,22,Round 22,Eels,10,Storm,16
+2025-22-bro-rab,2025,2025-08-01,22,Round 22,Broncos,60,Rabbitohs,14
+2025-22-war-dol,2025,2025-08-01,22,Round 22,Warriors,18,Dolphins,20
+2025-22-dra-rai,2025,2025-08-02,22,Round 22,Dragons,18,Raiders,12
+2025-22-sea-roo,2025,2025-08-02,22,Round 22,Sea Eagles,4,Roosters,20
+2025-22-tit-pan,2025,2025-08-02,22,Round 22,Titans,26,Panthers,30
+2025-22-sha-cow,2025,2025-08-03,22,Round 22,Sharks,32,Cowboys,12
+2025-22-wes-bul,2025,2025-08-03,22,Round 22,Wests Tigers,28,Bulldogs,14
+2025-23-sto-bro,2025,2025-08-07,23,Round 23,Storm,22,Broncos,2
+2025-23-kni-pan,2025,2025-08-08,23,Round 23,Knights,12,Panthers,48
+2025-23-rai-sea,2025,2025-08-08,23,Round 23,Raiders,28,Sea Eagles,12
+2025-23-bul-war,2025,2025-08-09,23,Round 23,Bulldogs,32,Warriors,14
+2025-23-dol-roo,2025,2025-08-09,23,Round 23,Dolphins,12,Roosters,64
+2025-23-dra-sha,2025,2025-08-09,23,Round 23,Dragons,22,Sharks,14
+2025-23-eel-cow,2025,2025-08-10,23,Round 23,Eels,19,Cowboys,18
+2025-23-tit-rab,2025,2025-08-10,23,Round 23,Titans,18,Rabbitohs,20
+2025-24-pan-sto,2025,2025-08-14,24,Round 24,Panthers,18,Storm,22
+2025-24-roo-bul,2025,2025-08-15,24,Round 24,Roosters,32,Bulldogs,12
+2025-24-war-dra,2025,2025-08-15,24,Round 24,Warriors,14,Dragons,10
+2025-24-bro-dol,2025,2025-08-16,24,Round 24,Broncos,38,Dolphins,28
+2025-24-rab-eel,2025,2025-08-16,24,Round 24,Rabbitohs,20,Eels,16
+2025-24-sha-tit,2025,2025-08-16,24,Round 24,Sharks,54,Titans,22
+2025-24-cow-kni,2025,2025-08-17,24,Round 24,Cowboys,38,Knights,4
+2025-24-wes-sea,2025,2025-08-17,24,Round 24,Wests Tigers,26,Sea Eagles,12
+2025-25-rab-dra,2025,2025-08-21,25,Round 25,Rabbitohs,40,Dragons,0
+2025-25-pan-rai,2025,2025-08-22,25,Round 25,Panthers,16,Raiders,20
+2025-25-sto-bul,2025,2025-08-22,25,Round 25,Storm,20,Bulldogs,14
+2025-25-eel-roo,2025,2025-08-23,25,Round 25,Eels,30,Roosters,10
+2025-25-sea-dol,2025,2025-08-23,25,Round 25,Sea Eagles,58,Dolphins,30
+2025-25-tit-war,2025,2025-08-23,25,Round 25,Titans,18,Warriors,32
+2025-25-kni-bro,2025,2025-08-24,25,Round 25,Knights,12,Broncos,46
+2025-25-wes-cow,2025,2025-08-24,25,Round 25,Wests Tigers,28,Cowboys,34
+2025-26-bul-pan,2025,2025-08-28,26,Round 26,Bulldogs,28,Panthers,4
+2025-26-sto-roo,2025,2025-08-29,26,Round 26,Storm,10,Roosters,40
+2025-26-war-eel,2025,2025-08-29,26,Round 26,Warriors,22,Eels,26
+2025-26-cow-bro,2025,2025-08-30,26,Round 26,Cowboys,30,Broncos,38
+2025-26-dra-sea,2025,2025-08-30,26,Round 26,Dragons,24,Sea Eagles,40
+2025-26-rai-wes,2025,2025-08-30,26,Round 26,Raiders,24,Wests Tigers,10
+2025-26-dol-tit,2025,2025-08-31,26,Round 26,Dolphins,36,Titans,30
+2025-26-sha-kni,2025,2025-08-31,26,Round 26,Sharks,40,Knights,16
+2025-27-bro-sto,2025,2025-09-04,27,Round 27,Broncos,30,Storm,14
+2025-27-roo-rab,2025,2025-09-05,27,Round 27,Roosters,36,Rabbitohs,6
+2025-27-sea-war,2025,2025-09-05,27,Round 27,Sea Eagles,27,Warriors,26
+2025-27-bul-sha,2025,2025-09-06,27,Round 27,Bulldogs,6,Sharks,24
+2025-27-dra-pan,2025,2025-09-06,27,Round 27,Dragons,20,Panthers,40
+2025-27-tit-wes,2025,2025-09-06,27,Round 27,Titans,36,Wests Tigers,28
+2025-27-dol-rai,2025,2025-09-07,27,Round 27,Dolphins,62,Raiders,24
+2025-27-eel-kni,2025,2025-09-07,27,Round 27,Eels,66,Knights,10
+2025-28-bro-rai,2025,,28,Finals Week 1,Broncos,29,Raiders,28
+2025-28-pan-war,2025,,28,Finals Week 1,Panthers,24,Warriors,8
+2025-28-sha-roo,2025,,28,Finals Week 1,Sharks,20,Roosters,10
+2025-28-sto-bul,2025,,28,Finals Week 1,Storm,26,Bulldogs,18
+2025-29-pan-bul,2025,,29,Finals Week 2,Panthers,46,Bulldogs,26
+2025-29-sha-rai,2025,,29,Finals Week 2,Sharks,32,Raiders,12
+2025-30-bro-pan,2025,,30,Finals Week 3,Broncos,16,Panthers,14
+2025-30-sto-sha,2025,,30,Finals Week 3,Storm,22,Sharks,14
+2025-31-bro-sto,2025,,31,Grand Final,Broncos,26,Storm,22

@@ -1,0 +1,69 @@
+season,pos,team,played,won,drawn,lost,pd,pts,finish
+2026,1,Roosters,11,11,0,0,318,22,Premiers
+2026,2,Titans,11,10,0,1,184,20,Lost preliminary final
+2026,3,Broncos,11,8,0,3,158,16,Runners-up
+2026,4,Wests Tigers,11,7,0,4,-57,14,Lost elimination final
+2026,5,Raiders,11,6,0,5,104,12,Lost preliminary final
+2026,6,Knights,11,5,0,6,92,10,Lost elimination final
+2026,7,Warriors,11,4,0,7,-70,8,
+2026,8,Eels,11,4,0,7,-116,8,
+2026,9,Sharks,11,3,0,8,-90,6,
+2026,10,Cowboys,11,3,0,8,-197,6,
+2026,11,Bulldogs,11,3,0,8,-200,6,
+2026,12,Dragons,11,2,0,9,-126,4,Wooden spoon
+2025,1,Roosters,11,11,0,0,240,22,Runners-up
+2025,2,Broncos,11,10,0,1,288,20,Premiers
+2025,3,Knights,11,7,0,4,55,14,Lost preliminary final
+2025,4,Cowboys,11,7,0,4,10,14,Lost elimination final
+2025,5,Sharks,11,6,0,5,23,12,Lost preliminary final
+2025,6,Titans,11,5,1,5,-23,11,Lost elimination final
+2025,7,Eels,11,5,0,6,-32,10,
+2025,8,Warriors,11,4,0,7,-4,8,
+2025,9,Bulldogs,11,3,1,7,-148,7,
+2025,10,Dragons,11,3,0,8,-78,6,
+2025,11,Raiders,11,3,0,8,-142,6,
+2025,12,Wests Tigers,11,1,0,10,-189,2,Wooden spoon
+2024,1,Broncos,9,7,0,2,116,14,Lost semi-final
+2024,2,Roosters,9,7,0,2,110,14,Premiers
+2024,3,Knights,9,6,0,3,106,12,Lost semi-final
+2024,4,Sharks,9,6,0,3,24,12,Runners-up
+2024,5,Eels,9,5,0,4,-24,10,
+2024,6,Cowboys,9,4,0,5,-81,8,
+2024,7,Raiders,9,3,0,6,-22,6,
+2024,8,Titans,9,3,0,6,-63,6,
+2024,9,Dragons,9,2,0,7,-56,4,
+2024,10,Wests Tigers,9,2,0,7,-110,4,Wooden spoon
+2023,1,Knights,9,8,0,1,105,16,Premiers
+2023,2,Roosters,9,7,0,2,164,14,Lost semi-final
+2023,3,Titans,9,7,0,2,38,14,Runners-up
+2023,4,Broncos,9,6,0,3,91,12,Lost semi-final
+2023,5,Raiders,9,5,0,4,-33,10,
+2023,6,Sharks,9,4,0,5,52,8,
+2023,7,Dragons,9,3,0,6,-28,6,
+2023,8,Wests Tigers,9,2,0,7,-50,4,
+2023,9,Cowboys,9,2,0,7,-133,4,
+2023,10,Eels,9,1,0,8,-206,2,Wooden spoon
+2022,1,Roosters,5,5,0,0,98,10,Lost semi-final
+2022,2,Knights,5,4,0,1,44,8,Premiers
+2022,3,Dragons,5,3,0,2,-29,6,Lost semi-final
+2022,4,Eels,5,1,0,4,-20,2,Runners-up
+2022,5,Broncos,5,1,0,4,-33,2,
+2022,6,Titans,5,1,0,4,-60,2,Wooden spoon
+2021,1,Broncos,5,4,0,1,70,8,Lost semi-final
+2021,2,Dragons,5,4,0,1,56,8,Runners-up
+2021,3,Titans,5,3,0,2,-2,6,Lost semi-final
+2021,4,Roosters,5,2,0,3,-15,4,Premiers
+2021,5,Eels,5,2,0,3,-34,4,
+2021,6,Knights,5,0,0,5,-75,0,Wooden spoon
+2020,1,Broncos,3,3,0,0,36,6,Premiers
+2020,2,Roosters,3,2,0,1,16,4,Runners-up
+2020,3,Warriors,3,1,0,2,-12,2,
+2020,4,Dragons,3,0,0,3,-40,0,Wooden spoon
+2019,1,Broncos,3,2,0,1,28,4,Premiers
+2019,2,Dragons,3,2,0,1,18,4,Runners-up
+2019,3,Warriors,3,2,0,1,-14,4,
+2019,4,Roosters,3,0,0,3,-32,0,Wooden spoon
+2018,1,Broncos,3,3,0,0,58,6,Premiers
+2018,2,Roosters,3,1,0,2,10,2,Runners-up
+2018,3,Warriors,3,1,0,2,-28,2,
+2018,4,Dragons,3,1,0,2,-40,2,Wooden spoon
