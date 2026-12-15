@@ -168,6 +168,8 @@
     if (d.status !== 'ok') { ul.append(mk('li', 'nrl-move', d.status === 'error' ? 'Could not load the signings.' : '—')); return; }
     const rows = d.data.map((r, i) => ({ r, i })).sort((a, b) => b.r.date.localeCompare(a.r.date) || a.i - b.i).slice(0, 5).map(x => x.r);
     rows.forEach(r => {
+      // the same move card as the signings tracker on the News tab
+      if (window.nrlMoveItem) { ul.append(window.nrlMoveItem(r)); return; }
       const li = mk('li', 'nrl-move'); li.dataset.key = encodeURIComponent(r.id);
       const t = Date.parse(r.date + 'T00:00:00Z');
       li.append(mk('div', 'nrl-move-d', isNaN(t) ? '' : fmtMoveDay(new Date(t))));
