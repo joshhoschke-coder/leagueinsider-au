@@ -432,9 +432,25 @@ function nrlTeamInOut() {
   const d = dash.data('signings'); if (d.status !== 'ok') return null;
   const c = squadClub(); if (!c) return null;
   const order = (a, b) => (b.date || '').localeCompare(a.date || '');
+  // a player released and then signed elsewhere shows once, as his move to the new club
+  const key = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+  const signed = d.data.filter(r => r.move === 'Signed');
+  const outs = [];
+  d.data.filter(r => r.from_club === c && (r.move === 'Signed' || r.move === 'Released' || r.move === 'Retired')).forEach(r => {
+    if (r.move !== 'Released') { outs.push(r); return; }
+    const next = signed.find(s => key(s.player) === key(r.player) && s.to_club !== c && (s.date || '') >= (r.date || ''));
+    if (!next) { outs.push(r); return; }
+    if (next.from_club === c) return; // the signing is already listed
+    outs.push(Object.assign({}, next, { from_club: c }));
+  });
   return {
-    ins: d.data.filter(r => r.move === 'Signed' && r.to_club === c).sort(order),
-    outs: d.data.filter(r => r.from_club === c && (r.move === 'Signed' || r.move === 'Released' || r.move === 'Retired')).sort(order)
+    // a player who joins after being released elsewhere shows the club that released him
+    ins: d.data.filter(r => r.move === 'Signed' && r.to_club === c).map(r => {
+      if (r.from_club) return r;
+      const rel = d.data.find(x => x.move === 'Released' && key(x.player) === key(r.player) && x.from_club && x.from_club !== c);
+      return rel ? Object.assign({}, r, { from_club: rel.from_club }) : r;
+    }).sort(order),
+    outs: outs.sort(order)
   };
 }
 const ioDay = new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', day: 'numeric', month: 'short' });
