@@ -276,6 +276,21 @@
     <ul class="nrl-tgames" data-draw="team-games" data-source="draw_2027"></ul>
   </section>
 
+  <section id="team-inout">
+    <h2>Ins &amp; outs</h2>
+    <p class="sub">Players joining and leaving this club since the end of the 2026 season, from the signings tracker, newest first. Re-signings aren't counted. "Reported" moves aren't confirmed by the club yet.</p>
+    <div class="nrl-inout">
+      <div class="nrl-io-col is-in">
+        <h3 class="nrl-io-h">In <span class="nrl-io-n" data-draw="team-ins-count" data-source="signings">—</span></h3>
+        <ul class="nrl-io" data-draw="team-ins" data-source="signings"></ul>
+      </div>
+      <div class="nrl-io-col is-out">
+        <h3 class="nrl-io-h">Out <span class="nrl-io-n" data-draw="team-outs-count" data-source="signings">—</span></h3>
+        <ul class="nrl-io" data-draw="team-outs" data-source="signings"></ul>
+      </div>
+    </div>
+  </section>
+
   <div class="nrl-team-feed" id="team-feed">
   <section id="team-news" class="nrl-newsbox">
     <h2>News</h2>
@@ -419,7 +434,7 @@ document.querySelectorAll('#nrl-reset').forEach((btn) => btn.addEventListener('c
   });
   document.querySelectorAll('.nrl details[open]').forEach((d) => { d.open = false; });
   document.querySelectorAll('.nrl-ig-panel').forEach((p) => { p.hidden = true; });
-  ['round-select', 'round-heading', 'draw-rows', 'team-list', 'team-banner', 'team-games', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'news-league', 'news-list', 's26-round', 's26-heading', 's26-byes', 's26-games', 's26-year-title', 'lad27-rows', 'lad27-sub', 'p26-round', 'p26-team', 'p26-heading', 'p26-byes', 'p26-games']
+  ['round-select', 'round-heading', 'draw-rows', 'team-list', 'team-banner', 'team-games', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'news-league', 'news-list', 's26-round', 's26-heading', 's26-byes', 's26-games', 's26-year-title', 'lad27-rows', 'lad27-sub', 'p26-round', 'p26-team', 'p26-heading', 'p26-byes', 'p26-games']
     .forEach((n) => dash.draw(n));
   document.querySelectorAll('#nav-home').forEach((b) => b.click());
 }));

@@ -345,7 +345,7 @@ window.nrlTeam = window.nrlTeam || { news: false, moves: false, squad: false, de
 window.nrlTeamShown = (key, list) => window.nrlTeam[key] ? list : list.slice(0, TEAM_TOP);
 function nrlTeamCollapse() { Object.keys(window.nrlTeam).forEach(k => { window.nrlTeam[k] = false; }); }
 function nrlTeamRedraw() {
-  ['team-list', 'team-banner', 'team-games', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
+  ['team-list', 'team-banner', 'team-games', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
   nrlTeamMore();
 }
 function nrlTeamNews() {
@@ -425,6 +425,53 @@ dash.draw('team-moves-list', ul => {
   if (!f) { ul.append(mk('li', 'nrl-move', dash.data('signings').status === 'error' ? 'Could not load the signings.' : '—')); return; }
   if (!f.length) { ul.append(mk('li', 'nrl-move', 'No moves for the ' + squadClub() + ' yet.')); return; }
   window.nrlTeamShown('moves', f).forEach(r => { if (window.nrlMoveItem) ul.append(window.nrlMoveItem(r)); });
+});
+
+// ---------- Teams tab: ins and outs, from the signings tracker ----------
+function nrlTeamInOut() {
+  const d = dash.data('signings'); if (d.status !== 'ok') return null;
+  const c = squadClub(); if (!c) return null;
+  const order = (a, b) => (b.date || '').localeCompare(a.date || '');
+  return {
+    ins: d.data.filter(r => r.move === 'Signed' && r.to_club === c).sort(order),
+    outs: d.data.filter(r => r.from_club === c && (r.move === 'Signed' || r.move === 'Released' || r.move === 'Retired')).sort(order)
+  };
+}
+const ioDay = new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', day: 'numeric', month: 'short' });
+function nrlIoItem(r, isIn) {
+  const li = mk('li', 'nrl-io-item'); li.dataset.key = encodeURIComponent(r.id);
+  const top = mk('div', 'nrl-io-top');
+  top.append(mk('b', null, r.player));
+  if (r.reported === 'yes') top.append(mk('span', 'nrl-badge is-reported', 'Reported'));
+  const t = Date.parse((r.date || '') + 'T00:00:00Z');
+  if (!isNaN(t)) top.append(mk('span', 'nrl-io-d', ioDay.format(new Date(t))));
+  const line = mk('div', 'nrl-io-l');
+  const tag = (club) => window.nrlTeamTag ? window.nrlTeamTag(club) : mk('span', null, club);
+  const later = (club) => club === 'Chiefs' ? ' · from 2028' : '';
+  if (isIn) {
+    if (r.from_club) line.append(mk('span', 'nrl-io-w', 'from'), tag(r.from_club));
+    else line.append(mk('span', 'nrl-io-w', 'New signing'));
+    if (r.until) line.append(mk('span', 'nrl-io-x', 'until ' + r.until + later(r.to_club)));
+  } else if (r.move === 'Retired') line.append(mk('span', 'nrl-io-w', 'Retired'));
+  else if (r.move === 'Released') {
+    line.append(mk('span', 'nrl-io-w', r.to_club ? 'Released · joins' : 'Released'));
+    if (r.to_club) line.append(tag(r.to_club));
+  } else {
+    line.append(mk('span', 'nrl-io-w', 'to'), tag(r.to_club));
+    if (later(r.to_club)) line.append(mk('span', 'nrl-io-x', later(r.to_club).slice(3)));
+  }
+  li.append(top, line);
+  return li;
+}
+['ins', 'outs'].forEach(k => {
+  dash.draw('team-' + k + '-count', el => { const f = nrlTeamInOut(); el.textContent = f ? String(f[k].length) : '—'; });
+  dash.draw('team-' + k, ul => {
+    ul.replaceChildren();
+    const f = nrlTeamInOut();
+    if (!f) { ul.append(mk('li', 'nrl-io-item is-empty', dash.data('signings').status === 'error' ? 'Could not load the signings.' : '—')); return; }
+    if (!f[k].length) { ul.append(mk('li', 'nrl-io-item is-empty', k === 'ins' ? 'No new players yet.' : 'Nobody has left yet.')); return; }
+    f[k].forEach(r => ul.append(nrlIoItem(r, k === 'ins')));
+  });
 });
 
 // ---------- Teams tab: the club's casualty ward and judiciary record ----------
