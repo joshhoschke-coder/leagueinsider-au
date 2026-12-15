@@ -278,8 +278,27 @@ function squadRows() { const d = dash.data('squads'); return d.status === 'ok' ?
 function squadClub() {
   const rows = squadRows(); if (!rows) return '';
   const clubs = [...new Set(rows.map(r => r.club))].sort();
-  return clubs.includes(window.nrlSquad.club) ? window.nrlSquad.club : clubs[0];
+  const fav = favTeam();
+  return clubs.includes(window.nrlSquad.club) ? window.nrlSquad.club : clubs.includes(fav) ? fav : clubs[0];
 }
+// "my team": kept in this browser only, so the Teams tab opens on it
+const FAV_KEY = 'leagueinsider-my-team';
+function favTeam() { try { return localStorage.getItem(FAV_KEY) || ''; } catch (e) { return ''; } }
+function setFavTeam(c) { try { if (c) localStorage.setItem(FAV_KEY, c); else localStorage.removeItem(FAV_KEY); } catch (e) { /* storage blocked: choice lasts this visit only */ } }
+function favButtons() {
+  const c = squadClub(), mine = !!c && c === favTeam();
+  document.querySelectorAll('#team-fav').forEach(b => {
+    b.setAttribute('aria-pressed', String(mine));
+    b.querySelectorAll('.fav-off').forEach(s => { s.hidden = mine; });
+    b.querySelectorAll('.fav-on').forEach(s => { s.hidden = !mine; });
+  });
+}
+dash.onData(() => favButtons());
+document.querySelectorAll('#team-fav').forEach(b => b.addEventListener('click', () => {
+  const c = squadClub(); if (!c) return;
+  setFavTeam(c === favTeam() ? '' : c);
+  favButtons(); dash.draw('team-list');
+}));
 dash.draw('squad-club', sel => {
   const rows = squadRows();
   const clubs = rows ? [...new Set(rows.map(r => r.club))].sort() : [];
@@ -328,6 +347,7 @@ dash.draw('team-list', el => {
     const col = CLUB[c] || 'var(--nrl-muted)';
     b.style.setProperty('--team', col); b.style.setProperty('--team-ink', teamInk(CLUB[c]));
     b.setAttribute('aria-pressed', String(c === cur));
+    if (c === favTeam()) { b.classList.add('is-fav'); b.title = 'My team'; }
     b.onclick = () => {
       window.nrlSquad.club = c; nrlTeamCollapse();
       nrlTeamRedraw();
@@ -347,7 +367,7 @@ window.nrlTeamShown = (key, list) => window.nrlTeam[key] ? list : list.slice(0, 
 function nrlTeamCollapse() { Object.keys(window.nrlTeam).forEach(k => { window.nrlTeam[k] = false; }); }
 function nrlTeamRedraw() {
   ['team-list', 'team-banner', 'team-games', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
-  nrlTeamMore();
+  nrlTeamMore(); favButtons();
 }
 function nrlTeamNews() {
   const d = dash.data('news'); if (d.status !== 'ok') return null;

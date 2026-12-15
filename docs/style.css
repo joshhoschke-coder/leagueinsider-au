@@ -662,7 +662,7 @@
 @media (min-width: 1024px) {
   #teams:not([hidden]) { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; }
   #teams > * { grid-column: 2; }
-  #teams > #team-picker { grid-column: 1; grid-row: 1 / span 8; position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; padding: 16px; }
+  #teams > #team-picker { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; padding: 16px; }
   #team-picker .nrl-teamgrid { grid-template-columns: 1fr; gap: 6px; }
   #team-picker .nrl-team { min-height: 40px; padding: 8px 12px; font-size: 13.5px; }
   .nrl-team-banner { scroll-margin-top: 92px; min-height: 96px; padding: 20px 32px 20px 36px; }
@@ -860,6 +860,19 @@
 .nrl-team-tag.is-other { background: var(--nrl-panel-2); color: var(--nrl-fg); border: 1px solid var(--nrl-line); border-left: 4px solid var(--nrl-muted); }
 .nrl-move-l { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
 .nrl-chips .nrl-team-tag { margin-right: 0; }
+
+/* Teams tab: my team */
+.nrl-fav-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: calc(-1 * var(--cds-gap-sm)); }
+.nrl-fav { font: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--nrl-accent); background-color: transparent; color: var(--nrl-accent); font-size: 14px; font-weight: 800; cursor: pointer; }
+.nrl-fav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.nrl-fav:hover { background-color: var(--nrl-accent-soft); }
+.nrl-fav[aria-pressed="true"] { background-color: var(--nrl-accent); color: #0A1A2F; }
+.nrl-fav[aria-pressed="true"] svg { fill: currentColor; }
+.nrl-fav:focus-visible { outline: 2px solid var(--nrl-accent); outline-offset: 3px; }
+.nrl-fav-note { font-size: 12.5px; color: var(--nrl-muted); }
+.nrl-team.is-fav { position: relative; }
+.nrl-team.is-fav::after { content: "★"; position: absolute; top: 4px; right: 8px; font-size: 12px; font-style: normal; color: var(--nrl-accent); }
+.nrl-team.is-fav[aria-pressed="true"]::after { color: var(--team-ink); }
 
 /* Teams tab: ins and outs */
 .nrl-inout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
