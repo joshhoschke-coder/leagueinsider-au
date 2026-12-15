@@ -910,4 +910,4 @@
 .lad27-cap { width: min(100%, 520px); box-sizing: border-box; background: var(--nrl-panel-2); color: var(--nrl-fg); border: 1px solid var(--nrl-line); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 13px; line-height: 1.45; resize: vertical; }
 
 /* signings tracker: each move card tinted in its club's colour, faded so the writing stays clear */
-#signings-tracker .nrl-move.has-team { background: color-mix(in srgb, var(--team) 24%, var(--nrl-panel-2)); border-color: color-mix(in srgb, var(--team) 55%, var(--nrl-line)); border-left: 4px solid var(--team); }
+#signings-tracker .nrl-move.has-team, #latest-signings .nrl-move.has-team { background: color-mix(in srgb, var(--team) 24%, var(--nrl-panel-2)); border-color: color-mix(in srgb, var(--team) 55%, var(--nrl-line)); border-left: 4px solid var(--team); }
