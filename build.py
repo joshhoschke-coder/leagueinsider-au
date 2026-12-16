@@ -93,6 +93,10 @@ def main():
         h = hashlib.sha256(open(p, 'rb').read()).hexdigest()[:10]
         return f'{attr}="{name}?v={h}"'
     page = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))"', stamp, page)
+    # visitor counts: Cloudflare Web Analytics
+    tag = open(os.path.join(SHELL, 'analytics.html'), encoding='utf-8').read().strip()
+    k = page.rfind('</body>')
+    page = page[:k] + tag + '\n' + page[k:]
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
     # the full shield logo, as the tab icon, search icon and phone home-screen icon
     for n in os.listdir(os.path.join(ROOT, 'shell', 'icons')):
