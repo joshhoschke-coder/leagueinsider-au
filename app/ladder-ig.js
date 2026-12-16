@@ -51,7 +51,7 @@
 
     ctx.textBaseline = 'alphabetic';
     const track = (t, px, y, color, font, sp) => { ctx.font = font; ctx.fillStyle = color; let x = px; for (const ch of t) { ctx.fillText(ch, x, y); x += ctx.measureText(ch).width + sp; } };
-    track('LEAGUE INSIDER AU', X, 98, GOLD, `800 24px ${fam}`, 7.5);
+    track('LEAGUEINSIDER.AU', X, 98, GOLD, `800 24px ${fam}`, 7.5);
     const kick = d.played ? (d.round ? `2027 NRL · AFTER ROUND ${d.round}` : `2027 NRL · AFTER ${d.played} GAMES`) : '2027 NRL · LADDER';
     track(kick, X, 140, LGREEN, `800 24px ${fam}`, 6);
     const head = d.played ? `${d.rows[0].club} on top` : 'The 2027 ladder';

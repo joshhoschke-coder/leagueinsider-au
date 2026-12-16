@@ -72,12 +72,12 @@
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = FG; ctx.font = `900 58px ${fam}`;
     ctx.fillText('League', X + 140, 268);
-    let bx = X + 140 + ctx.measureText('League ').width;
+    let bx = X + 140 + ctx.measureText('League').width;
     ctx.fillStyle = GOLD; ctx.fillText('Insider', bx, 268);
     bx += ctx.measureText('Insider ').width;
-    ctx.font = `900 30px ${fam}`; const auW = ctx.measureText('AU').width + 24;
+    ctx.font = `900 30px ${fam}`; const auW = ctx.measureText('.au').width + 24;
     rr(ctx, bx, 232, auW, 44, 10); ctx.fillStyle = GREEN; ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText('AU', bx + 12, 265);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText('.au', bx + 12, 265);
     ctx.font = `700 24px ${fam}`; ctx.fillStyle = MUTED;
     ctx.fillText('NRL  ·  NEWS  ·  PREVIEWS  ·  FORM', X + 142, 310);
 

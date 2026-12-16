@@ -106,12 +106,12 @@
     // brand row
     const by = story ? 201 : 53;
     logo(ctx, X, by, 0.8);
-    ctx.fillStyle = FG; ctx.font = `800 58px ${fam}`; ctx.fillText('League ', X + 141, by + 67);
-    let bx = X + 141 + ctx.measureText('League ').width;
+    ctx.fillStyle = FG; ctx.font = `800 58px ${fam}`; ctx.fillText('League', X + 141, by + 67);
+    let bx = X + 141 + ctx.measureText('League').width;
     ctx.fillStyle = GOLD; ctx.fillText('Insider', bx, by + 67); bx += ctx.measureText('Insider').width + 14;
-    ctx.font = `800 30px ${fam}`; const auW = ctx.measureText('AU').width + 24;
+    ctx.font = `800 30px ${fam}`; const auW = ctx.measureText('.au').width + 24;
     rr(ctx, bx, by + 31, auW, 44, 10); ctx.fillStyle = GREEN; ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText('AU', bx + 12, by + 64);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText('.au', bx + 12, by + 64);
     ctx.font = `600 24px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText('NRL  ·  SIGNINGS TRACKER', X + 142, by + 109);
 
     // label + date
