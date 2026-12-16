@@ -44,7 +44,6 @@ def main():
     for a, b in SITE_TEXT:
         body = body.replace(a, b)
     body = re.sub(r'<script>(.*?)</script>', lambda m: '<script>(function () {' + m.group(1) + '})();</script>', body, flags=re.S)
-    shield = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 156'%3E%3Cpath d='M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z' fill='%2312804A' stroke='%23F5B800' stroke-width='7'/%3E%3C/svg%3E"
     page = f'''<!doctype html>
 <html lang="en-AU">
 <head>
@@ -56,7 +55,10 @@ def main():
 <meta property="og:title" content="League Insider AU">
 <meta property="og:description" content="NRL stats, previews and form: draw, ladder, news, signings and squads.">
 <meta property="og:url" content="https://leagueinsider.au/">
-<link rel="icon" href="{shield}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&amp;display=swap">
 <link rel="stylesheet" href="site.css">
@@ -82,6 +84,9 @@ def main():
         return f'{attr}="{name}?v={h}"'
     page = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))"', stamp, page)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+    # the full shield logo, as the tab icon, search icon and phone home-screen icon
+    for n in os.listdir(os.path.join(ROOT, 'shell', 'icons')):
+        shutil.copy(os.path.join(ROOT, 'shell', 'icons', n), os.path.join(OUT, n))
     open(os.path.join(OUT, 'CNAME'), 'w').write('leagueinsider.au\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('built', len(os.listdir(OUT)), 'files')
