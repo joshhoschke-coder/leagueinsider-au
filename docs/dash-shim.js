@@ -1,4 +1,4 @@
-// League Insider AU: a small stand-in for the Claude dashboard runtime, so the
+// LeagueInsider.au: a small stand-in for the Claude dashboard runtime, so the
 // dashboard's own scripts run unchanged on a plain website.
 (function () {
   const BASE = (document.currentScript && document.currentScript.dataset.base) || 'data/';

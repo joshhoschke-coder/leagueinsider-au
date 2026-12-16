@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the League Insider AU website from the dashboard's files and data.
+"""Builds the LeagueInsider.au website from the dashboard's files and data.
 
   app/       the dashboard's page files (index.html, app.js, style.css, ...)
   data/      the dataset files (CSV) and datasets.json (id -> file, format, updated)
@@ -49,10 +49,10 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>League Insider AU · NRL draw, ladder, news &amp; signings</title>
-<meta name="description" content="League Insider AU: the 2027 NRL draw, ladder, team news, signings tracker, squads, judiciary and casualty ward, plus previous seasons.">
+<title>LeagueInsider.au · NRL draw, ladder, news &amp; signings</title>
+<meta name="description" content="LeagueInsider.au: the 2027 NRL draw, ladder, team news, signings tracker, squads, judiciary and casualty ward, plus previous seasons.">
 <meta name="theme-color" content="#0A1A2F">
-<meta property="og:title" content="League Insider AU">
+<meta property="og:title" content="LeagueInsider.au">
 <meta property="og:description" content="NRL stats, previews and form: draw, ladder, news, signings and squads.">
 <meta property="og:url" content="https://leagueinsider.au/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -69,7 +69,7 @@ def main():
 <div id="dash-root">
 {body}
 </div>
-<footer class="site-foot">League Insider AU is an independent fan site and isn't affiliated with the NRL or its clubs. Follow <a href="https://www.instagram.com/leagueinsider.au/">@leagueinsider.au</a>.</footer>
+<footer class="site-foot">LeagueInsider.au is an independent fan site and isn't affiliated with the NRL or its clubs. Follow <a href="https://www.instagram.com/leagueinsider.au/">@leagueinsider.au</a>.</footer>
 </body>
 </html>
 '''

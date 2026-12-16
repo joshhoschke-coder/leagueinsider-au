@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keeps the website in step with the League Insider AU dashboard.
+"""Keeps the website in step with the LeagueInsider.au dashboard.
 
 1. Save the dashboard's `datasets` and `files` collections to disk (a folder of
    <id>.json documents, or a JSON / JSON-lines list of {"id", "data"} objects), then

@@ -1,4 +1,4 @@
-/* League Insider AU public site: the design tokens the dashboard's styles use */
+/* LeagueInsider.au public site: the design tokens the dashboard's styles use */
 :root {
   color-scheme: dark;
   --font-anthropic-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;

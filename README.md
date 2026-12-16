@@ -1,6 +1,6 @@
-# League Insider AU website
+# LeagueInsider.au website
 
-The public website at https://leagueinsider.au, built from the League Insider AU dashboard.
+The public website at https://leagueinsider.au, built from the LeagueInsider.au dashboard.
 
 - `app/` the dashboard's page files, copied unchanged from the dashboard
 - `data/` the dashboard's data files (CSV) and `datasets.json`
