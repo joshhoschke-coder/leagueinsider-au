@@ -484,7 +484,7 @@ function nrlIoItem(r, isIn) {
   if (!isNaN(t)) top.append(mk('span', 'nrl-io-d', ioDay.format(new Date(t))));
   const line = mk('div', 'nrl-io-l');
   const tag = (club) => window.nrlTeamTag ? window.nrlTeamTag(club) : mk('span', null, club);
-  const later = (club) => club === 'Chiefs' ? ' · from 2028' : '';
+  const later = (club) => club === 'Chiefs' ? ' · from ' + (r.from_year || 2028) : '';
   if (isIn) {
     if (r.from_club) line.append(mk('span', 'nrl-io-w', 'from'), tag(r.from_club));
     else line.append(mk('span', 'nrl-io-w', 'New signing'));

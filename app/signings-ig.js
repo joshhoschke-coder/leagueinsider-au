@@ -11,6 +11,8 @@
   const the = (c) => (isNrl(c) ? 'the ' + c : c);
   const The = (c) => (isNrl(c) ? 'The ' + c : c);
   const untilTxt = (u) => (/^\d{4}$/.test(String(u || '').trim()) ? 'until the end of ' + u : 'until ' + u);
+  // from_year is filled only when the deal's first season should be shown: "from 2029 until the end of 2030"
+  const dealTxt = (r) => (r.from_year ? 'from ' + r.from_year + ' ' : '') + untilTxt(r.until);
   // "player option for 2030", "club options for 2031 and 2032"; blank when the deal has no option
   const optTxt = (r) => {
     const ys = String(r.option_year || '').split(';').map(s => s.trim()).filter(Boolean);
@@ -179,7 +181,7 @@
 
     // deal, option, status
     if (hasDeal) {
-      const u = untilTxt(r.until), ut = u.charAt(0).toUpperCase() + u.slice(1);
+      const u = dealTxt(r), ut = u.charAt(0).toUpperCase() + u.slice(1);
       ty += 76; fit(ctx, ut, '600', 48, 26, IW, fam); ctx.fillStyle = GOLD; ctx.fillText(ut, IX, ty);
       if (opt) { const ot = '+ ' + opt.charAt(0).toUpperCase() + opt.slice(1); ty += 58; fit(ctx, ot, '700', 40, 24, IW, fam); ctx.fillText(ot, IX, ty); }
     }
@@ -198,7 +200,7 @@
   const tagOf = (c) => ({ Bears: '#PerthBears', Chiefs: '#PNGChiefs' })[c] || '#' + String(c).replace(/[^A-Za-z0-9]/g, '');
   function caption(r) {
     const p = r.player, from = r.from_club, to = r.to_club, rep = r.reported === 'yes', m = r.move;
-    const deal = r.until ? ' ' + untilTxt(r.until) + (optTxt(r) ? ', with a ' + optTxt(r) : '') : '';
+    const deal = r.until ? ' ' + dealTxt(r) + (optTxt(r) ? ', with a ' + optTxt(r) : '') : '';
     let head, body, ask = 'Thoughts? Drop them below 👇';
     if (m === 'Re-signed') {
       head = '🔒 RE-SIGNED';

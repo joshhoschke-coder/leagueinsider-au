@@ -99,7 +99,8 @@
       if (r.note) sub = r.note;
       else if (last) sub = (sub ? sub + ' · ' : '') + 'to ' + last + (opt ? ' + ' + optText : '');
       else if (opt) sub = (sub ? sub + ' · ' : '') + optText;
-      const leaveYear = r.leaving_to ? Math.max(last, ...opts, first) + 1 : 0;
+      const nextDeal = r.leaving_to ? d.data.find(x => x.player === r.player && x.club === r.leaving_to) : null;
+      const leaveYear = r.leaving_to ? Math.max(Math.max(last, ...opts, first) + 1, nextDeal ? +nextDeal.first_year || 0 : 0) : 0;
       if (r.leaving_to) sub = (sub ? sub + ' · ' : '') + 'Leaving for the ' + r.leaving_to + ' in ' + leaveYear;
       if (sub) name.append(mk('span', 'ct-sub', sub));
       ys.forEach(y => {
