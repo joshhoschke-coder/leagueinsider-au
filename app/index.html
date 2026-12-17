@@ -36,17 +36,21 @@
     <p class="sub">Sydney time. Where a kick-off time isn't announced yet, the clock counts to the start of that day.</p>
   </section>
   <section id="home-news" class="nrl-newsbox">
-    <h2>Latest news</h2>
+    <details class="nrl-fold" data-draw="fold-home-news" open>
+    <summary><h2>Latest news</h2></summary>
     <p class="sub">The three newest NRL stories. Tap a headline for a quick summary and a link to the full story.</p>
     <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
     <button type="button" class="nrl-more" id="home-news-all">See all news</button>
+    </details>
   </section>
 
   <section id="latest-signings">
-    <h2>Latest signings</h2>
+    <details class="nrl-fold" data-draw="fold-latest-signings" open>
+    <summary><h2>Latest signings</h2></summary>
     <p class="sub">The three newest moves. "Reported" moves aren't confirmed by the club yet.</p>
     <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
     <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+    </details>
   </section>
   <section id="team-lists">
     <h2>Team lists</h2>
@@ -242,7 +246,8 @@
 
   <div class="nrl-pane" id="news-pane" role="tabpanel" aria-labelledby="nav-news" hidden="">
   <section id="news" class="nrl-newsbox">
-    <h2>Latest <span data-draw="news-league">—</span> news</h2>
+    <details class="nrl-fold" data-draw="fold-news" open>
+    <summary><h2>Latest <span data-draw="news-league">—</span> news</h2></summary>
     <p class="sub">Latest NRL stories from CODE Sports, NRL.com, Zero Tackle and the clubs' own websites, newest first. Tap a headline for a quick summary and a link to the full story, or Story graphic to make an Instagram story image of it. Pick a club to see only its stories.</p>
     <div class="nrl-controls">
       <select class="dash-select" data-draw="news-team" aria-label="Filter news by club" data-source="news"></select>
@@ -250,15 +255,18 @@
     </div>
     <ul class="nrl-news" data-draw="news-list" data-source="news"></ul>
     <button type="button" class="nrl-more" id="news-more" hidden="">Show more stories</button>
+    </details>
   </section>
   <section id="signings-tracker">
-    <h2>Signings tracker</h2>
+    <details class="nrl-fold" data-draw="fold-signings-tracker" open>
+    <summary><h2>Signings tracker</h2></summary>
     <p class="sub">Every signing, re-signing and departure since the end of August, newest first, from Full Set. "Reported" moves come from media reports and aren't confirmed by the club yet. Each move has Story and Post buttons for Instagram graphics, and Caption for a ready-to-paste caption.</p>
     <div class="nrl-controls">
       <select class="dash-select" data-draw="sg-club" aria-label="Filter signings by club" data-source="signings"></select>
       <span class="nrl-count" data-draw="sg-count" data-source="signings">—</span>
     </div>
     <ul class="nrl-moves" data-draw="sg-list" data-source="signings"></ul>
+    </details>
   </section>
   </div>
 

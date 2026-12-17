@@ -939,18 +939,6 @@
 /* source credit on a signing */
 .nrl-move-src { font-size: 11.5px; font-weight: 600; color: var(--nrl-muted); margin-top: 2px; }
 
-/* ---------- collapsible news and signings sections ---------- */
-.nrl-collapsible > h2 { margin-bottom: 0; }
-.nrl-collapsible:not(.is-collapsed) > h2 { margin-bottom: var(--cds-gap-xs); }
-.nrl-collapse-btn { flex: 1; min-width: 0; min-height: 44px; margin: -8px 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.nrl-collapse-btn:focus-visible { outline: 2px solid var(--nrl-accent); outline-offset: 4px; border-radius: 6px; }
-.nrl-collapse-ic { margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--nrl-line); display: grid; place-items: center; color: var(--nrl-accent); transition: background-color .15s ease; }
-.nrl-collapse-ic::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-135deg); margin-top: 4px; transition: transform .2s ease, margin .2s ease; }
-.nrl-collapse-btn:hover .nrl-collapse-ic { background-color: var(--nrl-accent-soft); }
-.nrl-collapsible.is-collapsed .nrl-collapse-ic::after { transform: rotate(45deg); margin-top: -4px; }
-.nrl-collapsible.is-collapsed > :not(h2) { display: none !important; }
-@media (prefers-reduced-motion: reduce) { .nrl-collapse-ic, .nrl-collapse-ic::after { transition: none; } }
-
 /* ---------- player pop-up ---------- */
 .ct-pbtn { font: inherit; font-size: 14.5px; font-weight: 700; color: inherit; background: none; border: 0; padding: 4px 0; margin: -4px 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--nrl-accent) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ct-pbtn:hover { color: var(--nrl-accent); text-decoration-color: var(--nrl-accent); }

@@ -85,7 +85,10 @@
    "format": "csv",
    "blob": "65f71921f786a9ad02e1f2d1590ee55e",
    "title": "Latest NRL news stories",
-   "updated": "2026-12-17T20:45:00Z"
+   "updated": {
+    "at": "2026-12-17T20:45:00Z",
+    "by": "Claude"
+   }
   },
   "results_2026": {
    "file": "results_2026.csv",
@@ -122,14 +125,20 @@
    "format": "csv",
    "blob": "df13460842abc165eba2ed960a062370",
    "title": "Signings tracker",
-   "updated": "2026-12-17T20:45:00Z"
+   "updated": {
+    "at": "2026-12-17T20:45:00Z",
+    "by": "Claude"
+   }
   },
   "squads": {
    "file": "squads.csv",
    "format": "csv",
    "blob": "491fbb54bc8ace373d0dd342b9cee885",
    "title": "2027 NRL squads and contract lengths",
-   "updated": "2026-12-17T20:45:00Z"
+   "updated": {
+    "at": "2026-12-17T20:45:00Z",
+    "by": "Claude"
+   }
   },
   "team_lists": {
    "file": "team_lists.csv",
@@ -186,20 +195,23 @@
    "format": "csv",
    "blob": "731b43601e6d064677faacf8a5311450",
    "title": "2026 NRL player stats and bios",
-   "updated": "2026-12-17T21:30:00Z"
+   "updated": {
+    "at": "2026-12-17T21:30:00Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
-  "app.js": "e1e3779c2a5e17f0",
+  "app.js": "1555e3a1c45bfbcc",
   "contracts.js": "c426b618c81a26db",
   "ig.js": "232e75df143b2bd8",
-  "index.html": "0921ad802f5f13da",
+  "index.html": "751ca1379bf9e96f",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "6b7023219c854387",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "18de47aaf5c9d8db",
   "signings-ig.js": "496b90ae9b8c1d63",
-  "style.css": "645e0fc3537b275d"
+  "style.css": "9852e5f657aed0a9"
  },
  "params": {
   "season": "2026",

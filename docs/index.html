@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=645e0fc353">
+<link rel="stylesheet" href="style.css?v=9852e5f657">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -78,17 +78,21 @@
     <p class="sub">Sydney time. Where a kick-off time isn't announced yet, the clock counts to the start of that day.</p>
   </section>
   <section id="home-news" class="nrl-newsbox">
-    <h2>Latest news</h2>
+    <details class="nrl-fold" data-draw="fold-home-news" open>
+    <summary><h2>Latest news</h2></summary>
     <p class="sub">The three newest NRL stories. Tap a headline for a quick summary and a link to the full story.</p>
     <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
     <button type="button" class="nrl-more" id="home-news-all">See all news</button>
+    </details>
   </section>
 
   <section id="latest-signings">
-    <h2>Latest signings</h2>
+    <details class="nrl-fold" data-draw="fold-latest-signings" open>
+    <summary><h2>Latest signings</h2></summary>
     <p class="sub">The three newest moves. "Reported" moves aren't confirmed by the club yet.</p>
     <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
     <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+    </details>
   </section>
   <section id="team-lists">
     <h2>Team lists</h2>
@@ -284,7 +288,8 @@
 
   <div class="nrl-pane" id="news-pane" role="tabpanel" aria-labelledby="nav-news" hidden="">
   <section id="news" class="nrl-newsbox">
-    <h2>Latest <span data-draw="news-league">—</span> news</h2>
+    <details class="nrl-fold" data-draw="fold-news" open>
+    <summary><h2>Latest <span data-draw="news-league">—</span> news</h2></summary>
     <p class="sub">Latest NRL stories from CODE Sports, NRL.com, Zero Tackle and the clubs' own websites, newest first. Tap a headline for a quick summary and a link to the full story. Pick a club to see only its stories.</p>
     <div class="nrl-controls">
       <select class="dash-select" data-draw="news-team" aria-label="Filter news by club" data-source="news"></select>
@@ -292,15 +297,18 @@
     </div>
     <ul class="nrl-news" data-draw="news-list" data-source="news"></ul>
     <button type="button" class="nrl-more" id="news-more" hidden="">Show more stories</button>
+    </details>
   </section>
   <section id="signings-tracker">
-    <h2>Signings tracker</h2>
+    <details class="nrl-fold" data-draw="fold-signings-tracker" open>
+    <summary><h2>Signings tracker</h2></summary>
     <p class="sub">Every signing, re-signing and departure since the end of August, newest first, from Full Set. "Reported" moves come from media reports and aren't confirmed by the club yet.</p>
     <div class="nrl-controls">
       <select class="dash-select" data-draw="sg-club" aria-label="Filter signings by club" data-source="signings"></select>
       <span class="nrl-count" data-draw="sg-count" data-source="signings">—</span>
     </div>
     <ul class="nrl-moves" data-draw="sg-list" data-source="signings"></ul>
+    </details>
   </section>
   </div>
 
@@ -469,7 +477,7 @@
   </nav>
 </div>
 
-<script src="app.js?v=afa031684f"></script>
+<script src="app.js?v=83919dced4"></script>
 <script src="market.js?v=7b476bc049"></script>
 <script src="contracts.js?v=6f05157cc0"></script>
 <script src="season26.js?v=822aacbf98"></script>

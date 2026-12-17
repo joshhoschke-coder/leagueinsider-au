@@ -835,29 +835,15 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
 
 /* ---------- collapsible news and signings sections (Home and News tabs) ---------- */
 (function () {
-  const IDS = ['home-news', 'latest-signings', 'news', 'signings-tracker'], KEY = 'leagueinsider-collapsed';
+  const KEY = 'leagueinsider-collapsed';
   let shut = [];
   try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch (e) {} };
-  IDS.forEach(id => {
-    const sec = document.getElementById(id), h = sec && sec.querySelector(':scope > h2');
-    if (!sec || !h || h.querySelector('.nrl-collapse-btn')) return;
-    sec.classList.add('nrl-collapsible');
-    const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'nrl-collapse-btn';
-    while (h.firstChild) btn.append(h.firstChild);
-    const ic = document.createElement('span'); ic.className = 'nrl-collapse-ic'; ic.setAttribute('aria-hidden', 'true');
-    btn.append(ic); h.append(btn);
-    const set = closed => {
-      sec.classList.toggle('is-collapsed', closed);
-      btn.setAttribute('aria-expanded', String(!closed));
-      btn.title = closed ? 'Show this section' : 'Hide this section';
-    };
-    set(shut.includes(id));
-    btn.addEventListener('click', () => {
-      const closed = !sec.classList.contains('is-collapsed');
-      shut = shut.filter(x => x !== id); if (closed) shut.push(id);
-      save(); set(closed);
+  ['home-news', 'latest-signings', 'news', 'signings-tracker'].forEach(id => {
+    dash.draw('fold-' + id, el => { const want = !shut.includes(id); if (el.open !== want) el.open = want; });
+    const el = document.querySelector('[data-draw="fold-' + id + '"]');
+    if (el) el.addEventListener('toggle', () => {
+      shut = shut.filter(x => x !== id); if (!el.open) shut.push(id);
+      try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch (e) {}
     });
   });
 })();
@@ -886,7 +872,8 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   ];
   function fact(dl, k, v) { if (!v) return; const d = mk('div', 'pp-fact'); d.append(mk('dt', null, k), mk('dd', null, v)); dl.append(d); }
   function render() {
-    if (!cur || !dlg.open) return;
+    if (!cur) { if (dlg.open) dlg.close(); return; }
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     const body = dlg.querySelector('.pp-body'); body.replaceChildren();
     const head = dlg.querySelector('.pp-head-txt'); head.replaceChildren();
     const sq = cur.row, hex = CLUB[sq.club] || 'var(--nrl-accent)';
@@ -951,12 +938,12 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   }
   window.nrlPlayerPop = (row, btn) => {
     cur = { row }; opener = btn || null;
-    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-    render(); dash.draw('player-pop');
-    const x = dlg.querySelector('.pp-close'); if (x) x.focus();
+    dash.draw('player-pop');
+    // if the dashboard hasn't drawn it yet (a closed dialog isn't shown), open it here
+    setTimeout(() => { if (cur && !dlg.open) render(); const x = dlg.querySelector('.pp-close'); if (x) x.focus(); }, 60);
   };
   dash.draw('player-pop', () => render());
-  const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+  const close = () => { cur = null; dash.draw('player-pop'); };
   dlg.querySelector('.pp-close').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => { cur = null; if (opener && opener.isConnected) opener.focus(); });
