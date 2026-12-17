@@ -35,7 +35,7 @@ def main():
             open(os.path.join(OUT, n), 'w', encoding='utf-8').write('(function () {\n' + js + '\n})();\n')
         else:
             shutil.copy(src, os.path.join(OUT, n))
-    for n in ('site.css', 'insider-banner.css', 'dash-shim.js', 'd3.min.js', 'd3-LICENSE.txt'):
+    for n in ('site.css', 'insider-banner.css', 'dash-shim.js', 'd3.min.js', 'd3-LICENSE.txt', 'translate.js'):
         shutil.copy(os.path.join(SHELL, n), os.path.join(OUT, n))
     shutil.copytree(DATA, os.path.join(OUT, 'data'))
     body = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
@@ -44,6 +44,11 @@ def main():
     for a, b in SITE_TEXT:
         body = body.replace(a, b)
     body = re.sub(r'<script>(.*?)</script>', lambda m: '<script>(function () {' + m.group(1) + '})();</script>', body, flags=re.S)
+    # the language selector, in the header where the (hidden) Reset button sits
+    lang = open(os.path.join(SHELL, 'translate.html'), encoding='utf-8').read().strip()
+    k = body.find('</header>')
+    if k >= 0:
+        body = body[:k] + lang + '\n  ' + body[k:]
     # the Insider.au network banner, linking the three Insider websites
     banner = open(os.path.join(SHELL, 'insider-banner.html'), encoding='utf-8').read()
     # the banner and footer go inside the page column, just above the menu,
@@ -75,6 +80,7 @@ def main():
 <link rel="stylesheet" href="insider-banner.css">
 <script src="d3.min.js"></script>
 <script src="dash-shim.js" data-base="data/"></script>
+<script src="translate.js" defer></script>
 </head>
 <body>
 <div id="dash-root">
