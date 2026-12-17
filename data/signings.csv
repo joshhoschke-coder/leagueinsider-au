@@ -1,4 +1,5 @@
 id,date,player,move,reported,from_club,to_club,until,option_year,option_type,new,from_year
+u21,2026-12-17,Sean O'Sullivan,Signed,no,St Helens,Chiefs,2029,,,yes,
 u50,2026-12-17,Cooper Bai,Released,no,Titans,Storm,,,,yes,
 u48,2026-12-17,Xavier Coates,Re-signed,no,Storm,Storm,2029,,,,
 u49,2026-12-17,Phillip Coates,Signed,no,Broncos,Storm,2029,,,,2028
@@ -29,7 +30,6 @@ u25,2026-12-08,Braydon Trindall,Re-signed,no,Sharks,Sharks,2031,,,,
 u24,2026-12-08,Blaize Talagi,Signed,no,Panthers,Cowboys,2030,,,,
 u23,2026-12-07,Finau Latu,Released,no,Bulldogs,Knights,,,,,
 u22,2026-12-07,Cameron Munster,Signed,no,Storm,Rabbitohs,2029,2030,club,,
-u21,2026-12-05,Sean O'Sullivan,Signed,yes,St Helens,Chiefs,,,,,
 u11,2026-12-04,Josh Addo-Carr,Released,no,Eels,,,,,,
 u19,2026-12-04,Isaah Yeo,Re-signed,no,Panthers,Panthers,2030,,,,
 u18,2026-12-04,Josh Addo-Carr,Signed,no,Eels,Wests Tigers,2028,,,,
