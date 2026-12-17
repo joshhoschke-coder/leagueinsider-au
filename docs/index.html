@@ -327,13 +327,16 @@
   </div>
 
   <section id="team-games">
-    <h2>Next 5 games</h2>
+    <details class="nrl-fold">
+    <summary><h2>Next 5 games</h2></summary>
     <p class="sub">From the 2027 NRL draw, in Sydney time.</p>
     <ul class="nrl-tgames" data-draw="team-games" data-source="draw_2027"></ul>
+    </details>
   </section>
 
   <section id="team-inout">
-    <h2>Ins &amp; outs</h2>
+    <details class="nrl-fold">
+    <summary><h2>Ins &amp; outs</h2></summary>
     <p class="sub">Players joining and leaving this club since the end of the 2026 season, from the signings tracker, newest first. Re-signings aren't counted. "Reported" moves aren't confirmed by the club yet.</p>
     <div class="nrl-inout">
       <div class="nrl-io-col is-in">
@@ -345,38 +348,46 @@
         <ul class="nrl-io" data-draw="team-outs" data-source="signings"></ul>
       </div>
     </div>
+    </details>
   </section>
 
   <div class="nrl-team-feed" id="team-feed">
   <section id="team-news" class="nrl-newsbox">
-    <h2>News</h2>
+    <details class="nrl-fold">
+    <summary><h2>News</h2></summary>
     <p class="sub">NRL stories that mention this club, newest first.</p>
     <div class="nrl-controls"><span class="nrl-count" data-draw="team-news-count" data-source="news">—</span></div>
     <ul class="nrl-news" data-draw="team-news-list" data-source="news"></ul>
     <button type="button" class="nrl-more" data-more="news" data-expand="yes" hidden="">Show all stories</button>
     <button type="button" class="nrl-more" data-more="news" data-expand="no" hidden="">Show fewer</button>
+    </details>
   </section>
   <section id="team-injuries">
-    <h2>Casualty ward</h2>
+    <details class="nrl-fold">
+    <summary><h2>Casualty ward</h2></summary>
     <p class="sub">NRL.com's casualty ward, updated 25 November. "2027" means the player is expected back during the 2027 season.</p>
     <div class="nrl-tiles">
       <div class="nrl-tile"><div class="lbl">Players injured</div><div class="big" data-draw="team-inj-count" data-source="inj_by_club">—</div><div class="note">on the casualty ward</div></div>
     </div>
     <ul class="nrl-teaminj" data-draw="team-inj-list" data-source="injuries"></ul>
+    </details>
   </section>
   </div>
 
   <div class="nrl-team-feed" id="team-status">
   <section id="team-moves">
-    <h2>Signings</h2>
+    <details class="nrl-fold">
+    <summary><h2>Signings</h2></summary>
     <p class="sub">Every signing, re-signing and departure to or from this club, newest first. "Reported" moves aren't confirmed by the club yet.</p>
     <div class="nrl-controls"><span class="nrl-count" data-draw="team-moves-count" data-source="signings">—</span></div>
     <ul class="nrl-moves" data-draw="team-moves-list" data-source="signings"></ul>
     <button type="button" class="nrl-more" data-more="moves" data-expand="yes" hidden="">Show all moves</button>
     <button type="button" class="nrl-more" data-more="moves" data-expand="no" hidden="">Show fewer</button>
+    </details>
   </section>
   <section id="team-judiciary">
-    <h2>Judiciary</h2>
+    <details class="nrl-fold">
+    <summary><h2>Judiciary</h2></summary>
     <p class="sub">This club's charges in NRL.com's 2026 judiciary report, from the pre-season to the World Cup. World Cup bans carry into the 2027 NRL season. Origin fines are a share of match fees and aren't in the dollar total.</p>
     <div class="nrl-tiles">
       <div class="nrl-tile"><div class="lbl">Charges</div><div class="big" data-draw="team-jud-charges" data-source="jud_by_club">—</div><div class="note">in 2026</div></div>
@@ -389,11 +400,13 @@
         <tbody data-draw="team-jud-rows"></tbody>
       </table>
     </div>
+    </details>
   </section>
   </div>
 
   <section id="squad-list" class="nrl-squadbox">
-    <h2>Squad</h2>
+    <details class="nrl-fold">
+    <summary><h2>Squad</h2></summary>
     <p class="sub">Every player NRL.com's signings tracker lists as contracted for 2027 or later, by club, with a column for each season up to the longest deal in the league. A filled box means he's contracted for that season, a shaded, striped box is an option year (the line under the player's name says whether it's a club or player option), and "?" means the length hasn't been reported. Players are listed longest contract first, five at a time until you press Show all. Development and train-and-trial players are listed separately below, unless their deal already moves them into the top 30 in a later season. Clubs still add players over the summer, so this may not be every name.</p>
     <div class="nrl-controls">
       <span class="nrl-count" data-draw="squad-count" data-source="squads">—</span>
@@ -407,10 +420,12 @@
     </div>
     <button type="button" class="nrl-more" data-more="squad" data-expand="yes" hidden="">Show all players</button>
     <button type="button" class="nrl-more" data-more="squad" data-expand="no" hidden="">Show fewer</button>
+    </details>
   </section>
 
   <section id="squad-dev" class="nrl-squadbox">
-    <h2>Development and train-and-trial</h2>
+    <details class="nrl-fold">
+    <summary><h2>Development and train-and-trial</h2></summary>
     <p class="sub">Development list and train-and-trial players who aren't yet signed to move into the top 30. Same boxes as the squad above.</p>
     <div class="nrl-controls"><span class="nrl-count" data-draw="squad-dev-count" data-source="squads">—</span></div>
     <div class="nrl-wrap ct-wrap">
@@ -421,6 +436,7 @@
     </div>
     <button type="button" class="nrl-more" data-more="dev" data-expand="yes" hidden="">Show all players</button>
     <button type="button" class="nrl-more" data-more="dev" data-expand="no" hidden="">Show fewer</button>
+    </details>
   </section>
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title" data-draw="player-pop" data-source="player_stats">
     <div class="pp-head"><div class="pp-head-txt" id="pp-title"></div><button type="button" class="pp-close" aria-label="Close">×</button></div>
