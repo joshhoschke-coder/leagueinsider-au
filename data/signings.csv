@@ -1,6 +1,7 @@
 id,date,player,move,reported,from_club,to_club,until,option_year,option_type,new,from_year
-u21,2026-12-17,Sean O'Sullivan,Signed,no,St Helens,Chiefs,2029,,,yes,
-u50,2026-12-17,Cooper Bai,Released,no,Titans,Storm,,,,yes,
+u51,2026-12-18,Jacob Saifiti,Signed,yes,Knights,Storm,,,,yes,2028
+u21,2026-12-17,Sean O'Sullivan,Signed,no,St Helens,Chiefs,2029,,,,
+u50,2026-12-17,Cooper Bai,Released,no,Titans,Storm,,,,,
 u48,2026-12-17,Xavier Coates,Re-signed,no,Storm,Storm,2029,,,,
 u49,2026-12-17,Phillip Coates,Signed,no,Broncos,Storm,2029,,,,2028
 u47,2026-12-16,Jack Bostock,Signed,yes,Dolphins,Knights,2030,,,,2028
