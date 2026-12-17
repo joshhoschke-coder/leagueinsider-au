@@ -54,7 +54,7 @@
       const li = mk('li', 'nrl-player nrl-fa' + (r.status_group === 'Re-signed' || r.status_group === 'Signed elsewhere' ? ' is-done' : ''));
       li.dataset.key = encodeURIComponent(r.id);
       li.append(mk('span', 'nrl-badge ' + (badgeCls[r.status_group] || 'is-avail'), r.status));
-      li.append(mk('b', null, r.player));
+      li.append(window.nrlPName ? window.nrlPName(r.player, r.club, 'b') : mk('b', null, r.player));
       const who = mk('span', 'nrl-who'); who.append(dot(r.club), mk('span', null, r.position + ' · ' + r.club)); li.append(who);
       if (r.linked) li.append(mk('span', null, 'Linked: ' + r.linked.split(';').join(', ')));
       if (r.note) li.append(mk('span', 'nrl-fa-note', r.note));
@@ -84,7 +84,7 @@
     li.append(mk('div', 'nrl-move-d', isNaN(t) ? '' : fmtDate(new Date(t))));
     const body = mk('div', 'nrl-move-b');
     const top = mk('div', 'nrl-move-top');
-    top.append(mk('b', null, r.player), mk('span', 'nrl-badge ' + (r.move === 'Signed' ? 'is-moved' : r.move === 'Re-signed' ? 'is-signed' : 'is-avail'), r.move));
+    top.append(window.nrlPName ? window.nrlPName(r.player, r.to_club || r.from_club, 'b') : mk('b', null, r.player), mk('span', 'nrl-badge ' + (r.move === 'Signed' ? 'is-moved' : r.move === 'Re-signed' ? 'is-signed' : 'is-avail'), r.move));
     if (r.reported === 'yes') top.append(mk('span', 'nrl-badge is-reported', 'Reported'));
     if (r.new === 'yes') top.append(mk('span', 'nrl-new', 'New'));
     const line = mk('div', 'nrl-move-l');
@@ -147,7 +147,7 @@
       const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.id);
       if (+r.slot === 14) tr.className = 'nrl-bench';
       [[r.jersey, 'n muted'], [r.player, r.role === 'Starting' ? 'win' : ''], [r.position, 'muted']]
-        .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
+        .forEach(([v, c], i) => { const td = tr.insertCell(); if (i === 1 && window.nrlPName) td.append(window.nrlPName(v, r.team)); else td.textContent = v; if (c) td.className = c; });
     });
   });
 

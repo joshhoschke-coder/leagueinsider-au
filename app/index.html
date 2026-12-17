@@ -292,6 +292,25 @@
     </details>
   </section>
 
+  <section id="squad-list" class="nrl-squadbox">
+    <details class="nrl-fold">
+    <summary><h2>Squad</h2></summary>
+    <p class="sub">Every player NRL.com's signings tracker lists as contracted for 2027 or later, grouped by position (from Zero Tackle), with the last season of his contract and any option. Sort by contract length, or pick a year to see only the players contracted until then. Tap a name for his bio and 2026 stats. Development and train-and-trial players are listed separately below. Clubs still add players over the summer, so this may not be every name.</p>
+    <div class="nrl-controls">
+      <select class="dash-select" data-draw="squad-sort" aria-label="Sort the squad" data-source="squads"></select>
+      <select class="dash-select" data-draw="squad-until" aria-label="Filter the squad by contract length" data-source="squads"></select>
+      <span class="nrl-count" data-draw="squad-count" data-source="squads">—</span>
+    </div>
+    <div class="nrl-tiles ct-tiles" data-draw="squad-tiles" data-source="squads"></div>
+    <div class="nrl-wrap ct-wrap">
+      <table class="ct-table ct-list" data-source="squads" data-row-key="id">
+        <thead data-draw="squad-years" data-source="contract_years"></thead>
+        <tbody data-draw="squad-rows"></tbody>
+      </table>
+    </div>
+    </details>
+  </section>
+
   <section id="team-inout">
     <details class="nrl-fold">
     <summary><h2>Ins &amp; outs</h2></summary>
@@ -362,24 +381,6 @@
   </section>
   </div>
 
-  <section id="squad-list" class="nrl-squadbox">
-    <details class="nrl-fold">
-    <summary><h2>Squad</h2></summary>
-    <p class="sub">Every player NRL.com's signings tracker lists as contracted for 2027 or later, by club, with a column for each season up to the longest deal in the league. A filled box means he's contracted for that season, a shaded, striped box is an option year (the line under the player's name says whether it's a club or player option), and "?" means the length hasn't been reported. Players are listed longest contract first, five at a time until you press Show all. Development and train-and-trial players are listed separately below, unless their deal already moves them into the top 30 in a later season. Clubs still add players over the summer, so this may not be every name.</p>
-    <div class="nrl-controls">
-      <span class="nrl-count" data-draw="squad-count" data-source="squads">—</span>
-    </div>
-    <div class="nrl-tiles ct-tiles" data-draw="squad-tiles" data-source="squads"></div>
-    <div class="nrl-wrap ct-wrap">
-      <table class="ct-table" data-source="squads" data-row-key="id">
-        <thead data-draw="squad-years" data-source="contract_years"></thead>
-        <tbody data-draw="squad-rows"></tbody>
-      </table>
-    </div>
-    <button type="button" class="nrl-more" data-more="squad" data-expand="yes" hidden="">Show all players</button>
-    <button type="button" class="nrl-more" data-more="squad" data-expand="no" hidden="">Show fewer</button>
-    </details>
-  </section>
 
   <section id="squad-dev" class="nrl-squadbox">
     <details class="nrl-fold">
@@ -396,10 +397,6 @@
     <button type="button" class="nrl-more" data-more="dev" data-expand="no" hidden="">Show fewer</button>
     </details>
   </section>
-  <dialog id="player-pop" class="pp" aria-labelledby="pp-title" data-draw="player-pop" data-source="player_stats">
-    <div class="pp-head"><div class="pp-head-txt" id="pp-title"></div><button type="button" class="pp-close" aria-label="Close">×</button></div>
-    <div class="pp-body"></div>
-  </dialog>
 
 
   </div>
@@ -435,6 +432,10 @@
       <span>Teams</span>
     </button>
   </nav>
+  <dialog id="player-pop" class="pp" aria-labelledby="pp-title" data-draw="player-pop" data-source="player_stats">
+    <div class="pp-head"><div class="pp-head-txt" id="pp-title"></div><button type="button" class="pp-close" aria-label="Close">×</button></div>
+    <div class="pp-body"></div>
+  </dialog>
 </div>
 
 <script src="app.js"></script>

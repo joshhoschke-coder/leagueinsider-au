@@ -169,7 +169,11 @@
   [['s26-premier', 'premier'], ['s26-runnerup', 'runner_up'], ['s26-gfw', 'gf_w'], ['s26-gfl', 'gf_l'], ['s26-gfv', 'gf_venue'],
    ['s26-games-n', 'games'], ['s26-gp-n', 'golden_point'], ['s26-top-try', 'top_try'], ['s26-top-try-n', 'top_try_n'], ['s26-top-try-team', 'top_try_team'],
    ['s26-top-pts', 'top_pts'], ['s26-top-pts-n', 'top_pts_n'], ['s26-top-pts-team', 'top_pts_team']
-  ].forEach(([name, f]) => dash.draw(name, e => { const v = sum(f); e.textContent = v == null ? '—' : String(v); }));
+  ].forEach(([name, f]) => dash.draw(name, e => {
+    const v = sum(f);
+    if (v != null && (f === 'top_try' || f === 'top_pts') && window.nrlPName) e.replaceChildren(window.nrlPName(String(v), sum(f + '_team')));
+    else e.textContent = v == null ? '—' : String(v);
+  }));
   dash.draw('s26-tries-n', e => { const v = sum('tries'); e.textContent = v == null ? '—' : fNum(v); });
 
   // ----- one game browser per tab: the Draw tab (2027) and Previous years (2026) -----
@@ -263,7 +267,7 @@
       const [label, pts] = EV[e.type];
       if (isHome) hs += pts; else as += pts;
       const row = el('div', 's26-tl-row' + (e.type === 'Sin bin' || e.type === 'Send off' ? ' is-card' : e.type === 'Try' ? ' is-try' : ''));
-      const txt = () => { const t = el('span', 's26-tl-ev'); t.append(el('b', null, label), el('span', null, e.player)); return t; };
+      const txt = () => { const t = el('span', 's26-tl-ev'); t.append(el('b', null, label), window.nrlPName ? window.nrlPName(e.player, e.team, 'span') : el('span', null, e.player)); return t; };
       const mid = el('span', 's26-tl-m'); mid.append(el('b', null, e.minute + "'"));
       if (pts) mid.append(el('small', null, hs + '–' + as));
       row.append(isHome ? txt() : el('span'), mid, isHome ? el('span') : txt());
@@ -409,7 +413,7 @@
       const step = el('div', 's26-pod s26-pod-' + (i + 1));
       step.style.setProperty('--club', c);
       const who = el('div', 's26-pod-who');
-      who.append(el('span', 's26-pod-place', PLACE[i]), el('b', 's26-pod-name', r.player));
+      who.append(el('span', 's26-pod-place', PLACE[i]), window.nrlPName ? window.nrlPName(r.player, r.team, 'b', 's26-pod-name') : el('b', 's26-pod-name', r.player));
       const club = el('span', 's26-pod-club'); club.append(dot(r.team), r.team); who.append(club);
       const block = el('div', 's26-pod-block');
       const v = mark(el('b', 's26-pod-val', String(r[key])), 's26_leaders', key, 'player=' + encW(r.player) + '&team=' + encW(r.team));
@@ -427,7 +431,7 @@
     ranked(d.data, sortKey).slice(3, 10).forEach((r, i) => {
       const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.player) + ',' + encodeURIComponent(r.team);
       const n = tr.insertCell(); n.className = 'n muted'; n.textContent = String(i + 4);
-      cols.forEach(([f, cls]) => { const td = tr.insertCell(); td.textContent = r[f]; if (cls) td.className = cls; });
+      cols.forEach(([f, cls]) => { const td = tr.insertCell(); if (f === 'player' && window.nrlPName) td.append(window.nrlPName(r[f], r.team)); else td.textContent = r[f]; if (cls) td.className = cls; });
       const c = tr.cells[2]; c.prepend(dot(r.team));
     });
   }

@@ -18,21 +18,107 @@
   function years() { const s = span(); if (!s) return []; const out = []; for (let y = s.first; y <= s.last; y++) out.push(y); return out; }
   function club(rows) {
     const clubs = [...new Set(rows.map(r => r.club))].sort();
-    return clubs.includes(window.nrlSquad.club) ? window.nrlSquad.club : clubs[0];
+    const shown = window.nrlSquadClub ? window.nrlSquadClub() : '';
+    return clubs.includes(window.nrlSquad.club) ? window.nrlSquad.club : clubs.includes(shown) ? shown : clubs[0];
   }
 
+  // ---- main squad: a list by position with each player's contract end, sortable and filterable ----
+  window.nrlSquadView = window.nrlSquadView || { sort: 'pos', until: 'all' };
+  const POS_ORDER = ['Fullback', 'Winger', 'Centre', 'Five-eighth', 'Halfback', 'Hooker', 'Prop', 'Second-row', 'Lock', 'Utility'];
+  const POS_NAME = { fullback: 'Fullback', winger: 'Winger', wing: 'Winger', centre: 'Centre', 'five-eighth': 'Five-eighth', 'five eighth': 'Five-eighth', halfback: 'Halfback', hooker: 'Hooker', prop: 'Prop', 'second-row': 'Second-row', 'second row': 'Second-row', lock: 'Lock', utility: 'Utility', interchange: 'Utility', bench: 'Utility' };
+  const POS_PLURAL = { Fullback: 'Fullbacks', Winger: 'Wingers', Centre: 'Centres', 'Five-eighth': 'Five-eighths', Halfback: 'Halfbacks', Hooker: 'Hookers', Prop: 'Props', 'Second-row': 'Second-rowers', Lock: 'Locks', Utility: 'Utilities' };
+  const optsOfR = r => String(r.option_year || '').split(';').map(Number).filter(Boolean);
+  function posOf(name) {
+    const d = dash.data('player_stats'); if (d.status !== 'ok') return '';
+    const st = d.data.find(x => x.player === name); if (!st) return '';
+    const p = String(st.position || st.pos_2026 || '').trim().toLowerCase();
+    return POS_NAME[p] || (p ? p.charAt(0).toUpperCase() + p.slice(1) : '');
+  }
+  function mainList() {
+    const d = dash.data('squads'); if (d.status !== 'ok') return null;
+    const c = club(d.data);
+    return d.data.filter(r => r.club === c && !isDevOnly(r));
+  }
+  const untilKey = r => +r.last_year ? String(+r.last_year) : 'unknown';
+  dash.draw('squad-sort', sel => {
+    const v = window.nrlSquadView;
+    if (!sel.options.length) [['pos', 'By position'], ['long', 'Contract: longest first'], ['short', 'Contract: shortest first']].forEach(([k, t]) => { const o = mk('option', null, t); o.value = k; sel.append(o); });
+    sel.value = v.sort;
+    sel.onchange = () => { v.sort = sel.value; dash.draw('squad-years'); dash.draw('squad-rows'); };
+  });
+  dash.draw('squad-until', sel => {
+    const v = window.nrlSquadView, list = mainList();
+    sel.replaceChildren();
+    const add = (k, t) => { const o = mk('option', null, t); o.value = k; sel.append(o); };
+    add('all', 'Contracted until: any year');
+    if (list) {
+      const ys = [...new Set(list.map(r => +r.last_year).filter(Boolean))].sort((a, b) => a - b);
+      ys.forEach(y => add(String(y), 'Until the end of ' + y + ' (' + list.filter(r => +r.last_year === y).length + ')'));
+      const unk = list.filter(r => !(+r.last_year)).length;
+      if (unk) add('unknown', 'Length not reported (' + unk + ')');
+    }
+    if (![...sel.options].some(o => o.value === v.until)) v.until = 'all';
+    sel.value = v.until;
+    sel.onchange = () => { v.until = sel.value; dash.draw('squad-rows'); };
+  });
   dash.draw('squad-years', thead => {
     thead.replaceChildren();
     const tr = mk('tr');
     tr.append(mk('th', 'ct-name', 'Player'));
-    years().forEach(y => { const th = mk('th', 'ct-y', "'" + String(y).slice(2)); th.title = String(y); tr.append(th); });
+    if (window.nrlSquadView.sort !== 'pos') tr.append(mk('th', 'ct-pos', 'Position'));
+    tr.append(mk('th', 'ct-end', 'Contract'));
     thead.append(tr);
   });
+  function fillList(tb) {
+    tb.replaceChildren();
+    const d = dash.data('squads'), list0 = mainList();
+    const cols = window.nrlSquadView.sort === 'pos' ? 2 : 3;
+    const note = t => { const td = tb.insertRow().insertCell(); td.colSpan = cols; td.className = 'muted'; td.textContent = t; };
+    if (!list0) { note(d.status === 'error' ? 'Could not load the squads.' : '—'); return; }
+    const c = club(d.data), v = window.nrlSquadView;
+    let list = list0.filter(r => v.until === 'all' || untilKey(r) === v.until).map(r => ({ r, pos: posOf(r.player), end: +r.last_year || 0 }));
+    if (!list.length) { note(list0.length ? 'No players match.' : 'No players listed yet.'); return; }
+    const pi = p => { const i = POS_ORDER.indexOf(p); return i < 0 ? (p ? POS_ORDER.length : POS_ORDER.length + 1) : i; };
+    const byEnd = (a, b) => v.sort === 'short' ? (a.end || 9999) - (b.end || 9999) : b.end - a.end;
+    if (v.sort === 'pos') list.sort((a, b) => pi(a.pos) - pi(b.pos) || a.pos.localeCompare(b.pos) || b.end - a.end || a.r.player.localeCompare(b.r.player));
+    else list.sort((a, b) => byEnd(a, b) || pi(a.pos) - pi(b.pos) || a.r.player.localeCompare(b.r.player));
+    let group = null;
+    list.forEach(({ r, pos, end }) => {
+      if (v.sort === 'pos' && pos !== group) {
+        group = pos;
+        const n = list.filter(x => x.pos === pos).length;
+        const g = tb.insertRow(); g.className = 'ct-group'; const td = g.insertCell(); td.colSpan = cols;
+        td.textContent = (pos ? (POS_PLURAL[pos] || pos) : 'Position not listed') + ' · ' + n;
+      }
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.id);
+      const name = tr.insertCell(); name.className = 'ct-name';
+      const top = mk('div', 'ct-who');
+      { const pb = mk('button', 'ct-pbtn', r.player); pb.type = 'button'; pb.dataset.id = r.id; pb.setAttribute('aria-haspopup', 'dialog'); pb.title = 'Bio and 2026 stats'; top.append(pb); }
+      if (r.update_tag === 'resigned') top.append(mk('span', 'nrl-new is-up', 'Re-signed'));
+      else if (r.new_for_2027 === 'yes' || r.update_tag === 'new') top.append(mk('span', 'nrl-new', 'New'));
+      else if (r.new_for_2027 === 'upgraded') top.append(mk('span', 'nrl-new is-up', 'Upgraded'));
+      name.append(top);
+      const first = +r.first_year;
+      const sub = [];
+      if (first > 2027) sub.push('Joins in ' + first);
+      if (r.leaving_to) sub.push('Leaving for the ' + r.leaving_to);
+      if (r.note) sub.push(r.note);
+      if (sub.length) name.append(mk('span', 'ct-sub', sub.join(' · ')));
+      if (v.sort !== 'pos') { const pc = tr.insertCell(); pc.className = 'ct-pos muted'; pc.textContent = pos || '—'; }
+      const ec = tr.insertCell(); ec.className = 'ct-end';
+      const opts = optsOfR(r), optKind = r.option_type === 'player' ? 'player option' : r.option_type === 'club' ? 'club option' : 'option';
+      if (end) {
+        const b = mk('b', null, String(end)); b.style.setProperty('--team', CLUB[c] || 'var(--nrl-accent)'); ec.append(b);
+        ec.append(mk('span', 'ct-endlen', (end - Math.max(2027, first || 2027) + 1) + (end - Math.max(2027, first || 2027) + 1 === 1 ? ' season' : ' seasons')));
+      } else ec.append(mk('span', 'muted', 'Not reported'));
+      if (opts.length) ec.append(mk('span', 'ct-endopt', '+ ' + optKind + (opts.length > 1 ? 's ' + opts[0] + '–' + opts[opts.length - 1] : ' ' + opts[0])));
+    });
+  }
 
   // train-and-trial and development players get their own table, unless their deal already moves them into the top 30 in a later season
   const isDevOnly = r => !!r.contract_list && !/top 30/i.test(r.note || '');
   window.nrlIsDevOnly = isDevOnly;
-  dash.draw('squad-rows', tb => fillSquad(tb, false));
+  dash.draw('squad-rows', tb => fillList(tb));
   dash.draw('squad-dev-rows', tb => fillSquad(tb, true));
   dash.draw('squad-dev-years', thead => {
     thead.replaceChildren();
