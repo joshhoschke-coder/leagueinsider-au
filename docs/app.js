@@ -863,4 +863,109 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   });
 })();
 
+/* ---------- Teams tab: player pop-up with bio and 2026 per-match stats (Zero Tackle) ---------- */
+(function () {
+  const dlg = document.getElementById('player-pop');
+  if (!dlg) return;
+  let cur = null, opener = null;
+  const num = v => v === '' || v == null ? null : +v;
+  const rowsOf = id => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  const age = dob => {
+    const b = new Date(dob + 'T00:00:00'); if (isNaN(b)) return null;
+    const n = new Date(); let a = n.getFullYear() - b.getFullYear();
+    if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
+    return a;
+  };
+  const fmtDob = dob => { const b = new Date(dob + 'T00:00:00'); return isNaN(b) ? '' : b.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const one = v => (Math.round(v * 10) / 10).toLocaleString('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // [label, total column, best-game column, per-match base]
+  const STATS = [
+    ['Points', 'p', 'hi_p'], ['Tries', 't', 'hi_t'], ['Goals', 'g', 'hi_g'], ['Minutes', 'mins', null],
+    ['Runs', 'ar', 'hi_ar'], ['Run metres', 'arm', 'hi_arm'], ['Line breaks', 'lb', 'hi_lb'], ['Line break assists', 'lba', null],
+    ['Try assists', 'ta', 'hi_ta'], ['Offloads', 'ol', 'hi_ol'], ['Tackle breaks', 'tb', 'hi_tb'], ['Tackles', 'tk', 'hi_tk'],
+    ['Missed tackles', 'mt', null], ['Kick metres', 'km', 'hi_km', 'log_games'], ['Errors', 'er', null], ['Penalties', 'pe', null]
+  ];
+  function fact(dl, k, v) { if (!v) return; const d = mk('div', 'pp-fact'); d.append(mk('dt', null, k), mk('dd', null, v)); dl.append(d); }
+  function render() {
+    if (!cur || !dlg.open) return;
+    const body = dlg.querySelector('.pp-body'); body.replaceChildren();
+    const head = dlg.querySelector('.pp-head-txt'); head.replaceChildren();
+    const sq = cur.row, hex = CLUB[sq.club] || 'var(--nrl-accent)';
+    dlg.style.setProperty('--team', hex);
+    const ps = rowsOf('player_stats'), st = ps && ps.find(r => r.player === sq.player);
+    const tag = window.nrlTeamTag ? window.nrlTeamTag(sq.club) : mk('span', null, sq.club);
+    const pos = (st && (st.position || st.pos_2026)) || '';
+    head.append(mk('h2', 'pp-name', sq.player));
+    const sub = mk('div', 'pp-sub'); sub.append(tag); if (pos) sub.append(mk('span', null, pos)); head.append(sub);
+    if (!ps) { body.append(mk('p', 'pp-note', dash.data('player_stats').status === 'error' ? 'Could not load the player stats.' : 'Loading…')); return; }
+    // bio
+    const dl = mk('dl', 'pp-facts');
+    const a = st && st.dob ? age(st.dob) : null;
+    fact(dl, 'Age', a != null ? a + ' (born ' + fmtDob(st.dob) + ')' : '');
+    fact(dl, 'Height', st && st.height_cm ? st.height_cm + ' cm' : '');
+    fact(dl, 'Weight', st && st.weight_kg ? st.weight_kg + ' kg' : '');
+    fact(dl, 'Born in', st && st.birthplace);
+    fact(dl, 'Eligible for', st && st.eligibility);
+    const end = +sq.last_year, opt = window.nrlOptTxt ? window.nrlOptTxt(sq) : '';
+    fact(dl, 'Contract', (sq.club + ': ' + (+sq.first_year > 2027 ? 'from ' + sq.first_year + ', ' : '') + (end ? 'until the end of ' + end : 'end year not reported')) + (opt ? ' · ' + opt : '') + (sq.leaving_to ? ' · leaving for the ' + sq.leaving_to : ''));
+    body.append(dl);
+    // signings, casualty ward, judiciary
+    const notes = mk('ul', 'pp-notes');
+    const sg = rowsOf('signings'), mv = sg && sg.filter(r => r.player === sq.player).sort((x, y) => (y.date || '').localeCompare(x.date || ''))[0];
+    if (mv) notes.append(mk('li', null, 'Latest move: ' + mv.move + (mv.from_club && mv.to_club && mv.from_club !== mv.to_club ? ', ' + mv.from_club + ' → ' + mv.to_club : '') + (mv.until ? ', until ' + mv.until : '') + (mv.reported === 'yes' ? ' (reported)' : '')));
+    const inj = rowsOf('injuries'), ij = inj && inj.find(r => r.player === sq.player);
+    if (ij) notes.append(mk('li', 'is-warn', 'Casualty ward: ' + ij.injury + (ij.expected_return ? ', expected back ' + ij.expected_return : '')));
+    const jd = rowsOf('judiciary'), js = jd && jd.filter(r => r.player === sq.player);
+    if (js && js.length) {
+      const g = js.reduce((s, r) => s + (+r.games || 0), 0), f = js.reduce((s, r) => s + (+r.fine_aud || 0), 0);
+      notes.append(mk('li', null, '2026 judiciary: ' + js.length + (js.length === 1 ? ' charge' : ' charges') + (g ? ', ' + g + (g === 1 ? ' game' : ' games') + ' banned' : '') + (f ? ', $' + f.toLocaleString('en-AU') + ' in fines' : '')));
+    }
+    if (notes.children.length) body.append(notes);
+    // 2026 stats
+    const gp = st ? num(st.gp) : null;
+    const sec = mk('div', 'pp-stats');
+    const h = mk('h3', null, '2026 season'); sec.append(h);
+    if (!gp) {
+      sec.append(mk('p', 'pp-note', st && st.zt_slug ? "Didn't play an NRL game in 2026." : 'No NRL stats on record for 2026.'));
+      body.append(sec); return;
+    }
+    const fin = num(st.finals_gp) || 0;
+    sec.append(mk('p', 'pp-line', gp + (gp === 1 ? ' game' : ' games') + (fin ? ' (including ' + fin + ' finals)' : '') + (st.team_2026 && st.team_2026 !== sq.club ? ' for the ' + st.team_2026 : '') + ' · ' + Math.round(num(st.mins) / gp) + ' minutes a game'));
+    const wrap = mk('div', 'pp-tablewrap');
+    const tb = mk('table', 'pp-table');
+    const thr = mk('tr'); ['', 'Per match', 'Season', 'Best game'].forEach((t, i) => { const th = mk('th', i ? 'n' : null, t); th.scope = 'col'; thr.append(th); });
+    const thead = mk('thead'); thead.append(thr); tb.append(thead);
+    const tbody = mk('tbody');
+    STATS.forEach(([lab, k, hk, base]) => {
+      if (k === 'mins') return;
+      const tot = num(st[k]); if (tot == null) return;
+      const den = base ? num(st[base]) : gp; if (!den) return;
+      const tr = mk('tr'); const th = mk('th', null, lab); th.scope = 'row'; tr.append(th);
+      tr.append(mk('td', 'n', one(tot / den)), mk('td', 'n', tot.toLocaleString('en-AU')));
+      const hi = hk ? num(st[hk]) : null, td = mk('td', 'n pp-hi');
+      if (hi) { td.append(mk('b', null, hi.toLocaleString('en-AU')), mk('span', null, st[hk + '_vs'] || '')); } else td.textContent = hk ? '—' : '';
+      tr.append(td); tbody.append(tr);
+    });
+    tb.append(tbody); wrap.append(tb); sec.append(wrap);
+    sec.append(mk('p', 'pp-src', 'Stats from Zero Tackle. Per-match averages and season totals include finals; best games are from the regular season. Kick metres are regular season only.'));
+    body.append(sec);
+  }
+  window.nrlPlayerPop = (row, btn) => {
+    cur = { row }; opener = btn || null;
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    render(); dash.draw('player-pop');
+    const x = dlg.querySelector('.pp-close'); if (x) x.focus();
+  };
+  dash.draw('player-pop', () => render());
+  const close = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+  dlg.querySelector('.pp-close').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { cur = null; if (opener && opener.isConnected) opener.focus(); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.ct-pbtn'); if (!b) return;
+    const rows = rowsOf('squads'), r = rows && rows.find(x => x.id === b.dataset.id);
+    if (r) window.nrlPlayerPop(r, b);
+  });
+})();
+
 })();

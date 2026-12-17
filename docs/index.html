@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=dc7ff4d226">
+<link rel="stylesheet" href="style.css?v=645e0fc353">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -414,6 +414,10 @@
     <button type="button" class="nrl-more" data-more="dev" data-expand="yes" hidden="">Show all players</button>
     <button type="button" class="nrl-more" data-more="dev" data-expand="no" hidden="">Show fewer</button>
   </section>
+  <dialog id="player-pop" class="pp" aria-labelledby="pp-title" data-draw="player-pop" data-source="player_stats">
+    <div class="pp-head"><div class="pp-head-txt" id="pp-title"></div><button type="button" class="pp-close" aria-label="Close">×</button></div>
+    <div class="pp-body"></div>
+  </dialog>
 
 
   </div>
@@ -465,9 +469,9 @@
   </nav>
 </div>
 
-<script src="app.js?v=1178af759a"></script>
+<script src="app.js?v=afa031684f"></script>
 <script src="market.js?v=7b476bc049"></script>
-<script src="contracts.js?v=ed2ece3f26"></script>
+<script src="contracts.js?v=6f05157cc0"></script>
 <script src="season26.js?v=822aacbf98"></script>
 <script src="refresh.js?v=c8f5cced40"></script>
 <script src="ig.js?v=fc645fd10d"></script>

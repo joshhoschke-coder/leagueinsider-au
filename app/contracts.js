@@ -69,7 +69,7 @@
       if (r.contract_list && !devTable) tr.classList.add('ct-upgrade');
       const name = tr.insertCell(); name.className = 'ct-name';
       const top = mk('div', 'ct-who');
-      top.append(mk('b', null, r.player));
+      { const pb = mk('button', 'ct-pbtn', r.player); pb.type = 'button'; pb.dataset.id = r.id; pb.setAttribute('aria-haspopup', 'dialog'); pb.title = 'Bio and 2026 stats'; top.append(pb); }
       if (r.update_tag === 'resigned') top.append(mk('span', 'nrl-new is-up', 'Re-signed'));
       else if (r.new_for_2027 === 'yes' || r.update_tag === 'new') top.append(mk('span', 'nrl-new', 'New'));
       else if (r.new_for_2027 === 'upgraded') top.append(mk('span', 'nrl-new is-up', 'Upgraded'));
