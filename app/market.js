@@ -97,7 +97,9 @@
     const foot = mk('div', 'nrl-sg-foot');
     const panel = mk('div', 'nrl-ig-panel'); panel.hidden = true;
     if (window.nrlSigningTools) window.nrlSigningTools(r, foot, panel);
-    body.append(top, line, foot); li.append(body, panel);
+    body.append(top, line);
+    if (r.source) body.append(mk('div', 'nrl-move-src', 'Via ' + r.source));
+    body.append(foot); li.append(body, panel);
     return li;
   }
   window.nrlMoveItem = moveItem;

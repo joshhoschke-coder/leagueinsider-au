@@ -190,7 +190,7 @@
     // footer (story: above Instagram's reply bar)
     const fy = story ? 1600 : H - 118;
     ctx.fillStyle = LINE; ctx.fillRect(X, fy, MAXW, 2);
-    ctx.font = `600 29px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText('NRL signings tracker', X, fy + 52);
+    ctx.font = `600 29px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText(r.source ? 'Via ' + r.source : 'NRL signings tracker', X, fy + 52);
     ctx.font = `800 29px ${fam}`; ctx.fillStyle = GOLD;
     const h = '@leagueinsider.au'; ctx.fillText(h, X + MAXW - ctx.measureText(h).width, fy + 52);
     return cv;
@@ -220,7 +220,8 @@
       body = rep ? `${p} is reportedly set to leave ${the(from)} for ${the(to)}${deal ? ' on a deal' + deal : ''}.` : `${p} has signed with ${the(to)}${deal}, leaving ${the(from)}.`;
     }
     const lines = [head + ': ' + p, '', body];
-    if (rep) lines.push('', 'Not yet confirmed by the club.');
+    const note = [r.source ? 'Via ' + r.source + '.' : '', rep ? 'Not yet confirmed by the club.' : ''].filter(Boolean);
+    if (note.length) lines.push('', ...note);
     lines.push('', ask, '', 'Follow @leagueinsider.au for every NRL signing this off-season.', '');
     const tags = ['#NRL', isNrl(to) && tagOf(to), isNrl(from) && tagOf(from), '#NRLSignings', '#RugbyLeague', '#LeagueInsiderAU'].filter(Boolean);
     lines.push([...new Set(tags)].slice(0, 5).join(' '));
