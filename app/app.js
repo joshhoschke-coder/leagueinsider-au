@@ -795,7 +795,7 @@ dash.draw('home-news', ul => {
   const d = dash.data('news');
   if (d.status !== 'ok') { ul.append(mk('li', 'nrl-story', d.status === 'error' ? 'Could not load the news.' : '—')); return; }
   const rows = d.data.filter(r => (r.league || 'NRL') === 'NRL')
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id)).slice(0, 5);
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id)).slice(0, 3);
   if (!rows.length) { ul.append(mk('li', 'nrl-story', 'No recent stories yet.')); return; }
   rows.forEach(r => {
     const li = mk('li', 'nrl-story');
@@ -810,7 +810,18 @@ dash.draw('home-news', ul => {
     if (/^https:\/\//.test(r.url || '')) { const a = mk('a', 'nrl-story-link', 'Read the full story on ' + (r.source || 'the source') + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; body.append(a); }
     hd.append(body);
     const chips = mk('div', 'nrl-chips');
-    (r.teams || '').split(';').map(s => s.trim()).filter(Boolean).forEach(tm => {
+    const tms = (r.teams || '').split(';').map(s => s.trim()).filter(Boolean);
+    if (tms.length > 3) {
+      // more than three clubs: a coloured circle for each, named on hover and for screen readers
+      chips.classList.add('is-dots');
+      tms.forEach(tm => {
+        const c = mk('span', 'nrl-team-dot');
+        c.style.setProperty('--team', CLUB[tm] || 'var(--nrl-muted)');
+        c.title = tm; c.setAttribute('role', 'img'); c.setAttribute('aria-label', tm);
+        chips.append(c);
+      });
+      chips.append(mk('span', 'nrl-dots-n', tms.length + ' clubs'));
+    } else tms.forEach(tm => {
       const c = mk('span', 'nrl-team-tag', tm), hex = CLUB[tm];
       if (hex) { c.style.setProperty('--team', hex); c.style.setProperty('--team-ink', teamInk(hex)); } else c.classList.add('is-other');
       chips.append(c);

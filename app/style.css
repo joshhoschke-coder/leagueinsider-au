@@ -911,3 +911,22 @@
 
 /* signings tracker: each move card tinted in its club's colour, faded so the writing stays clear */
 #signings-tracker .nrl-move.has-team, #latest-signings .nrl-move.has-team { background: color-mix(in srgb, var(--team) 24%, var(--nrl-panel-2)); border-color: color-mix(in srgb, var(--team) 55%, var(--nrl-line)); border-left: 4px solid var(--team); }
+
+/* ---------- Home: three compact stories and three compact signings ---------- */
+#home-news .nrl-news, #latest-signings .nrl-moves { min-height: 0; gap: 8px; }
+#home-news .nrl-story { padding: 10px 14px; gap: 6px; border-radius: 12px; }
+#home-news .nrl-story-meta { font-size: 11px; gap: 6px; }
+#home-news .nrl-story-more > summary .hd { font-size: 14.5px; line-height: 1.3; }
+#home-news .nrl-story-more > summary::after { margin-top: 5px; }
+#home-news .nrl-team-tag { font-size: 10.5px; padding: 4px 7px 4px 6px; border-left-width: 3px; }
+#home-news .nrl-chips { gap: 5px; align-items: center; }
+#latest-signings .nrl-move { grid-template-columns: 46px 1fr; gap: 10px; padding: 9px 12px; border-radius: 12px; }
+#latest-signings .nrl-move-d { font-size: 11px; }
+#latest-signings .nrl-move-top b { font-size: 14.5px; }
+#latest-signings .nrl-move-l { font-size: 12.5px; }
+#latest-signings .nrl-team-tag { font-size: 10.5px; padding: 4px 7px 4px 6px; border-left-width: 3px; }
+#home-news > .sub, #latest-signings > .sub { margin-bottom: 10px; }
+/* a story naming more than three clubs: one coloured circle per club */
+.nrl-chips.is-dots, #home-news .nrl-chips.is-dots { gap: 8px; padding-left: 3px; }
+.nrl-team-dot { width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--team); box-shadow: 0 0 0 2px var(--nrl-panel-2), 0 0 0 3px color-mix(in srgb, var(--team) 60%, #fff); }
+.nrl-dots-n { margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--nrl-muted); text-transform: uppercase; letter-spacing: 0.06em; }
