@@ -834,4 +834,33 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   const nav = document.getElementById('nav-news'); if (nav) nav.click();
 }));
 
+/* ---------- collapsible news and signings sections (Home and News tabs) ---------- */
+(function () {
+  const IDS = ['home-news', 'latest-signings', 'news', 'signings-tracker'], KEY = 'leagueinsider-collapsed';
+  let shut = [];
+  try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch (e) {} };
+  IDS.forEach(id => {
+    const sec = document.getElementById(id), h = sec && sec.querySelector(':scope > h2');
+    if (!sec || !h || h.querySelector('.nrl-collapse-btn')) return;
+    sec.classList.add('nrl-collapsible');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'nrl-collapse-btn';
+    while (h.firstChild) btn.append(h.firstChild);
+    const ic = document.createElement('span'); ic.className = 'nrl-collapse-ic'; ic.setAttribute('aria-hidden', 'true');
+    btn.append(ic); h.append(btn);
+    const set = closed => {
+      sec.classList.toggle('is-collapsed', closed);
+      btn.setAttribute('aria-expanded', String(!closed));
+      btn.title = closed ? 'Show this section' : 'Hide this section';
+    };
+    set(shut.includes(id));
+    btn.addEventListener('click', () => {
+      const closed = !sec.classList.contains('is-collapsed');
+      shut = shut.filter(x => x !== id); if (closed) shut.push(id);
+      save(); set(closed);
+    });
+  });
+})();
+
 })();
