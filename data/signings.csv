@@ -1,6 +1,7 @@
 id,date,player,move,reported,from_club,to_club,until,option_year,option_type,new,from_year
-u48,2026-12-17,Xavier Coates,Re-signed,no,Storm,Storm,2029,,,yes,
-u49,2026-12-17,Phillip Coates,Signed,no,Broncos,Storm,2029,,,yes,2028
+u50,2026-12-17,Cooper Bai,Released,no,Titans,Storm,,,,yes,
+u48,2026-12-17,Xavier Coates,Re-signed,no,Storm,Storm,2029,,,,
+u49,2026-12-17,Phillip Coates,Signed,no,Broncos,Storm,2029,,,,2028
 u47,2026-12-16,Jack Bostock,Signed,yes,Dolphins,Knights,2030,,,,2028
 u46,2026-12-16,Deine Mariner,Signed,no,Broncos,Chiefs,2030,,,,2029
 u45,2026-12-16,Nat Butcher,Re-signed,no,Roosters,Roosters,2029,,,,
