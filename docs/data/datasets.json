@@ -4,7 +4,7 @@
    "file": "awards.csv",
    "format": "csv",
    "blob": "4f38c8d629b5cfcee1711c1208e53638",
-   "title": "NRL season honours 2020\u20132026",
+   "title": "NRL season honours 2020–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -24,7 +24,7 @@
    "file": "finals.csv",
    "format": "csv",
    "blob": "f1abbf2b2df6dc333df73fd03928ef11",
-   "title": "NRL finals results 2020\u20132026",
+   "title": "NRL finals results 2020–2026",
    "updated": {
     "at": "2026-11-23T11:20:00Z",
     "by": "Claude"
@@ -44,7 +44,7 @@
    "file": "h2h_history.csv",
    "format": "csv",
    "blob": "074fbe35237934a546a953a03202acfd",
-   "title": "NRL results 2022\u20132025",
+   "title": "NRL results 2022–2025",
    "updated": {
     "at": "2026-12-14T09:29:00Z",
     "by": "Claude"
@@ -74,7 +74,7 @@
    "file": "ladder.csv",
    "format": "csv",
    "blob": "93d70cc7b9b890035ef5d347492d42c5",
-   "title": "Final NRL ladders 2020\u20132026",
+   "title": "Final NRL ladders 2020–2026",
    "updated": {
     "at": "2026-11-23T11:20:00Z",
     "by": "Claude"
@@ -83,10 +83,10 @@
   "news": {
    "file": "news.csv",
    "format": "csv",
-   "blob": "ca7060d68cce7d4eb6bd0e32a27cba6e",
+   "blob": "6ce8eda2ecd3359765514740f0c9e886",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2026-12-17T03:11:00Z",
+    "at": "2026-12-17T04:11:00Z",
     "by": "Claude"
    }
   },
@@ -126,7 +126,7 @@
    "blob": "4428c571b680e23cd93b17804099cc87",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-17T03:11:00Z",
+    "at": "2026-12-17T04:11:00Z",
     "by": "Claude"
    }
   },
@@ -136,7 +136,7 @@
    "blob": "8ce7693fa6356bb69c675e287ed96e47",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2026-12-17T03:11:00Z",
+    "at": "2026-12-17T04:11:00Z",
     "by": "Claude"
    }
   },
@@ -154,7 +154,7 @@
    "file": "w_awards.csv",
    "format": "csv",
    "blob": "98354bda44d52baa83b9e23bb038fc30",
-   "title": "NRLW season honours 2018\u20132026",
+   "title": "NRLW season honours 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -174,7 +174,7 @@
    "file": "w_finals.csv",
    "format": "csv",
    "blob": "663a306373b66ad0857146da2107bfbd",
-   "title": "NRLW finals results 2018\u20132026",
+   "title": "NRLW finals results 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -184,7 +184,7 @@
    "file": "w_ladder.csv",
    "format": "csv",
    "blob": "e46da108bea82d99241e889c5c20400e",
-   "title": "Final NRLW ladders 2018\u20132026",
+   "title": "Final NRLW ladders 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
