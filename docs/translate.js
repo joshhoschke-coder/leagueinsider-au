@@ -39,6 +39,14 @@
     window.googleTranslateInit = function () {
       new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
     };
+    // if Google doesn't offer the chosen language, go back to English
+    var tries = 0, check = setInterval(function () {
+      var combo = document.querySelector('.goog-te-combo');
+      if (combo && combo.options.length > 1) {
+        clearInterval(check);
+        if (![].some.call(combo.options, function (o) { return o.value === lang; })) { setCookie(''); location.reload(); }
+      } else if (++tries > 40) clearInterval(check);
+    }, 250);
     var s = document.createElement('script');
     s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateInit';
     s.async = true;
