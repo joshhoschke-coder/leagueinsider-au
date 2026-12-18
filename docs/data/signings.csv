@@ -1,6 +1,7 @@
 id,date,player,move,reported,from_club,to_club,until,option_year,option_type,new,from_year
-s03,2026-12-18,Victor Radley,Re-signed,no,Roosters,Roosters,2031,,,yes,
-u51,2026-12-18,Jacob Saifiti,Signed,yes,Knights,Storm,,,,yes,2028
+u52,2026-12-18,Toby Rudolf,Re-signed,no,Sharks,Sharks,2027,,,yes,
+s03,2026-12-18,Victor Radley,Re-signed,no,Roosters,Roosters,2031,,,,
+u51,2026-12-18,Jacob Saifiti,Signed,yes,Knights,Storm,,,,,2028
 u21,2026-12-17,Sean O'Sullivan,Signed,no,St Helens,Chiefs,2029,,,,
 u50,2026-12-17,Cooper Bai,Released,no,Titans,Storm,,,,,
 u48,2026-12-17,Xavier Coates,Re-signed,no,Storm,Storm,2029,,,,
