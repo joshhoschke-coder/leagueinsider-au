@@ -36,7 +36,7 @@
     <p class="sub">Sydney time. Where a kick-off time isn't announced yet, the clock counts to the start of that day.</p>
   </section>
   <section id="home-news" class="nrl-newsbox">
-    <details class="nrl-fold" data-draw="fold-home-news" open>
+    <details class="nrl-fold" open>
     <summary><h2>Latest news</h2></summary>
     <p class="sub">The three newest NRL stories. Tap a headline for a quick summary and a link to the full story.</p>
     <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
@@ -45,7 +45,7 @@
   </section>
 
   <section id="latest-signings">
-    <details class="nrl-fold" data-draw="fold-latest-signings" open>
+    <details class="nrl-fold" open>
     <summary><h2>Latest signings</h2></summary>
     <p class="sub">The three newest moves. "Reported" moves aren't confirmed by the club yet.</p>
     <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
@@ -246,7 +246,7 @@
 
   <div class="nrl-pane" id="news-pane" role="tabpanel" aria-labelledby="nav-news" hidden="">
   <section id="news" class="nrl-newsbox">
-    <details class="nrl-fold" data-draw="fold-news" open>
+    <details class="nrl-fold" open>
     <summary><h2>Latest <span data-draw="news-league">—</span> news</h2></summary>
     <p class="sub">Latest NRL stories from CODE Sports, NRL.com, Zero Tackle and the clubs' own websites, newest first. Tap a headline for a quick summary and a link to the full story, or Story graphic to make an Instagram story image of it. Pick a club to see only its stories.</p>
     <div class="nrl-controls">
@@ -258,7 +258,7 @@
     </details>
   </section>
   <section id="signings-tracker">
-    <details class="nrl-fold" data-draw="fold-signings-tracker" open>
+    <details class="nrl-fold" open>
     <summary><h2>Signings tracker</h2></summary>
     <p class="sub">Every signing, re-signing and departure since the end of August, newest first, from Full Set. "Reported" moves come from media reports and aren't confirmed by the club yet. Each move has Story and Post buttons for Instagram graphics, and Caption for a ready-to-paste caption.</p>
     <div class="nrl-controls">
@@ -432,10 +432,7 @@
       <span>Teams</span>
     </button>
   </nav>
-  <dialog id="player-pop" class="pp" aria-labelledby="pp-title" data-draw="player-pop" data-source="player_stats">
-    <div class="pp-head"><div class="pp-head-txt" id="pp-title"></div><button type="button" class="pp-close" aria-label="Close">×</button></div>
-    <div class="pp-body"></div>
-  </dialog>
+  <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
 <script src="app.js"></script>

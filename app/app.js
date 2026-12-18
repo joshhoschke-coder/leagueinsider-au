@@ -848,21 +848,6 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   const nav = document.getElementById('nav-news'); if (nav) nav.click();
 }));
 
-/* ---------- collapsible news and signings sections (Home and News tabs) ---------- */
-(function () {
-  const KEY = 'leagueinsider-collapsed';
-  let shut = [];
-  try { shut = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-  ['home-news', 'latest-signings', 'news', 'signings-tracker'].forEach(id => {
-    dash.draw('fold-' + id, el => { const want = !shut.includes(id); if (el.open !== want) el.open = want; });
-    const el = document.querySelector('[data-draw="fold-' + id + '"]');
-    if (el) el.addEventListener('toggle', () => {
-      shut = shut.filter(x => x !== id); if (!el.open) shut.push(id);
-      try { localStorage.setItem(KEY, JSON.stringify(shut)); } catch (e) {}
-    });
-  });
-})();
-
 /* ---------- Teams tab: player pop-up with bio and 2026 per-match stats (Zero Tackle) ---------- */
 (function () {
   const dlg = document.getElementById('player-pop');
@@ -886,14 +871,16 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     ['Missed tackles', 'mt', null], ['Kick metres', 'km', 'hi_km', 'log_games'], ['Errors', 'er', null], ['Penalties', 'pe', null]
   ];
   function fact(dl, k, v) { if (!v) return; const d = mk('div', 'pp-fact'); d.append(mk('dt', null, k), mk('dd', null, v)); dl.append(d); }
-  function render() {
-    if (!cur) { if (dlg.open) dlg.close(); return; }
-    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-    const body = dlg.querySelector('.pp-body'); body.replaceChildren();
-    const head = dlg.querySelector('.pp-head-txt'); head.replaceChildren();
+  function render(box) {
+    box.replaceChildren();
+    if (!cur) return;
+    const hd = mk('div', 'pp-head'), head = mk('div', 'pp-head-txt'); head.id = 'pp-title';
+    const x = mk('button', 'pp-close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = () => close();
+    hd.append(head, x);
+    const body = mk('div', 'pp-body');
+    box.append(hd, body);
     const sq = cur.row, hex = CLUB[sq.club] || 'var(--nrl-accent)';
-    dlg.classList.toggle('is-other', !CLUB[sq.club]);
-    dlg.style.setProperty('--team', hex);
+    box.style.setProperty('--team', hex);
     const ps = rowsOf('player_stats'), st = ps && ps.find(r => r.player === sq.player);
     const tag = sq.club ? (window.nrlTeamTag ? window.nrlTeamTag(sq.club) : mk('span', null, sq.club)) : mk('span');
     const pos = (st && (st.position || st.pos_2026)) || '';
@@ -955,15 +942,14 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   }
   window.nrlPlayerPop = (row, btn) => {
     cur = { row }; opener = btn || null;
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     dash.draw('player-pop');
-    // if the dashboard hasn't drawn it yet (a closed dialog isn't shown), open it here
-    setTimeout(() => { if (cur && !dlg.open) render(); const x = dlg.querySelector('.pp-close'); if (x) x.focus(); }, 60);
+    setTimeout(() => { const x = dlg.querySelector('.pp-close'); if (x) x.focus(); }, 60);
   };
-  dash.draw('player-pop', () => render());
-  const close = () => { cur = null; dash.draw('player-pop'); };
-  dlg.querySelector('.pp-close').addEventListener('click', close);
+  dash.draw('player-pop', box => render(box));
+  function close() { if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } }
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => { cur = null; if (opener && opener.isConnected) opener.focus(); });
+  dlg.addEventListener('close', () => { cur = null; dash.draw('player-pop'); if (opener && opener.isConnected) opener.focus(); });
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.ct-pbtn, .nrl-pname'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
