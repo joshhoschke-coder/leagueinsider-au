@@ -4,7 +4,7 @@
    "file": "awards.csv",
    "format": "csv",
    "blob": "4f38c8d629b5cfcee1711c1208e53638",
-   "title": "NRL season honours 2020–2026",
+   "title": "NRL season honours 2020\u20132026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -24,7 +24,7 @@
    "file": "finals.csv",
    "format": "csv",
    "blob": "f1abbf2b2df6dc333df73fd03928ef11",
-   "title": "NRL finals results 2020–2026",
+   "title": "NRL finals results 2020\u20132026",
    "updated": {
     "at": "2026-11-23T11:20:00Z",
     "by": "Claude"
@@ -44,7 +44,7 @@
    "file": "h2h_history.csv",
    "format": "csv",
    "blob": "074fbe35237934a546a953a03202acfd",
-   "title": "NRL results 2022–2025",
+   "title": "NRL results 2022\u20132025",
    "updated": {
     "at": "2026-12-14T09:29:00Z",
     "by": "Claude"
@@ -74,7 +74,7 @@
    "file": "ladder.csv",
    "format": "csv",
    "blob": "93d70cc7b9b890035ef5d347492d42c5",
-   "title": "Final NRL ladders 2020–2026",
+   "title": "Final NRL ladders 2020\u20132026",
    "updated": {
     "at": "2026-11-23T11:20:00Z",
     "by": "Claude"
@@ -164,7 +164,7 @@
    "file": "w_awards.csv",
    "format": "csv",
    "blob": "98354bda44d52baa83b9e23bb038fc30",
-   "title": "NRLW season honours 2018–2026",
+   "title": "NRLW season honours 2018\u20132026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -184,7 +184,7 @@
    "file": "w_finals.csv",
    "format": "csv",
    "blob": "663a306373b66ad0857146da2107bfbd",
-   "title": "NRLW finals results 2018–2026",
+   "title": "NRLW finals results 2018\u20132026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -194,7 +194,7 @@
    "file": "w_ladder.csv",
    "format": "csv",
    "blob": "e46da108bea82d99241e889c5c20400e",
-   "title": "Final NRLW ladders 2018–2026",
+   "title": "Final NRLW ladders 2018\u20132026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
@@ -202,7 +202,7 @@
   }
  },
  "files": {
-  "app.js": "5eb930e5a0e93341",
+  "app.js": "ae6b38d590e515cd",
   "contracts.js": "492a0f93a97b125e",
   "ig.js": "8cbeb5d8eb13d691",
   "index.html": "fc8b803d71c40259",
@@ -211,7 +211,7 @@
   "refresh.js": "65bcdf374c313179",
   "season26.js": "ff5a8f094b98051f",
   "signings-ig.js": "496b90ae9b8c1d63",
-  "style.css": "c1ace169d4a2700c"
+  "style.css": "68a25792cdfce6cc"
  },
  "params": {
   "season": "2026",

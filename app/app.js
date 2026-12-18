@@ -923,7 +923,7 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     sec.append(mk('p', 'pp-line', gp + (gp === 1 ? ' game' : ' games') + (fin ? ' (including ' + fin + ' finals)' : '') + (st.team_2026 && st.team_2026 !== sq.club ? ' for the ' + st.team_2026 : '') + ' · ' + Math.round(num(st.mins) / gp) + ' minutes a game'));
     const wrap = mk('div', 'pp-tablewrap');
     const tb = mk('table', 'pp-table');
-    const thr = mk('tr'); ['', 'Per match', 'Season', 'Best game'].forEach((t, i) => { const th = mk('th', i ? 'n' : null, t); th.scope = 'col'; thr.append(th); });
+    const thr = mk('tr'); ['', 'Season', 'Best game'].forEach((t, i) => { const th = mk('th', i ? 'n' : null, t); th.scope = 'col'; thr.append(th); });
     const thead = mk('thead'); thead.append(thr); tb.append(thead);
     const tbody = mk('tbody');
     STATS.forEach(([lab, k, hk, base]) => {
@@ -931,13 +931,13 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
       const tot = num(st[k]); if (tot == null) return;
       const den = base ? num(st[base]) : gp; if (!den) return;
       const tr = mk('tr'); const th = mk('th', null, lab); th.scope = 'row'; tr.append(th);
-      tr.append(mk('td', 'n', one(tot / den)), mk('td', 'n', tot.toLocaleString('en-AU')));
+      tr.append(mk('td', 'n', tot.toLocaleString('en-AU')));
       const hi = hk ? num(st[hk]) : null, td = mk('td', 'n pp-hi');
       if (hi) { td.append(mk('b', null, hi.toLocaleString('en-AU')), mk('span', null, st[hk + '_vs'] || '')); } else td.textContent = hk ? '—' : '';
       tr.append(td); tbody.append(tr);
     });
     tb.append(tbody); wrap.append(tb); sec.append(wrap);
-    sec.append(mk('p', 'pp-src', 'Stats from Zero Tackle. Per-match averages and season totals include finals; best games are from the regular season. Kick metres are regular season only.'));
+    sec.append(mk('p', 'pp-src', 'Stats from Zero Tackle. Season totals include finals; best games are from the regular season. Kick metres are regular season only.'));
     body.append(sec);
   }
   window.nrlPlayerPop = (row, btn) => {

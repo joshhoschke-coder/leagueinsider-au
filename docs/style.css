@@ -980,10 +980,9 @@
 .pp-hi b { display: block; font-weight: 800; }
 .pp-hi span { display: block; font-size: 10.5px; line-height: 1.25; color: var(--nrl-muted); white-space: normal; }
 .pp-table td.pp-hi { white-space: normal; }
-.pp-table thead th:nth-child(1) { width: 34%; }
-.pp-table thead th:nth-child(2) { width: 19%; }
-.pp-table thead th:nth-child(3) { width: 19%; }
-.pp-table thead th:nth-child(4) { width: 28%; }
+.pp-table thead th:nth-child(1) { width: 42%; }
+.pp-table thead th:nth-child(2) { width: 24%; }
+.pp-table thead th:nth-child(3) { width: 34%; }
 .nrl .pp-table tbody th { white-space: normal; line-height: 1.25; }
 .pp-table thead th { white-space: normal; line-height: 1.2; vertical-align: bottom; }
 .pp-note { margin: 0; font-size: 13.5px; color: var(--nrl-muted); }
