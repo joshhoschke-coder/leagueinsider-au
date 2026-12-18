@@ -314,29 +314,29 @@
   function scorers(g, evs) {
     const out = {};
     [g.home, g.away].forEach(t => { out[t] = { tries: new Map(), goals: new Map(), fg: new Map(), bins: [] }; });
-    (evs || []).forEach(e => {
+    (evs || []).slice().sort((a, b) => a.minute - b.minute).forEach(e => {
       const o = out[e.team]; if (!o || !e.player) return;
-      const add = (m) => m.set(e.player, (m.get(e.player) || 0) + 1);
+      const add = (m) => { if (!m.has(e.player)) m.set(e.player, []); m.get(e.player).push(e.minute); };
       if (e.type === 'Try') add(o.tries);
       else if (e.type === 'Conversion' || e.type === 'Penalty goal') add(o.goals);
       else if (e.type === 'Field goal' || e.type === '2-point field goal') add(o.fg);
-      else if (e.type === 'Sin bin' || e.type === 'Send off') o.bins.push(e.player + (e.type === 'Send off' ? ' (sent off)' : ''));
+      else if (e.type === 'Sin bin' || e.type === 'Send off') o.bins.push(e.player + (e.type === 'Send off' ? ' (sent off)' : '') + ' ' + e.minute + "'");
     });
-    const list = (m) => [...m].map(([p, n]) => (n > 1 ? p + ' ' + n : p)).join(', ');
+    const list = (m) => [...m].map(([p, ms]) => p + ' ' + ms.filter(x => x === x && x != null).sort((a, b) => a - b).map(x => x + "'").join(', '));
     const lines = {};
     Object.keys(out).forEach(t => {
       const o = out[t], L = [];
       if (o.tries.size) L.push(['Tries', list(o.tries)]);
       if (o.goals.size) L.push(['Goals', list(o.goals)]);
       if (o.fg.size) L.push(['Field goal', list(o.fg)]);
-      if (o.bins.length) L.push(['Sin bin', o.bins.join(', ')]);
+      if (o.bins.length) L.push(['Sin bin', o.bins]);
       lines[t] = L;
     });
     return lines;
   }
-  function wrapLines(ctx, text, maxW) {
-    const words = String(text || '').split(/\s+/).filter(Boolean), out = []; let line = '';
-    words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
+  function wrapLines(ctx, items, maxW) {
+    const out = []; let line = '';
+    (items || []).forEach(w => { const t = line ? line + '  ·  ' + w : w; if (ctx.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
     if (line) out.push(line); return out;
   }
   async function renderGame(g, evs, kind) {
@@ -391,14 +391,19 @@
       const nameS = story ? 64 : 54;
       const scS = story ? 104 : 88;
       ctx.font = `800 ${scS}px ${fam}`; const scW = ctx.measureText(String(sc)).width;
-      fit(ctx, t.toUpperCase(), 'italic 900', nameS, 34, MAXW - 90 - scW - 40, fam);
+      fit(ctx, t.toUpperCase(), 'italic 900', nameS, 34, MAXW - 90 - scW - 40 - 90, fam);
       ctx.fillStyle = isW || draw ? FG : MUTED; ctx.fillText(t.toUpperCase(), X + 50, ry + rowH / 2 + nameS * 0.36);
       ctx.font = `800 ${scS}px ${fam}`; ctx.fillStyle = isW ? GOLD : draw ? FG : MUTED;
       ctx.fillText(String(sc), X + MAXW - 40 - scW, ry + rowH / 2 + scS * 0.36);
+      // half-time score, small, to the left of the full-time score
+      const ht = String(i ? g.away_ht : g.home_ht), hS = story ? 30 : 26;
+      ctx.font = `700 ${hS}px ${fam}`; const lw = ctx.measureText('HT').width, vw = ctx.measureText(ht).width, hx = X + MAXW - 40 - scW - 36 - Math.max(lw, vw);
+      ctx.fillStyle = MUTED; ctx.fillText('HT', hx + (Math.max(lw, vw) - lw) / 2, ry + rowH / 2 - 4);
+      ctx.fillStyle = FG; ctx.fillText(ht, hx + (Math.max(lw, vw) - vw) / 2, ry + rowH / 2 + hS + 2);
     });
     // half-time, venue, crowd
     let iy = cardTop + cardH + (story ? 58 : 50);
-    const info = ['HT ' + g.home_ht + '–' + g.away_ht, g.venue, g.attendance ? (+g.attendance).toLocaleString('en-AU') + ' fans' : ''].filter(Boolean).join('  ·  ');
+    const info = ['Half-time ' + g.home_ht + '–' + g.away_ht, g.venue, g.attendance ? (+g.attendance).toLocaleString('en-AU') + ' fans' : ''].filter(Boolean).join('  ·  ');
     fit(ctx, info, '600', story ? 32 : 28, 20, MAXW, fam); ctx.fillStyle = MUTED; ctx.fillText(info, X, iy);
     // scorers, one block per team
     const fy = story ? 1600 : H - 118;
@@ -440,7 +445,7 @@
     const head = (g.golden_point === 'yes' ? '⏱️ GOLDEN POINT' : '🏉 FULL-TIME') + ': ' + g.home + ' ' + hs + '–' + as + ' ' + g.away;
     const body = win ? `${The(win)} beat ${the(lose)} ${hi}–${lo}${g.golden_point === 'yes' ? ' in golden point' : ''} in ${g.stage} at ${g.venue}.` : `${The(g.home)} and ${the(g.away)} drew ${hs}–${as} in ${g.stage} at ${g.venue}.`;
     const sc = scorers(g, evs), lines = [head, '', body + ' Half-time: ' + g.home_ht + '–' + g.away_ht + '.'];
-    [g.home, g.away].forEach(t => { const r = sc[t] || []; if (r.length) lines.push('', t + ' – ' + r.map(([k, v]) => k + ': ' + v).join(' · ')); });
+    [g.home, g.away].forEach(t => { const r = sc[t] || []; if (r.length) lines.push('', t.toUpperCase(), ...r.map(([k, v]) => k + ': ' + v.join(' · '))); });
     lines.push('', 'Thoughts? Drop them below 👇', '', 'Follow @leagueinsider.au for NRL stats, results and previews.', '');
     lines.push(['#NRL', tagOf(g.home), tagOf(g.away), '#RugbyLeague', '#LeagueInsiderAU'].join(' '));
     return lines.join('\n');
