@@ -135,14 +135,14 @@
     y = Math.max(y, 1380);
     const author = (r.author || '').trim();
     const src = r.source || '';
-    ctx.font = `700 32px ${fam}`; ctx.fillStyle = MUTED;
-    const by = author && author !== src ? 'By ' : 'Via ';
-    ctx.fillText(by, X, y);
-    let ax = X + ctx.measureText(by).width;
-    ctx.fillStyle = FG; ctx.font = `800 32px ${fam}`;
-    const who = author && author !== src ? author : src;
-    ctx.fillText(who, ax, y); ax += ctx.measureText(who).width;
-    if (author && author !== src && src) { ctx.fillStyle = MUTED; ctx.font = `700 32px ${fam}`; ctx.fillText('  ·  ' + src, ax, y); }
+    // credit: "John Smith via CODE Sports", or "Via CODE Sports" when the writer isn't known
+    let ax = X;
+    if (author && author !== src) {
+      ctx.fillStyle = FG; ctx.font = `800 32px ${fam}`;
+      ctx.fillText(author, ax, y); ax += ctx.measureText(author).width;
+      if (src) { ctx.fillStyle = MUTED; ctx.font = `700 32px ${fam}`; ctx.fillText(' via ', ax, y); ax += ctx.measureText(' via ').width; }
+    } else if (src) { ctx.fillStyle = MUTED; ctx.font = `700 32px ${fam}`; ctx.fillText('Via ', ax, y); ax += ctx.measureText('Via ').width; }
+    if (src) { ctx.fillStyle = FG; ctx.font = `800 32px ${fam}`; ctx.fillText(src, ax, y); }
     y += 46;
 
     // club tags
