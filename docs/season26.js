@@ -383,6 +383,12 @@
     const a = link(); if (a) body.append(a);
     det.append(body);
     li.append(det);
+    // Instagram graphics for a played 2026 game (Previous years tab)
+    if (P === 'p26' && window.nrlGameTools) {
+      const foot = el('div', 'nrl-sg-foot s26-ig-foot'), panel = el('div', 'nrl-ig-panel'); panel.hidden = true;
+      window.nrlGameTools(g, evs, foot, panel);
+      li.append(foot, panel);
+    }
     return li;
   }
   dash.draw(P + '-games', ul => {

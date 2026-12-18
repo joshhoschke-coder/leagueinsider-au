@@ -307,4 +307,200 @@
     });
     mark();
   };
+
+  // ================= 2026 game results: Story / Post / Caption =================
+  const fmtGameDay = d3.timeFormat('%A %-d %B %Y');
+  // each team's scorers from the game's events: tries by player (with a count), goals, field goals, sin bins
+  function scorers(g, evs) {
+    const out = {};
+    [g.home, g.away].forEach(t => { out[t] = { tries: new Map(), goals: new Map(), fg: new Map(), bins: [] }; });
+    (evs || []).forEach(e => {
+      const o = out[e.team]; if (!o || !e.player) return;
+      const add = (m) => m.set(e.player, (m.get(e.player) || 0) + 1);
+      if (e.type === 'Try') add(o.tries);
+      else if (e.type === 'Conversion' || e.type === 'Penalty goal') add(o.goals);
+      else if (e.type === 'Field goal' || e.type === '2-point field goal') add(o.fg);
+      else if (e.type === 'Sin bin' || e.type === 'Send off') o.bins.push(e.player + (e.type === 'Send off' ? ' (sent off)' : ''));
+    });
+    const list = (m) => [...m].map(([p, n]) => (n > 1 ? p + ' ' + n : p)).join(', ');
+    const lines = {};
+    Object.keys(out).forEach(t => {
+      const o = out[t], L = [];
+      if (o.tries.size) L.push(['Tries', list(o.tries)]);
+      if (o.goals.size) L.push(['Goals', list(o.goals)]);
+      if (o.fg.size) L.push(['Field goal', list(o.fg)]);
+      if (o.bins.length) L.push(['Sin bin', o.bins.join(', ')]);
+      lines[t] = L;
+    });
+    return lines;
+  }
+  function wrapLines(ctx, text, maxW) {
+    const words = String(text || '').split(/\s+/).filter(Boolean), out = []; let line = '';
+    words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
+    if (line) out.push(line); return out;
+  }
+  async function renderGame(g, evs, kind) {
+    const S = SIZES[kind], W = S.w, H = S.h, story = kind === 'story';
+    const fam = (await loadFonts() ? '"NRL Wrap", ' : '') + family();
+    try { await document.fonts.ready; } catch (e) { /* draw with what is loaded */ }
+    const C = clubs(), X = 88, MAXW = W - X * 2;
+    const hs = +g.home_score, as = +g.away_score, draw = hs === as;
+    const win = draw ? null : hs > as ? g.home : g.away;
+    const main = C[win || g.home] || GOLD;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'); ctx.textBaseline = 'alphabetic';
+    // background
+    ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, H);
+    const bg = ctx.createRadialGradient(W, 130, 60, W, 130, 780);
+    [[0, '50'], [0.4, '3B'], [0.72, '14'], [1, '00']].forEach(([o, a]) => bg.addColorStop(o, main + a));
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const g2 = ctx.createLinearGradient(0, story ? 1380 : 1000, 0, story ? 1810 : 1330);
+    g2.addColorStop(0, 'rgba(12,54,54,0)'); g2.addColorStop(1, '#0C3636'); ctx.fillStyle = g2; ctx.fillRect(0, story ? 1380 : 1000, W, H);
+    stripes(ctx, [main]);
+    // brand row
+    const by = story ? 201 : 53;
+    logo(ctx, X, by, 0.8);
+    ctx.fillStyle = FG; ctx.font = `800 58px ${fam}`; ctx.fillText('League', X + 141, by + 67);
+    let bx = X + 141 + ctx.measureText('League').width;
+    ctx.fillStyle = GOLD; ctx.fillText('Insider', bx, by + 67); bx += ctx.measureText('Insider').width + 14;
+    ctx.font = `800 30px ${fam}`; const auW = ctx.measureText('.au').width + 24;
+    rr(ctx, bx, by + 31, auW, 44, 10); ctx.fillStyle = GREEN; ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText('.au', bx + 12, by + 64);
+    ctx.font = `600 24px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText('NRL  ·  2026 RESULTS', X + 142, by + 109);
+    // stage + date
+    const py = story ? 400 : 210;
+    const kw = pill(ctx, X, py, String(g.stage || '').toUpperCase(), 30, fam, GOLD, NAVY);
+    if (g.t) { ctx.fillStyle = MUTED; ctx.font = `600 30px ${fam}`; ctx.fillText(fmtGameDay(new Date(g.t)).toUpperCase(), X + kw + 22, py + 37); }
+    // headline
+    const h1 = g.golden_point === 'yes' ? ['GOLDEN', 'POINT'] : ['FULL', 'TIME'];
+    ctx.save(); try { ctx.letterSpacing = '-3px'; } catch (e) { /* older browsers */ }
+    let y;
+    if (story) { ctx.font = `italic 900 136px ${fam}`; ctx.fillStyle = FG; ctx.fillText(h1[0], X, 588); ctx.fillStyle = GOLD; ctx.fillText(h1[1], X, 706); y = 750; }
+    else { ctx.font = `italic 900 112px ${fam}`; ctx.fillStyle = FG; ctx.fillText(h1[0] + ' ', X, 362); const w0 = ctx.measureText(h1[0] + ' ').width; ctx.fillStyle = GOLD; ctx.fillText(h1[1], X + w0, 362); y = 392; }
+    ctx.restore();
+    ctx.fillStyle = GOLD; ctx.fillRect(X, y, 140, 8);
+    // score card: one row per team
+    const rowH = story ? 150 : 124, cardTop = y + (story ? 44 : 34), cardH = rowH * 2 + 20;
+    rr(ctx, X, cardTop, MAXW, cardH, 28); ctx.fillStyle = PANEL; ctx.fill();
+    rr(ctx, X, cardTop, MAXW, cardH, 28); ctx.lineWidth = 2; ctx.strokeStyle = LINE; ctx.stroke();
+    [[g.home, hs], [g.away, as]].forEach(([t, sc], i) => {
+      const ry = cardTop + 10 + i * rowH, isW = t === win, col = C[t] || MUTED;
+      ctx.save(); rr(ctx, X, cardTop, MAXW, cardH, 28); ctx.clip();
+      ctx.fillStyle = col; ctx.fillRect(X, ry, 18, rowH); ctx.restore();
+      if (i) { ctx.fillStyle = LINE; ctx.fillRect(X + 40, ry, MAXW - 80, 2); }
+      const nameS = story ? 64 : 54;
+      const scS = story ? 104 : 88;
+      ctx.font = `800 ${scS}px ${fam}`; const scW = ctx.measureText(String(sc)).width;
+      fit(ctx, t.toUpperCase(), 'italic 900', nameS, 34, MAXW - 90 - scW - 40, fam);
+      ctx.fillStyle = isW || draw ? FG : MUTED; ctx.fillText(t.toUpperCase(), X + 50, ry + rowH / 2 + nameS * 0.36);
+      ctx.font = `800 ${scS}px ${fam}`; ctx.fillStyle = isW ? GOLD : draw ? FG : MUTED;
+      ctx.fillText(String(sc), X + MAXW - 40 - scW, ry + rowH / 2 + scS * 0.36);
+    });
+    // half-time, venue, crowd
+    let iy = cardTop + cardH + (story ? 58 : 50);
+    const info = ['HT ' + g.home_ht + '–' + g.away_ht, g.venue, g.attendance ? (+g.attendance).toLocaleString('en-AU') + ' fans' : ''].filter(Boolean).join('  ·  ');
+    fit(ctx, info, '600', story ? 32 : 28, 20, MAXW, fam); ctx.fillStyle = MUTED; ctx.fillText(info, X, iy);
+    // scorers, one block per team
+    const fy = story ? 1600 : H - 118;
+    const sc = scorers(g, evs);
+    let sy = iy + (story ? 66 : 50);
+    let size = story ? 34 : 29;
+    const layout = (sz) => {
+      ctx.font = `600 ${sz}px ${fam}`;
+      return [g.home, g.away].map(t => ({ t, rows: (sc[t] || []).map(([k, v]) => [k, wrapLines(ctx, v, MAXW - 40 - 190 * sz / 34)]) }));
+    };
+    const heightOf = (L, sz) => L.reduce((a, b) => a + sz * 1.6 + b.rows.reduce((x, r) => x + r[1].length * sz * 1.3, 0) + (b.rows.length ? 0 : sz * 1.3) + sz * 0.9, 0);
+    let L = layout(size);
+    while (size > 20 && heightOf(L, size) > fy - 40 - sy) { size -= 2; L = layout(size); }
+    L.forEach(b => {
+      if (sy > fy - 50) return;
+      ctx.beginPath(); ctx.arc(X + 13, sy - size * 0.36, 12, 0, Math.PI * 2); ctx.fillStyle = C[b.t] || MUTED; ctx.fill();
+      ctx.font = `800 ${size}px ${fam}`; ctx.fillStyle = FG; ctx.fillText(b.t, X + 40, sy);
+      sy += size * 1.45;
+      if (!b.rows.length) { ctx.font = `600 ${size}px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText('No points scored', X + 40, sy); sy += size * 1.3; }
+      b.rows.forEach(([k, lines]) => {
+        ctx.font = `700 ${size}px ${fam}`; ctx.fillStyle = k === 'Sin bin' ? '#E5484D' : GOLD; ctx.fillText(k, X + 40, sy);
+        ctx.font = `600 ${size}px ${fam}`; ctx.fillStyle = '#DCE4EE';
+        lines.forEach((ln, i) => { if (sy + i * size * 1.3 < fy - 30) ctx.fillText(ln, X + 40 + 190 * size / 34, sy + i * size * 1.3); });
+        sy += lines.length * size * 1.3;
+      });
+      sy += size * 0.9;
+    });
+    // footer
+    ctx.fillStyle = LINE; ctx.fillRect(X, fy, MAXW, 2);
+    ctx.font = `600 29px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText('2026 NRL results', X, fy + 52);
+    ctx.font = `800 29px ${fam}`; ctx.fillStyle = GOLD;
+    const hd = '@leagueinsider.au'; ctx.fillText(hd, X + MAXW - ctx.measureText(hd).width, fy + 52);
+    return cv;
+  }
+  function gameCaption(g, evs) {
+    const hs = +g.home_score, as = +g.away_score, win = hs === as ? null : hs > as ? g.home : g.away;
+    const lose = win === g.home ? g.away : g.home;
+    const hi = Math.max(hs, as), lo = Math.min(hs, as);
+    const head = (g.golden_point === 'yes' ? '⏱️ GOLDEN POINT' : '🏉 FULL-TIME') + ': ' + g.home + ' ' + hs + '–' + as + ' ' + g.away;
+    const body = win ? `${The(win)} beat ${the(lose)} ${hi}–${lo}${g.golden_point === 'yes' ? ' in golden point' : ''} in ${g.stage} at ${g.venue}.` : `${The(g.home)} and ${the(g.away)} drew ${hs}–${as} in ${g.stage} at ${g.venue}.`;
+    const sc = scorers(g, evs), lines = [head, '', body + ' Half-time: ' + g.home_ht + '–' + g.away_ht + '.'];
+    [g.home, g.away].forEach(t => { const r = sc[t] || []; if (r.length) lines.push('', t + ' – ' + r.map(([k, v]) => k + ': ' + v).join(' · ')); });
+    lines.push('', 'Thoughts? Drop them below 👇', '', 'Follow @leagueinsider.au for NRL stats, results and previews.', '');
+    lines.push(['#NRL', tagOf(g.home), tagOf(g.away), '#RugbyLeague', '#LeagueInsiderAU'].join(' '));
+    return lines.join('\n');
+  }
+  // Story / Post / Caption buttons for a game, opening in `panel`
+  window.nrlGameTools = function (g, evs, foot, panel) {
+    let open = '', seq = 0;
+    const btns = {}, label = g.home + ' v ' + g.away;
+    const mark = () => Object.keys(btns).forEach(k => btns[k].setAttribute('aria-pressed', String(k === open)));
+    const close = () => { open = ''; seq++; panel.replaceChildren(); panel.hidden = true; mark(); };
+    const showG = async (kind, current) => {
+      const note = mk('p', 'nrl-ig-note', 'Making the graphic…'); panel.replaceChildren(note);
+      let cv; try { cv = await renderGame(g, evs, kind); } catch (e) { note.textContent = 'Could not make the graphic.'; return; }
+      if (!current()) return;
+      const img = mk('img', 'nrl-ig-img' + (kind === 'post' ? ' is-post' : '')); img.src = cv.toDataURL('image/png');
+      img.alt = 'Instagram ' + kind + ' graphic: ' + g.home + ' ' + g.home_score + ', ' + g.away + ' ' + g.away_score;
+      const row = mk('div', 'nrl-ig-actions');
+      const save = mk('button', 'nrl-ig-save', 'Save image'); save.type = 'button';
+      const shut = mk('button', 'nrl-ig-close', 'Close'); shut.type = 'button';
+      row.append(save, shut); note.textContent = SIZES[kind].note;
+      panel.replaceChildren(img, row, note); shut.addEventListener('click', close);
+      let dl = null; try { dl = await claude.use('downloads'); } catch (e) { dl = null; }
+      if (!dl) { save.hidden = true; note.textContent = SIZES[kind].note + ' Press and hold (or right-click) the image to save it.'; return; }
+      save.addEventListener('click', () => {
+        save.disabled = true;
+        cv.toBlob(async (blob) => {
+          const name = 'league-insider-2026-' + String(g.stage || '').replace(/\W+/g, '-').toLowerCase() + '-' + (g.home + '-v-' + g.away).replace(/\W+/g, '-').toLowerCase() + '-' + kind + '.png';
+          try { await dl.save({ filename: name, data: blob }); note.textContent = 'Saved ' + name + '.'; }
+          catch (e) { note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Could not save the image here: press and hold (or right-click) it to save.'; }
+          save.disabled = false;
+        }, 'image/png');
+      });
+    };
+    const showC = () => {
+      const ta = mk('textarea', 'nrl-ig-cap'); ta.readOnly = true; ta.rows = 12; ta.value = gameCaption(g, evs);
+      ta.setAttribute('aria-label', 'Instagram caption for ' + label);
+      const row = mk('div', 'nrl-ig-actions');
+      const copy = mk('button', 'nrl-ig-save', 'Copy caption'); copy.type = 'button';
+      const shut = mk('button', 'nrl-ig-close', 'Close'); shut.type = 'button';
+      row.append(copy, shut);
+      const note = mk('p', 'nrl-ig-note', 'Ready to paste into Instagram · 5 hashtags.');
+      panel.replaceChildren(ta, row, note); shut.addEventListener('click', close);
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(ta.value); note.textContent = 'Copied.'; }
+        catch (e) { ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } note.textContent = ok ? 'Copied.' : 'Select the text above and copy it.'; }
+      });
+    };
+    ['story', 'post', 'caption'].forEach(kind => {
+      const b = mk('button', 'nrl-ig-btn'); b.type = 'button';
+      b.setAttribute('aria-label', (kind === 'caption' ? 'Instagram caption for ' : 'Instagram ' + kind + ' graphic for ') + label);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = ICONS[kind];
+      b.append(svg, mk('span', null, LABELS[kind]));
+      b.addEventListener('click', () => {
+        if (open === kind) { close(); return; }
+        open = kind; const my = ++seq; mark(); panel.hidden = false;
+        if (kind === 'caption') showC(); else showG(kind, () => my === seq);
+      });
+      btns[kind] = b; foot.append(b);
+    });
+    mark();
+  };
 })();

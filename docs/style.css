@@ -1012,3 +1012,7 @@
   .nrl .ct-list th.ct-pos, .nrl .ct-list td.ct-pos { font-size: 12px; padding-right: 6px; }
   #squad-list .nrl-controls .dash-select { flex: 1 1 100%; }
 }
+
+/* Story / Post / Caption buttons under each 2026 game */
+.s26-ig-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 10px 14px 12px; border-top: 1px solid var(--nrl-line); }
+.s26-game > .nrl-ig-panel { padding: 0 14px 14px; }
