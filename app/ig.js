@@ -135,13 +135,21 @@
     const author = (r.author || '').trim();
     const src = r.source || '';
     // credit: "John Smith via CODE Sports", or "Via CODE Sports" when the writer isn't known
-    let ax = X;
-    if (author && author !== src) {
-      ctx.fillStyle = FG; ctx.font = `800 32px ${fam}`;
-      ctx.fillText(author, ax, y); ax += ctx.measureText(author).width;
-      if (src) { ctx.fillStyle = MUTED; ctx.font = `700 32px ${fam}`; ctx.fillText(' via ', ax, y); ax += ctx.measureText(' via ').width; }
-    } else if (src) { ctx.fillStyle = MUTED; ctx.font = `700 32px ${fam}`; ctx.fillText('Via ', ax, y); ax += ctx.measureText('Via ').width; }
-    if (src) { ctx.fillStyle = FG; ctx.font = `800 32px ${fam}`; ctx.fillText(src, ax, y); }
+    // shrink to fit one line (down to 26px); if still too long, put "via …" on a second line
+    const parts = [];
+    if (author && author !== src) { parts.push([author, FG, 800]); if (src) parts.push([' via ', MUTED, 700], [src, FG, 800]); }
+    else if (src) parts.push(['Via ', MUTED, 700], [src, FG, 800]);
+    const widthAt = (z, list) => list.reduce((w, [t, , wt]) => { ctx.font = `${wt} ${z}px ${fam}`; return w + ctx.measureText(t).width; }, 0);
+    const draw = (list, z, yy) => { let ax = X; list.forEach(([t, c, wt]) => { ctx.font = `${wt} ${z}px ${fam}`; ctx.fillStyle = c; ctx.fillText(t, ax, yy); ax += ctx.measureText(t).width; }); };
+    let bz = 32; while (bz > 26 && widthAt(bz, parts) > MAXW) bz -= 1;
+    if (widthAt(bz, parts) <= MAXW || parts.length < 3) {
+      while (bz > 18 && widthAt(bz, parts) > MAXW) bz -= 1;
+      draw(parts, bz, y);
+    } else {
+      const l1 = [parts[0]], l2 = [['Via ', MUTED, 700], parts[2]];
+      bz = 32; while (bz > 18 && Math.max(widthAt(bz, l1), widthAt(bz, l2)) > MAXW) bz -= 1;
+      draw(l1, bz, y); y += Math.round(bz * 1.3); draw(l2, bz, y);
+    }
     y += 46;
 
     // club tags
