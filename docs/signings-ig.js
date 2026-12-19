@@ -340,6 +340,39 @@
     (items || []).forEach(w => { const t = line ? line + '  ·  ' + w : w; if (ctx.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
     if (line) out.push(line); return out;
   }
+  // one row per scoring play (a conversion joins its try), plus sin bins and a half-time marker
+  function timelineRows(g, evs) {
+    const ORD = { 'Try': 0, 'Conversion': 1, 'Penalty goal': 1, 'Field goal': 1, '2-point field goal': 1, 'Sin bin': 2, 'Send off': 2 };
+    const list = (evs || []).filter(e => e.team === g.home || e.team === g.away).filter(e => e.type in ORD)
+      .slice().sort((a, b) => a.minute - b.minute || ORD[a.type] - ORD[b.type]);
+    const rows = [];
+    list.forEach(e => {
+      if (e.type === 'Conversion') {
+        const t = [...rows].reverse().find(r => r.team === e.team && r.kind === 'TRY' && e.minute - r.min <= 6);
+        if (t) { t.kind = 'TRY+C'; t.pts = 6; return; }
+        rows.push({ min: e.minute, team: e.team, kind: 'CONV', player: e.player, pts: 2 }); return;
+      }
+      const k = { 'Try': ['TRY', 4], 'Penalty goal': ['PEN', 2], 'Field goal': ['FG', 1], '2-point field goal': ['2PT FG', 2], 'Sin bin': ['BIN', 0], 'Send off': ['OFF', 0] }[e.type];
+      rows.push({ min: e.minute, team: e.team, kind: k[0], player: e.player, pts: k[1] });
+    });
+    let h = 0, a = 0, ht = false; const out = [];
+    rows.forEach(r => {
+      if (!ht && r.min > 40) { out.push({ ht: true, score: g.home_ht + '–' + g.away_ht }); ht = true; }
+      if (r.pts) { if (r.team === g.home) h += r.pts; else a += r.pts; r.score = h + '–' + a; }
+      out.push(r);
+    });
+    if (!ht && out.length) out.push({ ht: true, score: g.home_ht + '–' + g.away_ht });
+    return out;
+  }
+  // full name if it fits, else "M. Surname", else shrink
+  function shortName(ctx, name, weight, size, maxW, fam) {
+    ctx.font = `${weight} ${size}px ${fam}`;
+    const n = String(name || '');
+    if (ctx.measureText(n).width <= maxW) return n;
+    const p = n.split(/\s+/), s = p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n;
+    let z = size; while (z > 16 && ctx.measureText(s).width > maxW) { z -= 1; ctx.font = `${weight} ${z}px ${fam}`; }
+    return s;
+  }
   async function renderGame(g, evs, kind) {
     const S = SIZES[kind], W = S.w, H = S.h, story = kind === 'story';
     const fam = (await loadFonts() ? '"NRL Wrap", ' : '') + family();
@@ -376,12 +409,12 @@
     const h1 = g.golden_point === 'yes' ? ['GOLDEN', 'POINT'] : ['FULL', 'TIME'];
     ctx.save(); try { ctx.letterSpacing = '-3px'; } catch (e) { /* older browsers */ }
     let y;
-    if (story) { ctx.font = `italic 900 136px ${fam}`; ctx.fillStyle = FG; ctx.fillText(h1[0], X, 588); ctx.fillStyle = GOLD; ctx.fillText(h1[1], X, 706); y = 750; }
-    else { ctx.font = `italic 900 112px ${fam}`; ctx.fillStyle = FG; ctx.fillText(h1[0] + ' ', X, 362); const w0 = ctx.measureText(h1[0] + ' ').width; ctx.fillStyle = GOLD; ctx.fillText(h1[1], X + w0, 362); y = 392; }
+    { const hs2 = story ? 128 : 112, hy = story ? 580 : 362;
+      ctx.font = `italic 900 ${hs2}px ${fam}`; ctx.fillStyle = FG; ctx.fillText(h1[0] + ' ', X, hy); const w0 = ctx.measureText(h1[0] + ' ').width; ctx.fillStyle = GOLD; ctx.fillText(h1[1], X + w0, hy); y = hy + 30; }
     ctx.restore();
     ctx.fillStyle = GOLD; ctx.fillRect(X, y, 140, 8);
     // score card: one row per team
-    const rowH = story ? 150 : 124, cardTop = y + (story ? 44 : 34), cardH = rowH * 2 + 20;
+    const rowH = story ? 132 : 104, cardTop = y + (story ? 44 : 34), cardH = rowH * 2 + 20;
     rr(ctx, X, cardTop, MAXW, cardH, 28); ctx.fillStyle = PANEL; ctx.fill();
     rr(ctx, X, cardTop, MAXW, cardH, 28); ctx.lineWidth = 2; ctx.strokeStyle = LINE; ctx.stroke();
     [[g.home, hs], [g.away, as]].forEach(([t, sc], i) => {
@@ -406,31 +439,49 @@
     let iy = cardTop + cardH + (story ? 58 : 50);
     const info = ['Half-time ' + g.home_ht + '–' + g.away_ht, g.venue, g.attendance ? (+g.attendance).toLocaleString('en-AU') + ' fans' : ''].filter(Boolean).join('  ·  ');
     fit(ctx, info, '600', story ? 32 : 28, 20, MAXW, fam); ctx.fillStyle = MUTED; ctx.fillText(info, X, iy);
-    // scorers, one block per team
+    // scoring timeline: a vertical spine, home events on the left, away on the right
     const fy = story ? 1600 : H - 118;
-    const sc = scorers(g, evs);
-    let sy = iy + (story ? 66 : 50);
-    let size = story ? 34 : 29;
-    const layout = (sz) => {
-      ctx.font = `600 ${sz}px ${fam}`;
-      return [g.home, g.away].map(t => ({ t, rows: (sc[t] || []).map(([k, v]) => [k, wrapLines(ctx, v, MAXW - 40 - 190 * sz / 34)]) }));
-    };
-    const heightOf = (L, sz) => L.reduce((a, b) => a + sz * 1.6 + b.rows.reduce((x, r) => x + r[1].length * sz * 1.3, 0) + (b.rows.length ? 0 : sz * 1.3) + sz * 0.9, 0);
-    let L = layout(size);
-    while (size > 20 && heightOf(L, size) > fy - 40 - sy) { size -= 2; L = layout(size); }
-    L.forEach(b => {
-      if (sy > fy - 50) return;
-      ctx.beginPath(); ctx.arc(X + 13, sy - size * 0.36, 12, 0, Math.PI * 2); ctx.fillStyle = C[b.t] || MUTED; ctx.fill();
-      ctx.font = `800 ${size}px ${fam}`; ctx.fillStyle = FG; ctx.fillText(b.t, X + 40, sy);
-      sy += size * 1.45;
-      if (!b.rows.length) { ctx.font = `600 ${size}px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText('No points scored', X + 40, sy); sy += size * 1.3; }
-      b.rows.forEach(([k, lines]) => {
-        ctx.font = `700 ${size}px ${fam}`; ctx.fillStyle = k === 'Sin bin' ? '#E5484D' : GOLD; ctx.fillText(k, X + 40, sy);
-        ctx.font = `600 ${size}px ${fam}`; ctx.fillStyle = '#DCE4EE';
-        lines.forEach((ln, i) => { if (sy + i * size * 1.3 < fy - 30) ctx.fillText(ln, X + 40 + 190 * size / 34, sy + i * size * 1.3); });
-        sy += lines.length * size * 1.3;
-      });
-      sy += size * 0.9;
+    const rows = timelineRows(g, evs);
+    const top = iy + (story ? 52 : 40), bottom = fy - 28;
+    const units = rows.length + 1 + (rows.some(r => r.ht) ? 0 : 0);
+    const rh = Math.max(26, Math.min(story ? 64 : 56, (bottom - top) / Math.max(units, 1)));
+    const fs = Math.round(Math.min(30, rh * 0.52)), CX = W / 2, half = MAXW / 2 - rh * 0.95;
+    // team heads
+    ctx.font = `800 ${fs}px ${fam}`;
+    const hy0 = top + rh * 0.55;
+    ctx.fillStyle = FG; ctx.textAlign = 'right'; ctx.fillText(g.home.toUpperCase(), CX - rh * 0.95, hy0);
+    ctx.textAlign = 'left'; ctx.fillText(g.away.toUpperCase(), CX + rh * 0.95, hy0);
+    ctx.fillStyle = C[g.home] || MUTED; ctx.fillRect(CX - rh * 0.95 - ctx.measureText(g.home.toUpperCase()).width, hy0 + 8, 60, 5);
+    ctx.fillStyle = C[g.away] || MUTED; ctx.fillRect(CX + rh * 0.95, hy0 + 8, 60, 5);
+    const y0 = top + rh, yN = y0 + rows.length * rh;
+    // spine
+    ctx.fillStyle = LINE; ctx.fillRect(CX - 2, y0 - rh * 0.15, 4, yN - y0 + rh * 0.1);
+    const PILL = { TRY: GOLD, 'TRY+C': GOLD, CONV: '#DCE4EE', PEN: '#DCE4EE', FG: '#DCE4EE', '2PT FG': '#DCE4EE', BIN: '#E5484D', OFF: '#E5484D' };
+    rows.forEach((r, i) => {
+      const cy = y0 + i * rh + rh / 2;
+      if (r.ht) {
+        ctx.font = `800 ${Math.round(fs * 0.8)}px ${fam}`; const t = 'HALF-TIME  ' + r.score, tw = ctx.measureText(t).width + 36;
+        rr(ctx, CX - tw / 2, cy - fs * 0.62, tw, fs * 1.24, fs * 0.62); ctx.fillStyle = NAVY; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = GOLD; ctx.stroke();
+        ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.fillText(t, CX, cy + fs * 0.28); ctx.textAlign = 'left';
+        return;
+      }
+      const home = r.team === g.home, col = C[r.team] || MUTED, br = rh * 0.42;
+      // minute bubble on the spine
+      ctx.beginPath(); ctx.arc(CX, cy, br, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = NAVY; ctx.stroke();
+      ctx.font = `800 ${Math.round(br * 0.78)}px ${fam}`; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(r.min + "'", CX, cy + br * 0.28);
+      // type tag then player, on the scoring side
+      const dir = home ? -1 : 1, start = CX + dir * (br + 16);
+      ctx.font = `800 ${Math.round(fs * 0.72)}px ${fam}`; const tag = r.kind, tw = ctx.measureText(tag).width + 18;
+      const tx = home ? start - tw : start;
+      rr(ctx, tx, cy - fs * 0.5, tw, fs, 8); ctx.fillStyle = PILL[tag] || '#DCE4EE'; ctx.fill();
+      ctx.fillStyle = NAVY; ctx.textAlign = 'center'; ctx.fillText(tag, tx + tw / 2, cy + fs * 0.25);
+      const nameW = half - tw - 12 - 110 * fs / 30;
+      const nm = shortName(ctx, r.player, `600`, fs, nameW, fam);
+      ctx.fillStyle = FG; ctx.textAlign = home ? 'right' : 'left';
+      const nx = home ? tx - 12 : tx + tw + 12; ctx.fillText(nm, nx, cy + fs * 0.35);
+      // running score at the outer edge
+      if (r.score) { ctx.font = `700 ${Math.round(fs * 0.8)}px ${fam}`; ctx.fillStyle = MUTED; ctx.textAlign = home ? 'left' : 'right'; ctx.fillText(r.score, home ? X : X + MAXW, cy + fs * 0.3); }
+      ctx.textAlign = 'left';
     });
     // footer
     ctx.fillStyle = LINE; ctx.fillRect(X, fy, MAXW, 2);
