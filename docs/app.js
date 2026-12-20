@@ -837,15 +837,10 @@ document.querySelectorAll('.nrl-lg').forEach(b => b.addEventListener('click', ()
   window.nrlUI.league = b.dataset.league; window.nrlNews.team = ''; window.nrlNews.limit = 10;
   nrlShow(true); ['news-league', 'news-team', 'news-count', 'news-list'].forEach(n => dash.draw(n)); nrlNewsMore();
 }));
+// always open on the Home tab, whatever tab was open last time or is in the link
 (function () {
-  const h = (location.hash || '').slice(1);
-  const known = ['home', 'current', 'season26', 'ladder27', 'squads', 'previous', 'news-pane', 'teams', 'market', 'teamnews', 'w-current', 'w-squads', 'w-previous'];
-  if (known.includes(h)) {
-    window.nrlUI.league = 'nrl';
-    const s = h.replace(/^w-/, '');
-    window.nrlUI.section = s === 'squads' ? 'teams' : (s === 'market' || s === 'teamnews') ? 'news-pane' : s;
-  }
-  nrlShow(false);
+  window.nrlUI.league = 'nrl'; window.nrlUI.section = 'home';
+  nrlShow(!!(location.hash || '').slice(1));
 })();
 window.addEventListener('beforeprint', () => { document.querySelectorAll('.nrl-pane').forEach(p => { p.hidden = false; }); });
 window.addEventListener('afterprint', () => nrlShow(false));
