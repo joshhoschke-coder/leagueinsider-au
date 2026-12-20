@@ -35,21 +35,23 @@
     <div class="nrl-cd-match"><b data-draw="next-match" data-source="draw_2027">—</b> · <span data-draw="next-venue" data-source="draw_2027">—</span></div>
     <p class="sub">Sydney time. Where a kick-off time isn't announced yet, the clock counts to the start of that day.</p>
   </section>
-  <section id="home-news" class="nrl-newsbox">
+  <section id="home-myteam" class="nrl-newsbox">
     <details class="nrl-fold" open>
-    <summary><h2>Latest news</h2></summary>
-    <p class="sub">The three newest NRL stories. Tap a headline for a quick summary and a link to the full story.</p>
-    <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
-    <button type="button" class="nrl-more" id="home-news-all">See all news</button>
-    </details>
-  </section>
-
-  <section id="latest-signings">
-    <details class="nrl-fold" open>
-    <summary><h2>Latest signings</h2></summary>
-    <p class="sub">The three newest moves. "Reported" moves aren't confirmed by the club yet.</p>
-    <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
-    <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+    <summary><h2>My team</h2></summary>
+    <div class="nrl-mt-pick"><label for="mt-pick">Your team</label><select id="mt-pick" class="dash-select" data-draw="mt-pick" data-source="squads"></select></div>
+    <p class="sub" data-draw="mt-sub"></p>
+    <div class="nrl-mt-grid">
+    <div id="home-news">
+      <h3 class="nrl-mt-h"><span data-draw="mt-news-h"></span></h3>
+      <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
+      <button type="button" class="nrl-more" id="home-news-all">See all news</button>
+    </div>
+    <div id="latest-signings">
+      <h3 class="nrl-mt-h"><span data-draw="mt-moves-h"></span></h3>
+      <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
+      <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+    </div>
+    </div>
     </details>
   </section>
   <section id="team-lists">

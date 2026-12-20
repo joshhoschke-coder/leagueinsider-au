@@ -296,6 +296,9 @@ window.nrlSquadClub = squadClub;
 const FAV_KEY = 'leagueinsider-my-team';
 function favTeam() { try { return localStorage.getItem(FAV_KEY) || ''; } catch (e) { return ''; } }
 window.nrlFavTeam = favTeam;
+// home page "My team": news and signings for the chosen club (the latest across the NRL until one is picked)
+function nrlMyTeamRedraw() { ['mt-pick', 'mt-sub', 'mt-news-h', 'mt-moves-h', 'home-news', 'latest-moves'].forEach(n => dash.draw(n)); }
+window.nrlMyTeamRedraw = nrlMyTeamRedraw;
 function setFavTeam(c) { try { if (c) localStorage.setItem(FAV_KEY, c); else localStorage.removeItem(FAV_KEY); } catch (e) { /* storage blocked: choice lasts this visit only */ } }
 function favButtons() {
   const c = squadClub(), mine = !!c && c === favTeam();
@@ -309,8 +312,23 @@ dash.onData(() => favButtons());
 document.querySelectorAll('#team-fav').forEach(b => b.addEventListener('click', () => {
   const c = squadClub(); if (!c) return;
   setFavTeam(c === favTeam() ? '' : c);
-  favButtons(); dash.draw('team-list'); dash.draw('lad27-rows');
+  favButtons(); dash.draw('team-list'); dash.draw('lad27-rows'); nrlMyTeamRedraw();
 }));
+dash.draw('mt-pick', sel => {
+  const rows = squadRows();
+  const clubs = rows ? [...new Set(rows.map(r => r.club))].sort() : Object.keys(CLUB).sort();
+  const fav = favTeam();
+  if (fav && !clubs.includes(fav)) clubs.push(fav);
+  sel.replaceChildren(new Option('Pick your team…', ''), ...clubs.map(c => new Option(c, c)));
+  sel.value = fav;
+  sel.onchange = () => { setFavTeam(sel.value); favButtons(); dash.draw('team-list'); dash.draw('lad27-rows'); nrlMyTeamRedraw(); };
+});
+dash.draw('mt-sub', el => {
+  const c = favTeam();
+  el.textContent = c ? 'The latest news and moves for the ' + c + '. Change your team any time.' : "Pick your team to see its news and signings here. Until then, here's the latest across the NRL.";
+});
+dash.draw('mt-news-h', el => { const c = favTeam(); el.textContent = c ? c + ' news' : 'Latest NRL news'; });
+dash.draw('mt-moves-h', el => { const c = favTeam(); el.textContent = c ? c + ' signings' : 'Latest signings'; });
 dash.draw('squad-club', sel => {
   const rows = squadRows();
   const clubs = rows ? [...new Set(rows.map(r => r.club))].sort() : [];
@@ -810,9 +828,11 @@ dash.draw('home-news', ul => {
   ul.replaceChildren();
   const d = dash.data('news');
   if (d.status !== 'ok') { ul.append(mk('li', 'nrl-story', d.status === 'error' ? 'Could not load the news.' : '—')); return; }
+  const fav = favTeam();
   const rows = d.data.filter(r => (r.league || 'NRL') === 'NRL')
+    .filter(r => !fav || (r.teams || '').split(';').map(s => s.trim()).includes(fav))
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id)).slice(0, 3);
-  if (!rows.length) { ul.append(mk('li', 'nrl-story', 'No recent stories yet.')); return; }
+  if (!rows.length) { ul.append(mk('li', 'nrl-story', fav ? 'No recent stories about the ' + fav + ' yet.' : 'No recent stories yet.')); return; }
   rows.forEach(r => {
     const li = mk('li', 'nrl-story');
     const meta = mk('div', 'nrl-story-meta');
@@ -846,6 +866,9 @@ dash.draw('home-news', ul => {
   });
 });
 document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('click', () => {
+  // open the News tab filtered to my team, if one is picked
+  window.nrlNews.team = favTeam(); window.nrlNews.limit = 10;
+  ['news-team', 'news-list', 'news-count'].forEach(n => dash.draw(n)); nrlNewsMore();
   const nav = document.getElementById('nav-news'); if (nav) nav.click();
 }));
 

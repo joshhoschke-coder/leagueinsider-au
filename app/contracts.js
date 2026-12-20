@@ -252,7 +252,10 @@
     ul.replaceChildren();
     const d = dash.data('signings');
     if (d.status !== 'ok') { ul.append(mk('li', 'nrl-move', d.status === 'error' ? 'Could not load the signings.' : '—')); return; }
-    const rows = d.data.map((r, i) => ({ r, i })).sort((a, b) => b.r.date.localeCompare(a.r.date) || a.i - b.i).slice(0, 3).map(x => x.r);
+    const fav = window.nrlFavTeam ? window.nrlFavTeam() : '';
+    const rows = d.data.map((r, i) => ({ r, i })).filter(x => !fav || x.r.to_club === fav || x.r.from_club === fav)
+      .sort((a, b) => b.r.date.localeCompare(a.r.date) || a.i - b.i).slice(0, 3).map(x => x.r);
+    if (!rows.length) { ul.append(mk('li', 'nrl-move', fav ? 'No signings or re-signings for the ' + fav + ' yet.' : 'No signings yet.')); return; }
     rows.forEach(r => {
       // the same move card as the signings tracker on the News tab
       if (window.nrlMoveItem) { ul.append(window.nrlMoveItem(r)); return; }

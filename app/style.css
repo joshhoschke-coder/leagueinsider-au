@@ -602,11 +602,12 @@
   .nrl-nav[aria-selected="true"]:hover { color: var(--nrl-accent); background-color: var(--nrl-accent-soft); }
   .nrl-pane { order: 2; }
 
-  /* Home: countdown with latest signings under it on the left, news beside them on the right */
+  /* Home: countdown, then My team across the page with news and signings side by side */
   #home:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 24px; align-items: start; }
-  #home > #next-game { grid-column: 1; grid-row: 1; }
-  #home > #latest-signings { grid-column: 1; grid-row: 2; }
-  #home > #home-news { grid-column: 2; grid-row: 1 / span 2; }
+  #home > #next-game { grid-column: 1 / span 2; grid-row: 1; }
+  #home > #home-myteam { grid-column: 1 / span 2; grid-row: 2; }
+  #home-myteam .nrl-mt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  #home-myteam .nrl-mt-grid > #latest-signings { margin-top: 0; }
   .nrl-next { padding: 24px; border-radius: 18px; gap: 14px; }
   .nrl-clock { max-width: none; gap: 8px; }
   .nrl-clock .unit-box { padding: 12px 4px; border-radius: 12px; }
@@ -1016,3 +1017,10 @@
 /* Story / Post / Caption buttons under each 2026 game */
 .s26-ig-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 10px 14px 12px; border-top: 1px solid var(--nrl-line); }
 .s26-game > .nrl-ig-panel { padding: 0 14px 14px; }
+
+/* Home: My team picker and its two lists */
+.nrl-mt-pick { display: flex; align-items: center; gap: 10px; margin: 2px 0 6px; }
+.nrl-mt-pick label { font-weight: 700; color: var(--nrl-muted); font-size: 14px; }
+.nrl-mt-pick .dash-select { min-height: 44px; }
+.nrl-mt-h { margin: 16px 0 8px; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nrl-accent); }
+#home-myteam #latest-signings { margin-top: 10px; }
