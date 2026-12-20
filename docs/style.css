@@ -679,7 +679,7 @@
 @media (min-width: 1024px) {
   #teams:not([hidden]) { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; }
   #teams > * { grid-column: 2; }
-  #teams > #team-picker { grid-column: 1; grid-row: 1 / span 9; position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; padding: 16px; }
+  #teams > #team-picker { grid-column: 1; grid-row: 1 / span 14; position: sticky; top: 92px; max-height: calc(100vh - 112px); overflow-y: auto; padding: 16px; }
   #team-picker .nrl-teamgrid { grid-template-columns: 1fr; gap: 6px; }
   #team-picker .nrl-team { min-height: 40px; padding: 8px 12px; font-size: 13.5px; }
   .nrl-team-banner { scroll-margin-top: 92px; min-height: 96px; padding: 20px 32px 20px 36px; }
@@ -1038,3 +1038,17 @@
 
 @media (max-width: 1023px) { .nrl { background-attachment: scroll; background-size: var(--nrl-stripes-w, 297px) var(--nrl-stripes-h, 440px), 520px auto, 100% 900px, 100% 100%; background-position: top right, right -90px top 380px, top right, bottom; } }
 @media (max-width: 700px) { .nrl { --nrl-stripes-w: 162px; --nrl-stripes-h: 240px; } }
+
+/* Teams: head coach card under the club banner */
+.nrl-coach { --team: var(--nrl-accent); display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border: 1px solid var(--nrl-line); border-left: 6px solid var(--team); border-radius: 16px; background: var(--nrl-panel); }
+.nrl-coach.is-empty { display: none; }
+.nrl-coach-head { display: flex; flex-direction: column; gap: 2px; }
+.nrl-coach-lbl { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nrl-muted); }
+.nrl-coach-name { font-size: 22px; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1.1; }
+.nrl-coach-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nrl-coach-stat { display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; border-radius: 12px; background: var(--nrl-panel-2); }
+.nrl-coach-stat .lbl { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nrl-accent); }
+.nrl-coach-stat .big { font-size: 17px; font-weight: 800; }
+.nrl-coach-stat .note { font-size: 12.5px; color: var(--nrl-muted); }
+.nrl-coach-note { margin: 0; font-size: 13px; color: var(--nrl-muted); }
+@media (max-width: 480px) { .nrl-coach-stats { grid-template-columns: 1fr; } }

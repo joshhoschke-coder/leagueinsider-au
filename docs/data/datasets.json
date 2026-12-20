@@ -199,19 +199,29 @@
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
    }
+  },
+  "coaches": {
+   "file": "coaches.csv",
+   "format": "csv",
+   "blob": "9deda77808d5bf954aaba81fe86b29e0",
+   "title": "NRL head coaches and contracts",
+   "updated": {
+    "at": "2026-12-20T10:11:17Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
-  "app.js": "a1d77f841da0af1f",
+  "app.js": "5f775336a9b219a7",
   "contracts.js": "29f094b09961f4ec",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "9112cd541a43d699",
+  "index.html": "7c60efa474abd9c2",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "bf9835040af4133f",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "907ed30d4e93d46f",
   "signings-ig.js": "4ee418d8d9a94d77",
-  "style.css": "d3699d1778d214f7"
+  "style.css": "938a980680bc7b84"
  },
  "params": {
   "season": "2026",
