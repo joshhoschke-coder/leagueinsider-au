@@ -190,9 +190,15 @@
     // footer (story: above Instagram's reply bar)
     const fy = story ? 1600 : H - 118;
     ctx.fillStyle = LINE; ctx.fillRect(X, fy, MAXW, 2);
-    ctx.font = `600 29px ${fam}`; ctx.fillStyle = MUTED; ctx.fillText(r.source ? 'Via ' + r.source : 'NRL signings tracker', X, fy + 52);
     ctx.font = `800 29px ${fam}`; ctx.fillStyle = GOLD;
-    const h = '@leagueinsider.au'; ctx.fillText(h, X + MAXW - ctx.measureText(h).width, fy + 52);
+    const h = '@leagueinsider.au', hw = ctx.measureText(h).width; ctx.fillText(h, X + MAXW - hw, fy + 52);
+    // credit: "John Smith via Daily Telegraph", "Via Daily Telegraph", or the tracker
+    const cred = r.author && r.source ? [[r.author, FG, 800], [' via ', MUTED, 700], [r.source, FG, 800]]
+      : r.source ? [['Via ', MUTED, 700], [r.source, FG, 800]] : [['NRL signings tracker', MUTED, 600]];
+    const croom = MAXW - hw - 40;
+    let fs = 29; const pw = () => cred.reduce((a, q) => { ctx.font = `${q[2]} ${fs}px ${fam}`; return a + ctx.measureText(q[0]).width; }, 0);
+    while (fs > 20 && pw() > croom) fs -= 1;
+    let cx = X; cred.forEach(q => { ctx.font = `${q[2]} ${fs}px ${fam}`; ctx.fillStyle = q[1]; ctx.fillText(q[0], cx, fy + 52); cx += ctx.measureText(q[0]).width; });
     return cv;
   }
 
@@ -220,7 +226,7 @@
       body = rep ? `${p} is reportedly set to leave ${the(from)} for ${the(to)}${deal ? ' on a deal' + deal : ''}.` : `${p} has signed with ${the(to)}${deal}, leaving ${the(from)}.`;
     }
     const lines = [head + ': ' + p, '', body];
-    const note = [r.source ? 'Via ' + r.source + '.' : '', rep ? 'Not yet confirmed by the club.' : ''].filter(Boolean);
+    const note = [r.source ? (r.author ? 'Per ' + r.author + ' via ' : 'Via ') + r.source + '.' : '', rep ? 'Not yet confirmed by the club.' : ''].filter(Boolean);
     if (note.length) lines.push('', ...note);
     lines.push('', ask, '', 'Follow @leagueinsider.au for every NRL signing this off-season.', '');
     const tags = ['#NRL', isNrl(to) && tagOf(to), isNrl(from) && tagOf(from), '#NRLSignings', '#RugbyLeague', '#LeagueInsiderAU'].filter(Boolean);

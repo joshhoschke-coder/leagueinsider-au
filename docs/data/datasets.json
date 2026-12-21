@@ -143,10 +143,10 @@
   "signings": {
    "file": "signings.csv",
    "format": "csv",
-   "blob": "4e07c6e6b24998d9fda4df3a130307ec",
+   "blob": "7eabce2ab2295d2ed5c3ab0b6a457357",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-21T01:10:00Z",
+    "at": "2026-12-21T01:15:00Z",
     "by": "Claude"
    }
   },
@@ -220,7 +220,7 @@
   "market.js": "bf9835040af4133f",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "907ed30d4e93d46f",
-  "signings-ig.js": "4ee418d8d9a94d77",
+  "signings-ig.js": "8090c5ebe86d70db",
   "style.css": "938a980680bc7b84"
  },
  "params": {
