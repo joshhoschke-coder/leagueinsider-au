@@ -39,21 +39,24 @@ function drawRows(id) {
   if (d.status !== 'ok' || !d.data.length) return null;
   return d.data.map(r => ({ ...r, round: +r.round, t: r.kickoff_utc ? Date.parse(r.kickoff_utc) : NaN, tbc: r.time_tbc === 'yes' }));
 }
-function nextGames(id) {
-  const all = drawRows(id);
+function nextGames(id, team) {
+  let all = drawRows(id);
+  if (all && team) all = all.filter(g => g.home === team || g.away === team);
   if (!all) return null;
   const now = Date.now();
   const up = all.filter(g => !isNaN(g.t) && g.t > now).sort((a, b) => a.t - b.t);
   if (!up.length) return null;
   return { target: up[0].t, games: up.filter(g => g.t === up[0].t) };
 }
-function countdown(p, id) {
+// byTeam: count down to the next game of the club picked under My team (any game until one is picked)
+function countdown(p, id, byTeam) {
+  const nx = () => nextGames(id, byTeam ? favTeam() : '');
   const units = { d: [86400000, Infinity], h: [3600000, 24], m: [60000, 60], s: [1000, 60] };
   Object.entries(units).forEach(([u, [size, mod]]) => {
     dash.draw(p + 'cd-' + u, {
       mount: (el) => {
         const tick = () => {
-          const n = nextGames(id);
+          const n = nx();
           if (!n) { el.textContent = '—'; return; }
           let v = Math.floor(Math.max(0, n.target - Date.now()) / size);
           if (mod !== Infinity) v = v % mod;
@@ -66,17 +69,19 @@ function countdown(p, id) {
       unmount: (el, made) => clearInterval(made.timer)
     });
   });
-  dash.draw(p + 'next-match', el => { const n = nextGames(id); el.textContent = n ? n.games.map(g => g.home + ' v ' + g.away).join(' & ') : '—'; });
-  dash.draw(p + 'next-round', el => { const n = nextGames(id); el.textContent = n ? 'Round ' + n.games[0].round : '—'; });
+  dash.draw(p + 'next-match', el => { const n = nx(); el.textContent = n ? n.games.map(g => g.home + ' v ' + g.away).join(' & ') : '—'; });
+  dash.draw(p + 'next-round', el => { const n = nx(); const t = byTeam ? favTeam() : '';
+    el.textContent = !n ? (t ? 'No ' + t + ' games left' : '—') : t ? t + ' play next · Round ' + n.games[0].round : 'Round ' + n.games[0].round + ' kicks off'; });
   dash.draw(p + 'next-when', el => {
-    const n = nextGames(id);
+    const n = nx();
     if (!n) { el.textContent = '—'; return; }
     const g = n.games[0], day = fmtDay.format(new Date(g.t));
     el.textContent = g.tbc ? day + ', time TBC' : day + ', ' + fmtTime.format(new Date(g.t));
   });
-  dash.draw(p + 'next-venue', el => { const n = nextGames(id); el.textContent = n ? n.games[0].venue : '—'; });
+  dash.draw(p + 'next-venue', el => { const n = nx(); el.textContent = n ? n.games[0].venue : '—'; });
 }
 countdown('', 'draw_2027');
+countdown('h-', 'draw_2027', true);
 
 function fixtureCard(g, timeOnly) {
   const card = mk('div', 'nrl-fx');
@@ -335,7 +340,7 @@ const FAV_KEY = 'leagueinsider-my-team';
 function favTeam() { try { return localStorage.getItem(FAV_KEY) || ''; } catch (e) { return ''; } }
 window.nrlFavTeam = favTeam;
 // home page "My team": news and signings for the chosen club (the latest across the NRL until one is picked)
-function nrlMyTeamRedraw() { ['mt-pick', 'mt-sub', 'mt-news-h', 'mt-moves-h', 'home-news', 'latest-moves'].forEach(n => dash.draw(n)); }
+function nrlMyTeamRedraw() { ['h-cd-d', 'h-cd-h', 'h-cd-m', 'h-cd-s', 'h-next-round', 'h-next-when', 'h-next-match', 'h-next-venue', 'mt-pick', 'mt-sub', 'mt-news-h', 'mt-moves-h', 'home-news', 'latest-moves'].forEach(n => dash.draw(n)); }
 window.nrlMyTeamRedraw = nrlMyTeamRedraw;
 function setFavTeam(c) { try { if (c) localStorage.setItem(FAV_KEY, c); else localStorage.removeItem(FAV_KEY); } catch (e) { /* storage blocked: choice lasts this visit only */ } }
 function favButtons() {
