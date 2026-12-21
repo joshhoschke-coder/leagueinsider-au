@@ -187,8 +187,11 @@ dash.draw('draw-rows', tb => {
     [[String(g.round), 'n muted'], [fmtDay.format(new Date(g.t)), ''], [g.tbc ? 'TBC' : fmtTime.format(new Date(g.t)), 'muted'],
      [g.home, 'win' + (team === g.home ? ' hl' : '')], [g.away, team === g.away ? 'hl' : ''], [g.venue, 'muted']]
       .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
+    // phones show the kick-off time under the date, in one compact column
+    const tm = document.createElement('span'); tm.className = 'nrl-dtime'; tm.textContent = tr.cells[2].textContent; tr.cells[1].append(tm);
     dotCell(tr.cells[3], g.home); dotCell(tr.cells[4], g.away);
   });
+  tb.classList.toggle('nrl-draw-club', !!team);
 });
 ['rounds', 'games', 'teams'].forEach(f => dash.draw('sum-' + f, el => { const d = dash.data('draw_summary'); text(el, d.status === 'ok' && d.data ? d.data[0][f] : null); }));
 

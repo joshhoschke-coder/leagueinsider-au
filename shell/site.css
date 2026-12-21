@@ -44,3 +44,12 @@ html, body { margin: 0; background: #0A1A2F; color: #F4F6F8; font-family: var(--
 body { top: 0 !important; }
 .goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame, .goog-te-spinner-pos, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
 .goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
+
+/* the page background is drawn by .nrl::before at the very back of the page, so the floating
+   bottom menu sits above the Insider banner and footer too */
+body { background: transparent; }
+.nrl { isolation: auto; background-color: transparent; }
+@media (max-width: 1023px) {
+  .nrl { padding-bottom: 8px; }
+  .site-foot { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+}

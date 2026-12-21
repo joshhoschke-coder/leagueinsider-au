@@ -1056,3 +1056,30 @@
 .nrl-coach-stat .note { font-size: 12.5px; color: var(--nrl-muted); }
 .nrl-coach-note { margin: 0; font-size: 13px; color: var(--nrl-muted); }
 @media (max-width: 480px) { .nrl-coach-stats { grid-template-columns: 1fr; } }
+
+/* phones and tablets: the bottom menu floats as a rounded bar pinned to the bottom of the screen,
+   so it looks the same at the end of the page as anywhere else */
+@media (max-width: 1023px) {
+  .nrl { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .nrl-bottomnav { position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 50; margin: 0; padding: 6px 4px; border: 1px solid var(--nrl-line); border-radius: 22px; background: rgba(16,36,63,0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+}
+
+/* Upcoming draw table: compact on phones. Kick-off time sits under the date, the round column
+   only shows when you're looking at one club's whole season, and names stay on one line */
+.nrl-dtime { display: none; }
+@media (max-width: 600px) {
+  #season-2027 table { font-size: 13.5px; }
+  #season-2027 th:nth-child(3), #season-2027 td:nth-child(3), #season-2027 th:nth-child(6), #season-2027 td:nth-child(6) { display: none; }
+  #season-2027 table:not(:has(tbody.nrl-draw-club)) th:nth-child(1), #season-2027 tbody:not(.nrl-draw-club) td:nth-child(1) { display: none; }
+  #season-2027 td { padding: 6px 5px; white-space: nowrap; line-height: 1.2; }
+  #season-2027 td:nth-child(2) { color: var(--nrl-fg); font-weight: 600; font-size: 12.5px; }
+  .nrl-dtime { display: block; margin-top: 2px; color: var(--nrl-muted); font-weight: 500; font-size: 11.5px; }
+  #season-2027 td .nrl-cdot { width: 8px; height: 8px; margin-right: 6px; }
+}
+@media (max-width: 600px) {
+  #season-2027 .nrl-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  #season-2027 .nrl-controls .nrl-btn { flex: none; }
+  #season-2027 .nrl-controls .dash-select[data-draw="round-select"] { flex: 1 1 0; min-width: 0; }
+  #season-2027 .nrl-controls .dash-select[data-draw="team-select"] { flex: 1 1 100%; }
+  #season-2027 .sub { font-size: 13px; margin-bottom: 10px; }
+}
