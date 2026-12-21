@@ -88,7 +88,41 @@ function fixtureCard(g, timeOnly) {
     row.append(bar, mk('span', null, t)); card.append(row);
   });
   card.append(mk('div', 'nrl-fx-v', g.venue));
+  if (timeOnly) nrlGameLink(card, g);
   return card;
+}
+// Upcoming → Draw: opens this game's round on the Draw page, with its head to head & form open
+function nrlOpenGame(g) {
+  const S = window.s26; if (!S || !g) return;
+  S.year = '2027'; S.round = +g.round; S.team = '';
+  const nav = document.getElementById('nav-season26'); if (nav) nav.click();
+  ['s26-round', 's26-team', 's26-heading', 's26-byes', 's26-games', 's26-year-title'].forEach(n => dash.draw(n));
+  // the Draw page can redraw a few times as its data settles, so keep the game's panel open for a
+  // moment, then scroll to it
+  let tries = 0, moved = false;
+  const go = () => {
+    tries++;
+    const pane = document.getElementById('season26');
+    // the Draw page keys games differently, so find the card by its two clubs
+    const li = pane && [...pane.querySelectorAll('li.s26-game')].find(x => { const n = [...x.querySelectorAll('.s26-name')].map(e => e.textContent); return n[0] === g.home && n[1] === g.away; });
+    const h = li && li.querySelector('details.s26-h2h');
+    if (h && !h.open) h.open = true;
+    if (li && h && !moved && tries > 6) {
+      moved = true;
+      const y = li.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 1024 ? 90 : 128);
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      li.classList.add('s26-flash'); setTimeout(() => li.classList.remove('s26-flash'), 1800);
+    }
+    if (tries < 30) setTimeout(go, 80);
+  };
+  go();
+}
+function nrlGameLink(node, g) {
+  node.classList.add('nrl-golink'); node.tabIndex = 0; node.setAttribute('role', 'link');
+  node.setAttribute('aria-label', g.home + ' v ' + g.away + ': stats and head to head on the Draw page');
+  node.title = 'Stats and head to head';
+  node.onclick = () => nrlOpenGame(g);
+  node.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nrlOpenGame(g); } };
 }
 dash.draw('strip', el => {
   el.replaceChildren();
@@ -190,6 +224,7 @@ dash.draw('draw-rows', tb => {
     // phones show the kick-off time under the date, in one compact column
     const tm = document.createElement('span'); tm.className = 'nrl-dtime'; tm.textContent = tr.cells[2].textContent; tr.cells[1].append(tm);
     dotCell(tr.cells[3], g.home); dotCell(tr.cells[4], g.away);
+    nrlGameLink(tr, g);
   });
   tb.classList.toggle('nrl-draw-club', !!team);
 });

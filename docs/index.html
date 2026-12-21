@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=fa407621f9">
+<link rel="stylesheet" href="style.css?v=002078faba">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -113,6 +113,19 @@
   </div>
 
   <div class="nrl-pane" id="current" role="tabpanel" aria-labelledby="nav-current" hidden="">
+  <section class="nrl-next" id="up-next-game">
+    <div class="nrl-cd-top">
+      <span class="nrl-kicker"><span data-draw="next-round" data-source="draw_2027">—</span> kicks off</span>
+      <span class="nrl-cd-when" data-draw="next-when" data-source="draw_2027">—</span>
+    </div>
+    <div class="nrl-clock" role="timer" aria-label="Countdown to the next NRL game">
+      <div class="unit-box"><div class="num" data-draw="cd-d">—</div><div class="unit">days</div></div>
+      <div class="unit-box"><div class="num" data-draw="cd-h">—</div><div class="unit">hrs</div></div>
+      <div class="unit-box"><div class="num" data-draw="cd-m">—</div><div class="unit">mins</div></div>
+      <div class="unit-box"><div class="num" data-draw="cd-s">—</div><div class="unit">secs</div></div>
+    </div>
+    <div class="nrl-cd-match"><b data-draw="next-match" data-source="draw_2027">—</b> · <span data-draw="next-venue" data-source="draw_2027">—</span></div>
+  </section>
   <div class="nrl-strip" id="fixture-strip" data-draw="strip" data-source="draw_2027" aria-label="Upcoming fixtures"></div>
 
   <section id="season-2027" class="nrl-season">
@@ -551,7 +564,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=bdc877e703"></script>
+<script src="app.js?v=9cb5aeed3e"></script>
 <script src="market.js?v=566d7cb3a6"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=7e2b03cbc1"></script>
