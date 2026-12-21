@@ -1083,3 +1083,21 @@
   #season-2027 .nrl-controls .dash-select[data-draw="team-select"] { flex: 1 1 100%; }
   #season-2027 .sub { font-size: 13px; margin-bottom: 10px; }
 }
+
+/* Upcoming on phones: each day is one compact panel listed down the page; every game is a single
+   line (time, then "Home v Away") with the venue underneath */
+@media (max-width: 600px) {
+  #fixture-strip.nrl-strip { flex-direction: column; overflow: visible; scroll-snap-type: none; margin: 0; padding: 0; gap: 10px; }
+  #fixture-strip .nrl-day { flex: none; width: 100%; gap: 0; background: var(--nrl-panel); border: 1px solid var(--nrl-line); border-top: 3px solid var(--nrl-accent); border-radius: 16px; overflow: hidden; }
+  #fixture-strip .nrl-day-head { flex-direction: row; align-items: baseline; gap: 8px; padding: 9px 14px 7px; border: 0; border-radius: 0; background: transparent; }
+  #fixture-strip .nrl-day-head b { font-size: 14px; }
+  #fixture-strip .nrl-day-head span { font-size: 11px; }
+  #fixture-strip .nrl-day-games { gap: 0; }
+  #fixture-strip .nrl-fx { display: grid; grid-template-columns: 62px max-content max-content 1fr; column-gap: 8px; row-gap: 2px; align-items: center; padding: 9px 14px; border: 0; border-top: 1px solid var(--nrl-line); border-radius: 0; background: transparent; }
+  #fixture-strip .nrl-fx-k { display: none; }
+  #fixture-strip .nrl-fx-d { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin: 2px 0 0; font-size: 12.5px; color: var(--nrl-accent); letter-spacing: 0.02em; }
+  #fixture-strip .nrl-fx-t { grid-row: 1; font-size: 15px; gap: 6px; white-space: nowrap; }
+  #fixture-strip .nrl-fx-t i { width: 4px; height: 15px; }
+  #fixture-strip .nrl-fx-t + .nrl-fx-t::before { content: "v"; color: var(--nrl-muted); font-weight: 500; font-size: 13px; margin-right: 2px; }
+  #fixture-strip .nrl-fx-v { grid-column: 2 / -1; grid-row: 2; margin: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
