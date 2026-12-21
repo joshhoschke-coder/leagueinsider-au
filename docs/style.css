@@ -4,8 +4,15 @@
   --nrl-fg: #F4F6F8; --nrl-muted: #A9B8CC; --nrl-accent: #F5B800; --nrl-accent-soft: rgba(245,184,0,0.14);
   --nrl-green: #12804A;
   --nrl-good: #4ADE80; --nrl-bad: #F87171;
-  /* the Instagram post background, laid out like the SMX site: corner stripes, a big faint shield, a green glow and a teal fade */
-  background-color: var(--nrl-bg);
+  /* page background: drawn by .nrl::before, pinned to the screen so it never moves when you scroll */
+  background-color: var(--nrl-bg); position: relative; isolation: isolate;
+  color: var(--nrl-fg); font-family: var(--font-anthropic-sans);
+  display: flex; flex-direction: column; gap: var(--cds-gap-xl); padding: clamp(14px, 3vw, 32px); border-radius: 0;
+}
+.nrl::before {
+  /* the Instagram post look: corner stripes, a big faint shield, a green glow and a teal fade.
+     Fixed to the screen and sized to the tallest view (100lvh) so it doesn't shift as a phone's address bar hides */
+  content: ""; position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
   background-image:
     linear-gradient(55.98deg, transparent 50%, rgba(245,184,0,0.55) 50% 56.2%, transparent 56.2% 59.4%, rgba(18,128,74,0.7) 59.4% 65.6%, transparent 65.6% 68.8%, rgba(245,184,0,0.55) 68.8% 75.1%, transparent 75.1%),
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20132%20156%22%3E%3Cpath%20d%3D%22M66%204%20L124%2022%20V78%20C124%20114%2098%20138%2066%20152%20C34%20138%208%20114%208%2078%20V22%20Z%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.05%22%2F%3E%3C%2Fsvg%3E"),
@@ -14,9 +21,6 @@
   background-repeat: no-repeat;
   background-size: var(--nrl-stripes-w, 297px) var(--nrl-stripes-h, 440px), min(760px, 70vw) auto, 100% 100%, 100% 100%;
   background-position: top right, right -8vw center, top right, bottom;
-  background-attachment: scroll, fixed, fixed, fixed;
-  color: var(--nrl-fg); font-family: var(--font-anthropic-sans);
-  display: flex; flex-direction: column; gap: var(--cds-gap-xl); padding: clamp(14px, 3vw, 32px); border-radius: 0;
 }
 .nrl-bar { display: flex; align-items: center; gap: 14px; padding-bottom: var(--cds-gap-md); border-bottom: 1px solid var(--nrl-line); }
 .nrl-mark { flex: none; width: 52px; height: 62px; display: block; }
@@ -1036,7 +1040,7 @@
 .nrl-mt-h { margin: 16px 0 8px; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--nrl-accent); }
 #home-myteam #latest-signings { margin-top: 10px; }
 
-@media (max-width: 1023px) { .nrl { background-attachment: scroll; background-size: var(--nrl-stripes-w, 297px) var(--nrl-stripes-h, 440px), 520px auto, 100% 900px, 100% 100%; background-position: top right, right -90px top 380px, top right, bottom; } }
+@media (max-width: 1023px) { .nrl::before { background-size: var(--nrl-stripes-w, 297px) var(--nrl-stripes-h, 440px), 520px auto, 100% 900px, 100% 100%; background-position: top right, right -90px top 380px, top right, bottom; } }
 @media (max-width: 700px) { .nrl { --nrl-stripes-w: 162px; --nrl-stripes-h: 240px; } }
 
 /* Teams: head coach card under the club banner */
