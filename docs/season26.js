@@ -199,11 +199,19 @@
     document.querySelectorAll('#' + P + '-prev').forEach(b => { b.disabled = off || r <= rs[0]; });
     document.querySelectorAll('#' + P + '-next').forEach(b => { b.disabled = off || r >= rs[rs.length - 1]; });
   }
-  const step = (dir) => {
+  // the round's games slide off one side and the next round's slide in (see nrlSlide in app.js)
+  const listBox = () => document.querySelector('#' + P + '-results .s26-list');
+  const slide = (dir, change, from) => (window.nrlSlide ? window.nrlSlide(listBox(), dir, change, from) : change());
+  const step = (dir, from) => {
     const all = games(S); if (!all) return;
     const rs = rounds(all).map(r => r[0]); const i = rs.indexOf(curRound(all, S));
-    S.round = rs[Math.min(rs.length - 1, Math.max(0, i + dir))]; redraw();
+    const n = rs[Math.min(rs.length - 1, Math.max(0, i + dir))];
+    if (n === rs[i]) return;
+    slide(dir, () => { S.round = n; redraw(); }, from);
   };
+  const can = dir => { const b = document.getElementById(P + (dir > 0 ? '-next' : '-prev')); return !!b && !b.disabled; };
+  const arm = () => { if (window.nrlSwipe) window.nrlSwipe(listBox(), can, step); };
+  arm(); dash.onData(arm);
   document.querySelectorAll('#' + P + '-prev').forEach(b => b.addEventListener('click', () => step(-1)));
   document.querySelectorAll('#' + P + '-next').forEach(b => b.addEventListener('click', () => step(1)));
   dash.onData(() => buttons());
@@ -212,7 +220,12 @@
     sel.replaceChildren(...(all ? rounds(all) : []).map(([r, s]) => new Option(s, String(r))));
     if (all) sel.value = String(curRound(all, S));
     sel.disabled = !all || !!S.team;
-    sel.onchange = () => { S.round = +sel.value; redraw(); };
+    sel.onchange = () => {
+      const was = all ? curRound(all, S) : null, n = +sel.value;
+      if (was == null || n === was) { S.round = n; redraw(); return; }
+      const rs = rounds(all).map(r => r[0]);
+      slide(rs.indexOf(n) > rs.indexOf(was) ? 1 : -1, () => { S.round = n; redraw(); });
+    };
   });
   dash.draw(P + '-team', sel => {
     const all = games(S);

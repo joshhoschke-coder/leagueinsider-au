@@ -1029,14 +1029,42 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     sec.append(mk('p', 'pp-src', 'Stats from Zero Tackle. Season totals include finals; best games are from the regular season. Kick metres are regular season only.'));
     body.append(sec);
   }
+  // Quick view: the bio grows out of the name you tapped, and shrinks back into it when closed
+  const still = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let anim = null;
+  function fromTo(el) {
+    const a = el && el.isConnected ? el.getBoundingClientRect() : null, d = dlg.getBoundingClientRect();
+    if (!a || !a.width || !d.width) return null;
+    const sx = Math.max(0.08, a.width / d.width), sy = Math.max(0.04, a.height / d.height);
+    return `translate(${a.left + a.width / 2 - (d.left + d.width / 2)}px, ${a.top + a.height / 2 - (d.top + d.height / 2)}px) scale(${sx}, ${sy})`;
+  }
+  function grow() {
+    if (still() || !dlg.animate) return;
+    const t = fromTo(opener); if (!t) return;
+    if (anim) anim.cancel();
+    anim = dlg.animate([{ transform: t, opacity: 0.4, borderRadius: '12px' }, { transform: 'none', opacity: 1, borderRadius: '18px' }], { duration: 340, easing: 'cubic-bezier(.2,.85,.25,1)' });
+    const inner = dlg.querySelector('.pp-inner');
+    if (inner) inner.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' });
+  }
   window.nrlPlayerPop = (row, btn) => {
+    const fresh = !dlg.open;
     cur = { row }; opener = btn || null;
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     dash.draw('player-pop');
-    setTimeout(() => { const x = dlg.querySelector('.pp-close'); if (x) x.focus(); }, 60);
+    if (fresh) grow();
+    setTimeout(() => { const x = dlg.querySelector('.pp-close'); if (x) x.focus({ preventScroll: true }); }, 60);
   };
   dash.draw('player-pop', box => render(box));
-  function close() { if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } }
+  function shut() { if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } }
+  function close() {
+    if (!dlg.open) return;
+    const t = still() || !dlg.animate ? null : fromTo(opener);
+    if (!t) { shut(); return; }
+    if (anim) anim.cancel();
+    anim = dlg.animate([{ transform: 'none', opacity: 1 }, { transform: t, opacity: 0 }], { duration: 240, easing: 'cubic-bezier(.4,0,.7,.2)', fill: 'forwards' });
+    anim.onfinish = () => { shut(); anim.cancel(); anim = null; };
+  }
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => { cur = null; dash.draw('player-pop'); if (opener && opener.isConnected) opener.focus(); });
   document.addEventListener('click', e => {
@@ -1076,6 +1104,176 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     busy.set(det, a);
     a.onfinish = a.oncancel = () => { if (busy.get(det) === a) { busy.delete(det); det.style.overflow = ''; if (!opening && a.playState === 'finished') det.open = false; } };
   });
+})();
+
+// Changing round slides the games: the old round moves off one side while the new one comes in from
+// the other, inside a clipped frame (the mask). On touch screens the games can also be dragged
+// sideways: they follow the finger, and a long enough drag changes round.
+(function () {
+  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const strip = el => { [el, ...el.querySelectorAll('*')].forEach(n => { ['id', 'data-draw', 'data-source', 'data-row-key'].forEach(a => n.removeAttribute(a)); }); };
+  function nrlSlide(box, dir, change, from) {
+    if (!box || !dir || reduce() || !box.animate || box.offsetParent === null) { if (box) box.style.transform = ''; change(); return; }
+    const host = box.parentElement, W = box.getBoundingClientRect().width || 1, off = from || 0;
+    const hr = host.getBoundingClientRect(), br = box.getBoundingClientRect();
+    const ghost = box.cloneNode(true); strip(ghost); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+    Object.assign(ghost.style, { position: 'absolute', left: (br.left - hr.left - off) + 'px', top: (br.top - hr.top) + 'px', width: br.width + 'px', margin: '0', pointerEvents: 'none', transform: `translateX(${off}px)` });
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.style.overflowX = 'clip'; host.classList.add('nrl-sliding');
+    host.append(ghost);
+    box.style.transform = '';
+    change();
+    const ease = 'cubic-bezier(.22,.8,.24,1)', dur = 420;
+    const out = ghost.animate([{ transform: `translateX(${off}px)`, opacity: 1 }, { transform: `translateX(${-dir * W}px)`, opacity: 0.2 }], { duration: dur, easing: ease, fill: 'forwards' });
+    box.animate([{ transform: `translateX(${dir * W + off}px)`, opacity: 0.2 }, { transform: 'translateX(0)', opacity: 1 }], { duration: dur, easing: ease });
+    out.onfinish = () => { ghost.remove(); host.style.overflowX = ''; host.classList.remove('nrl-sliding'); };
+  }
+  window.nrlSlide = nrlSlide;
+  // drag to change round: box = the games, can(dir) = is there a round that way, go(dir, from) = change it
+  function nrlSwipe(box, can, go) {
+    if (!box || box.dataset.swipe) return; box.dataset.swipe = '1';
+    let x0 = 0, y0 = 0, dx = 0, on = false, axis = '', id = null, moved = false;
+    box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || reduce()) return; x0 = e.clientX; y0 = e.clientY; dx = 0; on = true; axis = ''; id = e.pointerId; moved = false; });
+    box.addEventListener('pointermove', e => {
+      if (!on || e.pointerId !== id) return;
+      const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!axis) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; if (axis === 'x') { try { box.setPointerCapture(id); } catch (_) {} } }
+      if (axis !== 'x') return;
+      moved = true; const dir = mx < 0 ? 1 : -1;
+      dx = can(dir) ? mx : mx * 0.25;   // resists at the first and last round
+      box.style.transform = `translateX(${dx}px)`; box.style.transition = 'none';
+    });
+    const end = e => {
+      if (!on || (e && e.pointerId !== id)) return; on = false;
+      if (axis !== 'x') return;
+      const dir = dx < 0 ? 1 : -1, W = box.getBoundingClientRect().width;
+      if (Math.abs(dx) > Math.min(90, W * 0.22) && can(dir)) go(dir, dx);
+      else { box.style.transition = 'transform .3s cubic-bezier(.22,.8,.24,1)'; box.style.transform = ''; setTimeout(() => { box.style.transition = ''; }, 320); }
+    };
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    box.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
+  window.nrlSwipe = nrlSwipe;
+  // Upcoming: 2027 draw table
+  const upBox = () => document.querySelector('#season-2027 .nrl-wrap');
+  const upCan = dir => { const b = document.getElementById(dir > 0 ? 'round-next' : 'round-prev'); return !!b && !b.disabled; };
+  const upGo = (dir, from) => {
+    const all = drawRows('draw_2027'); if (!all) return;
+    const r = nrlCurrentRound(all), n = Math.min(d3.max(all, g => g.round), Math.max(1, r + dir));
+    if (n === r) return;
+    nrlSlide(upBox(), dir, () => { window.nrlState.round = n; nrlRedraw(); }, from);
+  };
+  // replace the plain round buttons and picker with sliding versions
+  ['round-prev', 'round-next'].forEach((id, k) => document.querySelectorAll('#' + id).forEach(b => {
+    const nb = b.cloneNode(true); b.replaceWith(nb); nb.addEventListener('click', () => upGo(k ? 1 : -1));
+  }));
+  nrlButtons();
+  document.addEventListener('change', e => {
+    const s = e.target; if (!s.matches || !s.matches('#season-2027 [data-draw="round-select"]')) return;
+    const all = drawRows('draw_2027'); if (!all) return;
+    const was = nrlCurrentRound(all), n = +s.value; if (n === was) return;
+    e.stopImmediatePropagation(); s.value = String(was);
+    nrlSlide(upBox(), n > was ? 1 : -1, () => { window.nrlState.round = n; nrlRedraw(); });
+  }, true);
+  const arm = () => { nrlSwipe(upBox(), upCan, upGo); };
+  arm(); dash.onData(arm);
+})();
+
+// Dropdowns open as our own menu that grows out of the box you tapped (origin-aware): below it when
+// there's room, above it when there isn't, scaling from the edge nearest the box. The real <select>
+// stays in place as the button and keeps the value, so everything that listens for changes still works.
+(function () {
+  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SEL = 'select.dash-select, select#site-lang-select';
+  let cur = null;
+  function close(focusBack) {
+    if (!cur) return; const { menu, sel, onDoc, onWin } = cur; cur = null;
+    document.removeEventListener('pointerdown', onDoc, true); window.removeEventListener('resize', onWin); window.removeEventListener('scroll', onWin, true);
+    sel.removeAttribute('data-dd-open');
+    const done = () => menu.remove();
+    if (reduce() || !menu.animate) done();
+    else menu.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 120, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
+    if (focusBack) sel.focus({ preventScroll: true });
+  }
+  function pick(sel, v) {
+    close(true);
+    if (sel.value === v) return;
+    sel.value = v; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function open(sel) {
+    if (sel.disabled || !sel.options.length) return;
+    if (cur && cur.sel === sel) { close(true); return; }
+    close(false);
+    const host = sel.closest('.nrl') || document.body;
+    const menu = document.createElement('div');
+    menu.className = 'nrl-dd'; menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
+    menu.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Options');
+    let active = Math.max(0, sel.selectedIndex);
+    const items = [...sel.options].map((o, i) => {
+      const it = document.createElement('div');
+      it.className = 'nrl-dd-opt'; it.setAttribute('role', 'option'); it.id = 'nrl-dd-' + i;
+      it.textContent = o.textContent; it.setAttribute('aria-selected', String(i === sel.selectedIndex));
+      if (o.disabled) it.setAttribute('aria-disabled', 'true');
+      it.addEventListener('click', () => { if (!o.disabled) pick(sel, o.value); });
+      it.addEventListener('pointermove', () => setActive(i, false));
+      menu.append(it); return it;
+    });
+    function setActive(i, scroll) {
+      items[active] && items[active].classList.remove('is-active');
+      active = Math.max(0, Math.min(items.length - 1, i));
+      items[active].classList.add('is-active'); menu.setAttribute('aria-activedescendant', items[active].id);
+      if (scroll) items[active].scrollIntoView({ block: 'nearest' });
+    }
+    host.append(menu);
+    // place it: below the box if it fits (or has more room), else above; grow from that edge
+    const r = sel.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, gap = 6, pad = 10;
+    // stop above the floating bottom menu on phones, and below the sticky top bar
+    const nav = [...document.querySelectorAll('.nrl-bottomnav, .smx-bottomnav, .app > .nav')].find(n => getComputedStyle(n).position === 'fixed' && n.getClientRects().length);
+    const floor = nav ? Math.min(vh, nav.getBoundingClientRect().top) : vh;
+    let ceil = 0, top = document.elementFromPoint(vw / 2, 4);
+    for (let n = top; n && n !== document.body; n = n.parentElement) { const ps = getComputedStyle(n).position; if ((ps === 'sticky' || ps === 'fixed') && !menu.contains(n)) { ceil = Math.max(0, n.getBoundingClientRect().bottom); break; } }
+    const below = floor - r.bottom - gap - pad, above = r.top - gap - pad - ceil;
+    const natural = Math.min(menu.scrollHeight, 380);
+    const down = below >= natural || below >= above;
+    const h = Math.max(120, Math.min(natural, down ? below : above));
+    const w = Math.min(vw - 2 * pad, Math.max(r.width, 200));
+    const left = Math.max(pad, Math.min(r.left, vw - pad - w));
+    Object.assign(menu.style, { left: left + 'px', width: w + 'px', maxHeight: h + 'px', top: down ? (r.bottom + gap) + 'px' : '', bottom: down ? '' : (vh - r.top + gap) + 'px' });
+    menu.style.zIndex = '90';
+    const ox = Math.max(12, Math.min(w - 12, r.left + r.width / 2 - left));
+    menu.style.transformOrigin = `${ox}px ${down ? 'top' : 'bottom'}`;
+    menu.dataset.side = down ? 'below' : 'above';
+    setActive(active, false); items[active].scrollIntoView({ block: 'center' });
+    if (!reduce() && menu.animate) menu.animate([{ opacity: 0, transform: `translateY(${down ? -6 : 6}px) scale(.92)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    sel.setAttribute('data-dd-open', '');
+    menu.addEventListener('keydown', e => {
+      const k = e.key;
+      if (k === 'ArrowDown') { e.preventDefault(); setActive(active + 1, true); }
+      else if (k === 'ArrowUp') { e.preventDefault(); setActive(active - 1, true); }
+      else if (k === 'Home') { e.preventDefault(); setActive(0, true); }
+      else if (k === 'End') { e.preventDefault(); setActive(items.length - 1, true); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); const o = sel.options[active]; if (o && !o.disabled) pick(sel, o.value); }
+      else if (k === 'Escape') { e.preventDefault(); close(true); }
+      else if (k === 'Tab') close(false);
+    });
+    const onDoc = e => { if (!menu.contains(e.target) && e.target !== sel) close(false); };
+    const onWin = e => { if (e.type === 'scroll' && menu.contains(e.target)) return; close(false); };
+    document.addEventListener('pointerdown', onDoc, true); window.addEventListener('resize', onWin); window.addEventListener('scroll', onWin, true);
+    cur = { menu, sel, onDoc, onWin };
+    menu.focus({ preventScroll: true });
+  }
+  // the select stays the button: stop its own picker and open ours instead
+  document.addEventListener('mousedown', e => { const s = e.target.closest && e.target.closest(SEL); if (s && e.button === 0) { e.preventDefault(); open(s); } }, true);
+  let tStart = null;
+  document.addEventListener('touchstart', e => { const s = e.target.closest && e.target.closest(SEL); if (!s) return; e.preventDefault(); const t = e.touches[0]; tStart = { s, x: t.clientX, y: t.clientY }; }, { capture: true, passive: false });
+  document.addEventListener('touchend', e => {
+    if (!tStart) return; const t = e.changedTouches[0], s = tStart.s; const moved = Math.abs(t.clientX - tStart.x) > 10 || Math.abs(t.clientY - tStart.y) > 10; tStart = null;
+    if (!moved) { e.preventDefault(); open(s); }
+  }, { capture: true, passive: false });
+  document.addEventListener('keydown', e => {
+    const s = e.target.matches && e.target.matches(SEL) ? e.target : null; if (!s) return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp' || (e.altKey && e.key === 'ArrowDown')) { e.preventDefault(); open(s); }
+  }, true);
 })();
 
 })();

@@ -1125,3 +1125,16 @@
 @media (hover: hover) { .nrl-fold > summary:hover { background: rgba(255,255,255,0.04); } }
 .nrl-fold > summary:active { background: rgba(245,184,0,0.08); }
 .nrl-fold > summary::after { transition: transform .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1); }
+
+/* round changes slide sideways; on touch screens the games can be dragged to change round */
+#season-2027 .nrl-wrap, #s26-results .s26-list, #p26-results .s26-list { touch-action: pan-y; will-change: transform; }
+.nrl-sliding { overflow-x: clip; }
+
+/* dropdown menus that grow out of the box you tapped */
+.nrl-dd { position: fixed; z-index: 80; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: 16px; background: var(--nrl-panel-2, #13294A); border: 1px solid var(--nrl-line, #24406A); box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.3); color: var(--nrl-fg, #F4F6F8); font: inherit; font-size: 16px; outline: none; -webkit-tap-highlight-color: transparent; }
+.nrl-dd-opt { padding: 11px 14px; border-radius: 10px; cursor: pointer; line-height: 1.25; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.nrl-dd-opt.is-active { background: rgba(255,255,255,0.07); }
+.nrl-dd-opt[aria-selected="true"] { color: var(--nrl-accent, #F5B800); font-weight: 700; }
+.nrl-dd-opt[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+.nrl-dd-opt[aria-disabled="true"] { opacity: .45; cursor: default; }
+select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
