@@ -1185,7 +1185,7 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
 (function () {
   const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SEL = 'select.dash-select, select#site-lang-select';
-  let cur = null;
+  let cur = null, lastTouch = 0;
   function close(focusBack) {
     if (!cur) return; const { menu, sel, onDoc, onWin } = cur; cur = null;
     document.removeEventListener('pointerdown', onDoc, true); window.removeEventListener('resize', onWin); window.removeEventListener('scroll', onWin, true);
@@ -1193,7 +1193,7 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     const done = () => menu.remove();
     if (reduce() || !menu.animate) done();
     else menu.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.96)' }], { duration: 120, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
-    if (focusBack) sel.focus({ preventScroll: true });
+    if (focusBack && Date.now() - lastTouch > 1500) sel.focus({ preventScroll: true });
   }
   function pick(sel, v) {
     close(true);
@@ -1256,16 +1256,25 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
       else if (k === 'Escape') { e.preventDefault(); close(true); }
       else if (k === 'Tab') close(false);
     });
-    const onDoc = e => { if (!menu.contains(e.target) && e.target !== sel) close(false); };
+    const onDoc = e => { if (!menu.contains(e.target) && target(e) !== sel) close(false); };
     const onWin = e => { if (e.type === 'scroll' && menu.contains(e.target)) return; close(false); };
     document.addEventListener('pointerdown', onDoc, true); window.addEventListener('resize', onWin); window.addEventListener('scroll', onWin, true);
     cur = { menu, sel, onDoc, onWin };
     menu.focus({ preventScroll: true });
   }
   // the select stays the button: stop its own picker and open ours instead
-  document.addEventListener('mousedown', e => { const s = e.target.closest && e.target.closest(SEL); if (s && e.button === 0) { e.preventDefault(); open(s); } }, true);
+  /* iPhone fix: the real <select> ignores taps (so its own picker can never open); we find which box was tapped from where the finger landed */
+  (function () { var st = document.createElement('style'); st.textContent = SEL.split(',').map(function (x) { return x.trim(); }).join(',') + '{pointer-events:none}'; document.head.appendChild(st); })();
+    var target = function (e) {
+    if (cur && cur.menu.contains(e.target)) return null;
+    var p = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e; var x = p.clientX, y = p.clientY; if (x == null) return null;
+    var under = document.elementFromPoint(x, y), all = document.querySelectorAll(SEL);
+    for (var i = 0; i < all.length; i++) { var s = all[i]; if (s.tagName !== 'SELECT' || s.hidden) continue; var r = s.getBoundingClientRect(); if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && under && (under === s || under.contains(s))) return s; }
+    return null;
+  };
+  document.addEventListener('mousedown', e => { const s = target(e); if (s && e.button === 0) { e.preventDefault(); open(s); } }, true);
   let tStart = null;
-  document.addEventListener('touchstart', e => { const s = e.target.closest && e.target.closest(SEL); if (!s) return; e.preventDefault(); const t = e.touches[0]; tStart = { s, x: t.clientX, y: t.clientY }; }, { capture: true, passive: false });
+  document.addEventListener('touchstart', e => { lastTouch = Date.now(); const s = target(e); if (!s) return; e.preventDefault(); const t = e.touches[0]; tStart = { s, x: t.clientX, y: t.clientY }; }, { capture: true, passive: false });
   document.addEventListener('touchend', e => {
     if (!tStart) return; const t = e.changedTouches[0], s = tStart.s; const moved = Math.abs(t.clientX - tStart.x) > 10 || Math.abs(t.clientY - tStart.y) > 10; tStart = null;
     if (!moved) { e.preventDefault(); open(s); }
