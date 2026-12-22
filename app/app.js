@@ -1047,3 +1047,32 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     if (r) window.nrlPlayerPop(r, b);
   }, true);
 })();
+
+// Collapsible sections slide open and shut instead of snapping. Works for every <details> in the
+// dashboard (section folds, story "more", head to head and stats panels). Tapping anywhere on the
+// heading row toggles it. Skipped when the reader has asked their device for reduced motion.
+(function () {
+  const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const busy = new WeakMap();
+  document.addEventListener('click', e => {
+    const sum = e.target.closest && e.target.closest('summary');
+    const det = sum && sum.parentElement;
+    if (!det || det.tagName !== 'DETAILS' || !det.closest('.nrl') || reduce() || !det.animate) return;
+    const ia = e.target.closest('a, button, select, input, label'); if (ia && ia !== sum && sum.contains(ia)) return;
+    e.preventDefault();
+    const prev = busy.get(det); if (prev) prev.cancel();
+    const opening = !det.open;
+    const start = det.getBoundingClientRect().height;
+    if (opening) det.open = true;
+    const sumH = sum.getBoundingClientRect().height + (parseFloat(getComputedStyle(sum).marginTop) || 0);
+    const end = opening ? det.scrollHeight : sumH;
+    const full = opening ? det.getBoundingClientRect().height : end;
+    const dur = Math.max(220, Math.min(480, Math.abs(full - start) * 0.6));
+    det.style.overflow = 'hidden';
+    const a = det.animate({ height: [start + 'px', (opening ? full : end) + 'px'] }, { duration: dur, easing: opening ? 'cubic-bezier(.2,.8,.2,1)' : 'cubic-bezier(.4,0,.6,1)' });
+    // the contents fade as they slide
+    [...det.children].forEach(c => { if (c !== sum) c.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: dur * 0.8, easing: 'ease-out', fill: 'none' }); });
+    busy.set(det, a);
+    a.onfinish = a.oncancel = () => { if (busy.get(det) === a) { busy.delete(det); det.style.overflow = ''; if (!opening && a.playState === 'finished') det.open = false; } };
+  });
+})();

@@ -1117,3 +1117,11 @@
   #season-2027 tr.nrl-golink td:last-child::after { content: ""; }
   #season-2027 tr.nrl-golink td:nth-child(5)::after { content: " ›"; color: var(--nrl-accent); font-weight: 800; }
 }
+
+/* collapsible headings: the whole row is the tap target, with a soft highlight, and the arrow turns smoothly */
+.nrl details > summary { -webkit-tap-highlight-color: transparent; transition: background-color .2s ease; }
+.nrl-fold > summary { margin: calc(-1 * var(--cds-gap-sm, 8px)); padding: var(--cds-gap-sm, 8px); border-radius: 12px; }
+.nrl-fold[open] > summary { margin-bottom: var(--cds-gap-sm, 8px); }
+@media (hover: hover) { .nrl-fold > summary:hover { background: rgba(255,255,255,0.04); } }
+.nrl-fold > summary:active { background: rgba(245,184,0,0.08); }
+.nrl-fold > summary::after { transition: transform .35s cubic-bezier(.2,.8,.2,1), margin .35s cubic-bezier(.2,.8,.2,1); }
