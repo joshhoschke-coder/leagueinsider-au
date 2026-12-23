@@ -11,11 +11,16 @@
    copies them in, writes data/datasets.json, removes page files the dashboard
    no longer has, and rebuilds docs/. Then commit and push if git shows changes.
 """
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 IN = os.path.join(ROOT, 'incoming')
 MANIFEST = os.path.join(ROOT, 'data', 'datasets.json')
 PARAMS = {'season': '2026', 'wseason': '2026'}
+
+# The dashboard's Tipping tab is private: its datasets and files (every id starting "tipping")
+# and the blocks of index.html between these markers never come to this repository or the website.
+PRIVATE = 'tipping'
+PRIVATE_BLOCK = re.compile(r'<!-- dashboard-only:start -->.*?<!-- dashboard-only:end -->\n?', re.S)
 
 def load(p, default):
     try:
@@ -67,13 +72,17 @@ def prepare(dpath, fpath):
     shutil.rmtree(IN, ignore_errors=True)
     os.makedirs(os.path.join(IN, 'app'))
     os.makedirs(os.path.join(IN, 'data'))
-    sets = read_docs(dpath)
+    sets = [d for d in read_docs(dpath) if not d['id'].startswith(PRIVATE)]
     json.dump(sets, open(os.path.join(IN, 'datasets.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     files = []
     for f in read_docs(fpath):
         text = (f['data'] or {}).get('text')
-        if not isinstance(text, str) or '/' in f['id'] or f['id'].startswith('.'):
+        if not isinstance(text, str) or '/' in f['id'] or f['id'].startswith('.') or f['id'].startswith(PRIVATE):
             continue
+        if f['id'] == 'index.html':
+            text = PRIVATE_BLOCK.sub('', text)
+            if PRIVATE in text:
+                sys.exit('the private Tipping tab is still in index.html after removing the dashboard-only blocks: not syncing')
         open(os.path.join(IN, 'app', f['id']), 'w', encoding='utf-8').write(text)
         files.append({'id': f['id'], 'version': hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]})
     json.dump(files, open(os.path.join(IN, 'files.json'), 'w', encoding='utf-8'))
