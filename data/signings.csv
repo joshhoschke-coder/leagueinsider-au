@@ -1,6 +1,7 @@
 id,date,player,move,reported,from_club,to_club,until,option_year,option_type,new,from_year,source,author
-u54,2026-12-23,Tom Gilbert,Signed,no,Dolphins,Cowboys,2029,,,yes,,Cowboys website,
-u57,2026-12-23,Liam Ison,Re-signed,no,Sharks,Sharks,2029,,,yes,,Sharks website,
+u58,2026-12-23,Richard Whalebone,Signed,yes,Sharks,Roosters,,,,yes,,Zero Tackle,Leo Twemlow
+u54,2026-12-23,Tom Gilbert,Signed,no,Dolphins,Cowboys,2029,,,,,Cowboys website,
+u57,2026-12-23,Liam Ison,Re-signed,no,Sharks,Sharks,2029,,,,,Sharks website,
 u56,2026-12-22,Tom Gilbert,Released,no,Dolphins,,,,,,,Dolphins website,
 u55,2026-12-21,Harry Grant,Signed,no,Storm,Titans,2031,,,,2028,Gold Coast Titans,
 u53,2026-12-21,James Tedesco,Re-signed,no,Roosters,Roosters,2028,,,,,,
