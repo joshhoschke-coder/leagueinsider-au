@@ -90,22 +90,22 @@ function sydLocalToUtc(date, time) { // a Sydney wall-clock time → epoch ms (A
   return Date.parse(date + 'T' + time + ':00+10:00');
 }
 const CUP_NSW_TIME_VENUES = ['Preston Building Sports Complex']; // Tweed Seagulls' home ground is in NSW
-const CUP_SHORT = { 'Newtown Jets': 'Newtown', 'North Sydney Bears': 'North Sydney', 'Western Suburbs Magpies': 'Wests Magpies', 'Tweed Seagulls': 'Tweed', 'Western Clydesdales': 'Clydesdales', 'Northern Pride': 'Pride', 'Sunshine Coast Falcons': 'Falcons', 'Brisbane Tigers': 'Tigers', 'PNG Hunters': 'PNG Hunters', 'CQ Capras': 'Capras', 'Wynnum Manly Seagulls': 'Wynnum Manly', 'Ipswich Jets': 'Ipswich', 'Townsville Blackhawks': 'Blackhawks', 'Redcliffe Dolphins': 'Redcliffe', 'Norths Devils': 'Norths Devils', 'Souths Logan Magpies': 'Souths Logan', 'Mackay Cutters': 'Cutters', 'Burleigh Bears': 'Burleigh' };
-const CUP_DOT = { 'Newtown Jets': '#2B6CC4', 'North Sydney Bears': '#D71920', 'Western Suburbs Magpies': '#C9CED6', 'Tweed Seagulls': '#2A7DE1', 'Western Clydesdales': '#2E9D57', 'Northern Pride': '#E87722', 'Sunshine Coast Falcons': '#F2C230', 'Brisbane Tigers': '#7B4BB7', 'PNG Hunters': '#E31B23', 'CQ Capras': '#0B6BCB', 'Wynnum Manly Seagulls': '#6CC4EE', 'Ipswich Jets': '#F26B21', 'Townsville Blackhawks': '#9AA3AE', 'Redcliffe Dolphins': '#E2231A', 'Norths Devils': '#B3122E', 'Souths Logan Magpies': '#D9DDE3', 'Mackay Cutters': '#A3264B', 'Burleigh Bears': '#E64B3C' };
+const CUP_SHORT = { 'Bradford Bulls': 'Bradford', 'Castleford Tigers': 'Castleford', 'Catalans Dragons': 'Catalans', 'Huddersfield Giants': 'Huddersfield', 'Leeds Rhinos': 'Leeds', 'Leigh Leopards': 'Leigh', 'London Broncos': 'London', 'Toulouse Olympique': 'Toulouse', 'Wakefield Trinity': 'Wakefield', 'Warrington Wolves': 'Warrington', 'Wigan Warriors': 'Wigan', 'York Knights': 'York', 'Newtown Jets': 'Newtown', 'North Sydney Bears': 'North Sydney', 'Western Suburbs Magpies': 'Wests Magpies', 'Tweed Seagulls': 'Tweed', 'Western Clydesdales': 'Clydesdales', 'Northern Pride': 'Pride', 'Sunshine Coast Falcons': 'Falcons', 'Brisbane Tigers': 'Tigers', 'PNG Hunters': 'PNG Hunters', 'CQ Capras': 'Capras', 'Wynnum Manly Seagulls': 'Wynnum Manly', 'Ipswich Jets': 'Ipswich', 'Townsville Blackhawks': 'Blackhawks', 'Redcliffe Dolphins': 'Redcliffe', 'Norths Devils': 'Norths Devils', 'Souths Logan Magpies': 'Souths Logan', 'Mackay Cutters': 'Cutters', 'Burleigh Bears': 'Burleigh' };
+const CUP_DOT = { 'Bradford Bulls': '#C8102E', 'Castleford Tigers': '#F7A800', 'Catalans Dragons': '#E4002B', 'Huddersfield Giants': '#8C1D40', 'Hull FC': '#E5E7EB', 'Hull KR': '#D2232A', 'Leeds Rhinos': '#F5B800', 'Leigh Leopards': '#1D9A4E', 'London Broncos': '#1C3F94', 'St Helens': '#E31837', 'Toulouse Olympique': '#7B2D8E', 'Wakefield Trinity': '#2554A6', 'Warrington Wolves': '#2B5DAE', 'Wigan Warriors': '#C8102E', 'York Knights': '#F2C300', 'Newtown Jets': '#2B6CC4', 'North Sydney Bears': '#D71920', 'Western Suburbs Magpies': '#C9CED6', 'Tweed Seagulls': '#2A7DE1', 'Western Clydesdales': '#2E9D57', 'Northern Pride': '#E87722', 'Sunshine Coast Falcons': '#F2C230', 'Brisbane Tigers': '#7B4BB7', 'PNG Hunters': '#E31B23', 'CQ Capras': '#0B6BCB', 'Wynnum Manly Seagulls': '#6CC4EE', 'Ipswich Jets': '#F26B21', 'Townsville Blackhawks': '#9AA3AE', 'Redcliffe Dolphins': '#E2231A', 'Norths Devils': '#B3122E', 'Souths Logan Magpies': '#D9DDE3', 'Mackay Cutters': '#A3264B', 'Burleigh Bears': '#E64B3C' };
 function nrlCupGames(from, to) {
   const out = [];
-  [['nswcup_2027', 'nsw'], ['qcup_2027', 'qld']].forEach(([id, k]) => {
+  [['nswcup_2027', 'nsw'], ['qcup_2027', 'qld'], ['superleague_2027', 'sl']].forEach(([id, k]) => {
     const d = dash.data(id); if (d.status !== 'ok' || !d.data) return;
     d.data.forEach(r => {
       if (r.bye === 'yes' || !r.date || r.date < from || r.date > to) return;
-      const syd = k === 'nsw' || CUP_NSW_TIME_VENUES.includes(r.venue), tbc = !r.time;
+      const syd = k === 'nsw' || k === 'sl' || CUP_NSW_TIME_VENUES.includes(r.venue), tbc = !r.time; // Super League times are stored in Sydney time
       const t = tbc ? Date.parse(r.date + 'T23:59:00+10:00') : syd ? sydLocalToUtc(r.date, r.time) : Date.parse(r.date + 'T' + r.time + ':00+10:00');
       out.push({ cup: k, round: +r.round, home: r.home, away: r.away, venue: r.venue || 'Venue TBA', t, tbc });
     });
   });
   return out;
 }
-const COMP_TAG = { nrl: 'NRL', nsw: 'NSW', qld: 'QLD' };
+const COMP_TAG = { nrl: 'NRL', nsw: 'NSW', qld: 'QLD', sl: 'SL' };
 function fixtureCard(g, timeOnly) {
   const card = mk('div', 'nrl-fx');
   const comp = g.comp; // set only in the Upcoming week layout, where NRL and the cups share a day
@@ -123,7 +123,7 @@ function fixtureCard(g, timeOnly) {
     row.append(bar, nm); card.append(row);
   });
   card.append(mk('div', 'nrl-fx-v', g.venue));
-  if (timeOnly && comp !== 'nsw' && comp !== 'qld') nrlGameLink(card, g);
+  if (timeOnly && (!comp || comp === 'nrl')) nrlGameLink(card, g);
   return card;
 }
 // Upcoming → Draw: opens this game's round on the Draw page, with its head to head & form open
@@ -160,10 +160,10 @@ function nrlGameLink(node, g) {
   node.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nrlOpenGame(g); } };
 }
 // which competitions show in the Upcoming week layout (saved in this browser)
-const STRIP_COMPS = [['nrl', 'NRL'], ['nsw', 'NSW Cup'], ['qld', 'Q Cup']];
+const STRIP_COMPS = [['nrl', 'NRL'], ['nsw', 'NSW Cup'], ['qld', 'Q Cup'], ['sl', 'Super League']];
 function nrlStripComps() {
   let v = null; try { v = JSON.parse(localStorage.getItem('leagueinsider-upcoming-comps')); } catch (_) {}
-  const on = { nrl: true, nsw: true, qld: true };
+  const on = { nrl: true, nsw: true, qld: true, sl: true };
   if (v && typeof v === 'object') STRIP_COMPS.forEach(([k]) => { if (typeof v[k] === 'boolean') on[k] = v[k]; });
   if (!STRIP_COMPS.some(([k]) => on[k])) on.nrl = true;
   return on;

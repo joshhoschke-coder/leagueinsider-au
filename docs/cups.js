@@ -1,14 +1,15 @@
 (function () {
-// NSW Cup and Queensland Cup (Hostplus Cup): a competition switch on the Ladder and Draw pages.
+// NSW Cup, Queensland Cup (Hostplus Cup) and Super League: a competition switch on the Ladder and Draw pages.
 // Picking NSW Cup or Queensland Cup swaps the NRL draw or ladder for that competition's.
 // Data: nswcup_2027 and qcup_2027 (round, date, time, home, away, venue, bye, home_score, away_score).
 (function () {
   const COMPS = {
     nrl: { label: 'NRL' },
     nsw: { label: 'NSW Cup', full: 'The Knock-On Effect NSW Cup', src: 'nswcup_2027', link: 'https://www.nswrl.com.au/draw/', finals: 'The top eight make the finals.', times: 'Kick-off times are Sydney time.' },
-    qld: { label: 'Queensland Cup', chip: 'Q Cup', full: 'Hostplus Cup (Queensland Cup)', src: 'qcup_2027', link: 'https://www.qrl.com.au/draw/', finals: 'The top eight make the finals.', times: 'Kick-off times are local times at each ground.' }
+    qld: { label: 'Queensland Cup', chip: 'Q Cup', full: 'Hostplus Cup (Queensland Cup)', src: 'qcup_2027', link: 'https://www.qrl.com.au/draw/', finals: 'The top eight make the finals.', times: 'Kick-off times are local times at each ground.' },
+    sl: { label: 'Super League', full: 'Betfred Super League', src: 'superleague_2027', link: 'https://www.superleague.co.uk/match-centre', finals: '', times: 'Kick-off times are converted to Sydney time; some later games have no time yet.', noByePts: true },
   };
-  const SRC = 'nswcup_2027 qcup_2027';
+  const SRC = 'nswcup_2027 qcup_2027 superleague_2027';
   // colours for clubs that aren't NRL clubs (NRL clubs in the NSW Cup use their NRL colour)
   const COL = {
     'Newtown Jets': '#2B6CC4', 'North Sydney Bears': '#D71920', 'Western Suburbs Magpies': '#C9CED6',
@@ -16,6 +17,8 @@
     'Brisbane Tigers': '#7B4BB7', 'PNG Hunters': '#E31B23', 'CQ Capras': '#0B6BCB', 'Wynnum Manly Seagulls': '#6CC4EE',
     'Ipswich Jets': '#F26B21', 'Townsville Blackhawks': '#9AA3AE', 'Redcliffe Dolphins': '#E2231A', 'Norths Devils': '#B3122E',
     'Souths Logan Magpies': '#D9DDE3', 'Mackay Cutters': '#A3264B', 'Burleigh Bears': '#E64B3C',
+    'Bradford Bulls': '#C8102E', 'Castleford Tigers': '#F7A800', 'Catalans Dragons': '#E4002B', 'Huddersfield Giants': '#8C1D40', 'Hull FC': '#E5E7EB', 'Hull KR': '#D2232A', 'Leeds Rhinos': '#F5B800',
+    'Leigh Leopards': '#1D9A4E', 'London Broncos': '#1C3F94', 'St Helens': '#E31837', 'Toulouse Olympique': '#7B2D8E', 'Wakefield Trinity': '#2554A6', 'Warrington Wolves': '#2B5DAE', 'Wigan Warriors': '#C8102E', 'York Knights': '#F2C300',
     Broncos: '#8A1538', Raiders: '#8DC63F', Bulldogs: '#1D6FD1', Sharks: '#00A9D8', Dolphins: '#E3262E', Titans: '#2BA8E0', 'Sea Eagles': '#8E1F4F',
     Storm: '#7B3FB5', Knights: '#1F5FB8', Cowboys: '#F2C230', Eels: '#FFD200', Panthers: '#E3197E', Rabbitohs: '#00A651', Dragons: '#E2231A',
     Roosters: '#D71920', Warriors: '#9BA3AD', 'Wests Tigers': '#F57921'
@@ -24,7 +27,7 @@
   const KEY = 'leagueinsider-comp';
   let comp = 'nrl';
   try { const v = localStorage.getItem(KEY); if (COMPS[v]) comp = v; } catch (_) {}
-  const state = { nsw: { round: null, team: '' }, qld: { round: null, team: '' } };
+  const state = { nsw: { round: null, team: '' }, qld: { round: null, team: '' }, sl: { round: null, team: '' } };
   window.nrlComp = () => comp;
 
   const mk2 = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -165,28 +168,30 @@
       const h = T[g.home], a = T[g.away]; h.p++; a.p++; h.pf += g.hs; h.pa += g.as; a.pf += g.as; a.pa += g.hs;
       if (g.hs > g.as) { h.w++; a.l++; } else if (g.hs < g.as) { a.w++; h.l++; } else { h.d++; a.d++; }
     });
-    return Object.values(T).map(t => ({ ...t, diff: t.pf - t.pa, pts: 2 * t.w + t.d + 2 * t.b }))
+    const byePts = COMPS[comp].noByePts ? 0 : 2;
+    return Object.values(T).map(t => ({ ...t, diff: t.pf - t.pa, pts: 2 * t.w + t.d + byePts * t.b }))
       .sort((x, y) => y.pts - x.pts || y.diff - x.diff || y.pf - x.pf || x.club.localeCompare(y.club));
   }
+  const pointsRule = () => COMPS[comp].noByePts ? 'Two points for a win and one for a draw; byes earn no points.' : 'Two points for a win, one for a draw and two for a bye.';
   dash.draw('cupl-title', e => { e.textContent = isCup() ? COMPS[comp].label + ' 2027 ladder' : ''; });
   dash.draw('cupl-sub', e => {
     if (!isCup()) { e.textContent = ''; return; }
     const all = rows(comp); if (!all) { e.textContent = dash.data(COMPS[comp].src).status === 'error' ? 'Could not load the ladder.' : 'Loading…'; return; }
     const played = all.filter(g => !g.bye && g.hs != null).length;
     const first = all.filter(g => !g.bye && g.date).map(g => g.date).sort()[0];
-    e.textContent = played ? `${COMPS[comp].full}, after ${played} games. Two points for a win, one for a draw and two for a bye.`
-      : `${COMPS[comp].full}. No games played yet: the season starts on ${fmtDate(first)}. Clubs are listed A to Z until then. Two points for a win, one for a draw and two for a bye.`;
+    e.textContent = played ? `${COMPS[comp].full}, after ${played} games. ${pointsRule()}`
+      : `${COMPS[comp].full}. No games played yet: the season starts on ${fmtDate(first)}. Clubs are listed A to Z until then. ${pointsRule()}`;
   });
   dash.draw('cupl-rows', tb => {
     tb.replaceChildren(); if (!isCup()) return;
     const all = rows(comp); if (!all) return;
     ladder(all).forEach((t, i) => {
-      const tr = tb.insertRow(); if (i < 8) tr.classList.add('is-top8');
+      const tr = tb.insertRow(); if (i < (COMPS[comp].noByePts ? 0 : 8)) tr.classList.add('is-top8');
       const cells = [[i + 1, 'c'], [t.club, ''], [t.p, 'n'], [t.w, 'n'], [t.d, 'n hide-sm'], [t.l, 'n'], [t.b, 'n hide-sm'], [t.pf, 'n hide-sm'], [t.pa, 'n hide-sm'], [(t.diff > 0 ? '+' : '') + t.diff, 'n'], [t.pts, 'n pts']];
       cells.forEach(([v, c], k) => { const td = tr.insertCell(); td.className = c; if (k === 1) { td.append(dot(t.club), mk2('span', null, v)); } else td.textContent = v; });
     });
   });
-  dash.draw('cupl-key', e => { e.textContent = isCup() ? COMPS[comp].finals + ' The ladder updates as results are added.' : ''; });
+  dash.draw('cupl-key', e => { e.textContent = isCup() ? (COMPS[comp].finals ? COMPS[comp].finals + ' ' : '') + 'The ladder updates as results are added.' : ''; });
 })();
 
 })();

@@ -229,20 +229,30 @@
     "at": "2026-12-23T09:13:01Z",
     "by": "Claude"
    }
+  },
+  "superleague_2027": {
+   "file": "superleague_2027.csv",
+   "format": "csv",
+   "blob": "9622aff9f809be03dfcb69a33792adb0",
+   "title": "2027 Super League draw",
+   "updated": {
+    "at": "2026-12-23T09:40:00Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
-  "app.js": "9525551453d8761e",
+  "app.js": "fd0ac02ea7226eb6",
   "contracts.js": "29f094b09961f4ec",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "77967c6466581c8f",
+  "index.html": "95c413ffd4595041",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "bf9835040af4133f",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "ce7379fd9f8a0221",
-  "cups.js": "9db49638824e72be"
+  "style.css": "991a1c82227fd1a4",
+  "cups.js": "564284388210ae66"
  },
  "params": {
   "season": "2026",
