@@ -1200,3 +1200,30 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   #fixture-strip.has-cups .nrl-day-head { padding: 7px 12px 5px; }
   #fixture-strip.has-cups .nrl-fx.nrl-golink::after { font-size: 20px; }
 }
+
+/* week layout, tighter: time + tag on one line, "Home v Away" on the next, venue under */
+#fixture-strip.has-cups .nrl-fx { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 2px; padding: 7px 10px; border-radius: 10px; position: relative; }
+#fixture-strip.has-cups .nrl-fx-k { display: none; }
+#fixture-strip.has-cups .nrl-fx-d { flex: 0 0 100%; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 10.5px; color: var(--nrl-accent); }
+#fixture-strip.has-cups .nrl-fx-d .nrl-comptag { display: inline-block; order: -1; min-width: 26px; font-size: 8.5px; padding: 0 4px; }
+#fixture-strip.has-cups .nrl-fx-t { font-size: 13px; gap: 5px; white-space: nowrap; }
+#fixture-strip.has-cups .nrl-fx-t i { height: 12px; width: 3px; }
+#fixture-strip.has-cups .nrl-fx-t + .nrl-fx-t::before { content: "v"; color: var(--nrl-muted); font-weight: 500; font-size: 11px; margin-right: 1px; }
+#fixture-strip.has-cups .nrl-fx-v { flex: 0 0 100%; font-size: 10.5px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#fixture-strip.has-cups .nrl-day-games { gap: 5px; }
+#fixture-strip.has-cups .nrl-day { gap: 6px; min-width: 180px; }
+#fixture-strip.has-cups .nrl-day-head { padding: 7px 12px; }
+#fixture-strip.has-cups .nrl-day-head b { font-size: 13px; }
+#fixture-strip.has-cups .nrl-day-head span { font-size: 10.5px; }
+#fixture-strip.has-cups .nrl-fx.nrl-golink::after { content: "›"; position: absolute; top: 5px; right: 9px; margin: 0; font-size: 16px; line-height: 1; }
+@media (max-width: 640px) {
+  #fixture-strip.has-cups .nrl-fx { display: grid; grid-template-columns: 58px max-content max-content 1fr; column-gap: 6px; row-gap: 0; padding: 5px 12px; border-radius: 0; }
+  #fixture-strip.has-cups .nrl-fx-d { grid-column: 1; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 11px; margin-top: 1px; }
+  #fixture-strip.has-cups .nrl-fx-d .nrl-comptag { order: 0; }
+  #fixture-strip.has-cups .nrl-fx-t { grid-row: 1; font-size: 13px; }
+  #fixture-strip.has-cups .nrl-fx-v { grid-column: 2 / -1; grid-row: 2; font-size: 10.5px; }
+  #fixture-strip.has-cups .nrl-fx.nrl-golink::after { position: static; grid-column: 4; grid-row: 1 / span 2; justify-self: end; align-self: center; font-size: 18px; }
+  #fixture-strip.has-cups .nrl-day-head { padding: 6px 12px 4px; }
+  #fixture-strip.has-cups .nrl-day-head b { font-size: 13px; }
+  #fixture-strip.has-cups .nrl-day-head span { font-size: 10px; }
+}
