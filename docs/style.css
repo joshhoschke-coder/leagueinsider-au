@@ -1138,3 +1138,36 @@
 .nrl-dd-opt[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
 .nrl-dd-opt[aria-disabled="true"] { opacity: .45; cursor: default; }
 select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
+
+/* ---------- competition switch: NRL · NSW Cup · Queensland Cup (Draw and Ladder) ---------- */
+.nrl-comp { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; padding: 4px; width: fit-content; max-width: 100%; border: 1px solid var(--nrl-line); border-radius: 999px; background: var(--nrl-panel-2); }
+.nrl-comp-chip { appearance: none; border: 0; background: transparent; color: var(--nrl-muted); font: inherit; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background-color .2s, color .2s; }
+.nrl-comp-chip[aria-pressed="true"] { background: var(--nrl-accent, #12d27f); color: #06121f; }
+.nrl-comp-chip:focus-visible { outline: 2px solid var(--nrl-fg); outline-offset: 2px; }
+.nrl-cup { display: none; }
+.nrl-pane:has(> .nrl-comp:not([data-comp="nrl"])) > :not(.nrl-comp):not(.nrl-cup) { display: none !important; }
+.nrl-pane:has(> .nrl-comp:not([data-comp="nrl"])) > .nrl-cup { display: block; animation: nrlCupIn .28s ease-out; }
+@keyframes nrlCupIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.cup-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; min-height: 200px; touch-action: pan-y; }
+.cup-game { background: var(--nrl-panel); border: 1px solid var(--nrl-line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; }
+.cup-when { font-size: 13px; color: var(--nrl-muted); font-weight: 600; }
+.cup-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 16px; }
+.cup-team { display: inline-flex; align-items: center; gap: 6px; }
+.cup-team b { font-weight: 700; }
+.cup-team.is-win b { color: var(--nrl-accent, #12d27f); }
+.cup-sc { font-weight: 800; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.cup-v { color: var(--nrl-muted); font-size: 13px; }
+.cup-venue { font-size: 13px; color: var(--nrl-muted); }
+.cup-game.is-bye { opacity: .8; }
+.cup-lad td:nth-child(2) { white-space: nowrap; }
+.cup-lad td:nth-child(2) .nrl-cdot { margin-right: 6px; }
+@media (max-width: 640px) {
+  .nrl-comp { width: 100%; }
+  .nrl-comp-chip { flex: 1 1 0; padding: 9px 6px; font-size: 13px; }
+  .cup-teams { font-size: 15px; }
+  #cup-draw .nrl-controls { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; margin: 0 -12px 10px; padding: 8px 12px; background: var(--nrl-panel); border-bottom: 1px solid var(--nrl-line); }
+  #cup-draw .nrl-controls .nrl-btn { width: 46px; height: 46px; font-size: 22px; }
+  #cup-draw .nrl-controls .dash-select { min-height: 46px; font-size: 17px; }
+  #cup-draw .nrl-controls [data-draw="cupd-team"] { grid-column: 1 / -1; }
+  .cup-lad td:nth-child(2) { white-space: normal; }
+}

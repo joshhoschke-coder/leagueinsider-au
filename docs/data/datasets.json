@@ -209,19 +209,40 @@
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
    }
+  },
+  "nswcup_2027": {
+   "file": "nswcup_2027.csv",
+   "format": "csv",
+   "blob": "4da5c15cf31aadf1e6a9f102e353bcd0",
+   "title": "2027 NSW Cup draw",
+   "updated": {
+    "at": "2026-12-23T09:13:01Z",
+    "by": "Claude"
+   }
+  },
+  "qcup_2027": {
+   "file": "qcup_2027.csv",
+   "format": "csv",
+   "blob": "fd09e67b6837fc7945cc1235e174cab8",
+   "title": "2027 Queensland Cup draw",
+   "updated": {
+    "at": "2026-12-23T09:13:01Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
   "app.js": "7dfbf7277f5bcf58",
   "contracts.js": "29f094b09961f4ec",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "67dfb4b8b51fa976",
+  "index.html": "ca47b8c8f394d16b",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "bf9835040af4133f",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "5f1bc61d83566875"
+  "style.css": "020c804a7fb38703",
+  "cups.js": "9db49638824e72be"
  },
  "params": {
   "season": "2026",

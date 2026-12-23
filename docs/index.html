@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=5f1bc61d83">
+<link rel="stylesheet" href="style.css?v=020c804a7f">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -148,6 +148,7 @@
   </div>
 
   <div class="nrl-pane" id="season26" role="tabpanel" aria-labelledby="nav-season26" hidden="">
+  <div class="nrl-comp" data-draw="comp-draw" role="group" aria-label="Competition" data-source="nswcup_2027 qcup_2027"></div>
   <div class="nrl-yearhead">
     <span class="nrl-kicker">Draw</span>
     <h2 class="nrl-year" data-draw="s26-year-title">—</h2>
@@ -169,9 +170,27 @@
     <ul class="s26-list" data-draw="s26-games" data-source="results_2026 results_2027 scoring_2026"></ul>
   </section>
 
+  <section class="nrl-cup" id="cup-draw">
+    <div class="nrl-yearhead">
+      <span class="nrl-kicker">Draw</span>
+      <h2 class="nrl-year" data-draw="cupd-title">—</h2>
+    </div>
+    <p class="sub" data-draw="cupd-sub" data-source="nswcup_2027 qcup_2027">—</p>
+    <div class="nrl-controls">
+      <button type="button" class="nrl-btn" id="cupd-prev" aria-label="Previous round">‹</button>
+      <select class="dash-select" data-draw="cupd-round" aria-label="Round" data-source="nswcup_2027 qcup_2027"></select>
+      <button type="button" class="nrl-btn" id="cupd-next" aria-label="Next round">›</button>
+      <select class="dash-select" data-draw="cupd-team" aria-label="Club" data-source="nswcup_2027 qcup_2027"></select>
+    </div>
+    <h3 class="nrl-rh" data-draw="cupd-heading">—</h3>
+    <p class="sub" data-draw="cupd-byes"></p>
+    <ul class="cup-list" data-draw="cupd-games" data-source="nswcup_2027 qcup_2027"></ul>
+  </section>
+
   </div>
 
   <div class="nrl-pane" id="ladder27" role="tabpanel" aria-labelledby="nav-ladder27" hidden="">
+  <div class="nrl-comp" data-draw="comp-ladder" role="group" aria-label="Competition" data-source="nswcup_2027 qcup_2027"></div>
   <div class="nrl-yearhead">
     <span class="nrl-kicker">Ladder</span>
     <h2 class="nrl-year">2027 NRL ladder</h2>
@@ -191,6 +210,21 @@
     <div class="nrl-ig-panel lad27-ig" data-draw="lad27-ig"></div>
   </section>
   <p class="lad27-foot">A bye counts once every game in its round is played. The ladder updates as results are added to the draw.</p>
+  <section class="nrl-cup" id="cup-ladder">
+    <div class="nrl-yearhead">
+      <span class="nrl-kicker">Ladder</span>
+      <h2 class="nrl-year" data-draw="cupl-title">—</h2>
+    </div>
+    <h2>Standings</h2>
+    <p class="sub" data-draw="cupl-sub" data-source="nswcup_2027 qcup_2027">—</p>
+    <div class="nrl-wrap lad27-wrap">
+      <table class="lad27 cup-lad">
+        <thead><tr><th scope="col" class="c">#</th><th scope="col">Club</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n hide-sm" title="Drawn">D</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n hide-sm" title="Byes">B</th><th scope="col" class="n hide-sm" title="Points for">F</th><th scope="col" class="n hide-sm" title="Points against">A</th><th scope="col" class="n" title="Points difference">+/−</th><th scope="col" class="n pts">Pts</th></tr></thead>
+        <tbody data-draw="cupl-rows" data-source="nswcup_2027 qcup_2027"></tbody>
+      </table>
+    </div>
+    <p class="lad27-key"><span class="lad27-sw"></span><span data-draw="cupl-key"></span></p>
+  </section>
   </div>
 
   <div class="nrl-pane" id="previous" role="tabpanel" aria-labelledby="nav-previous" hidden="">
@@ -639,6 +673,7 @@
 <script src="market.js?v=566d7cb3a6"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=75f69746a2"></script>
+<script src="cups.js?v=012ba6294a"></script>
 <script src="refresh.js?v=c8f5cced40"></script>
 <script src="ig.js?v=927a5d871b"></script>
 <script src="signings-ig.js?v=e3db29b989"></script>
