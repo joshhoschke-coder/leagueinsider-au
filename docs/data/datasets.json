@@ -96,7 +96,17 @@
    "blob": "b8eb173f3ed56a0cff041b78c6b2b03a",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2026-12-23T08:20:00Z",
+    "at": "2026-12-23T09:10:23Z",
+    "by": "Claude"
+   }
+  },
+  "nswcup_2027": {
+   "file": "nswcup_2027.csv",
+   "format": "csv",
+   "blob": "4da5c15cf31aadf1e6a9f102e353bcd0",
+   "title": "2027 NSW Cup draw",
+   "updated": {
+    "at": "2026-12-23T09:30:00Z",
     "by": "Claude"
    }
   },
@@ -107,6 +117,16 @@
    "title": "2026 NRL player stats and bios",
    "updated": {
     "at": "2026-12-17T21:30:00Z",
+    "by": "Claude"
+   }
+  },
+  "qcup_2027": {
+   "file": "qcup_2027.csv",
+   "format": "csv",
+   "blob": "fd09e67b6837fc7945cc1235e174cab8",
+   "title": "2027 Queensland Cup draw",
+   "updated": {
+    "at": "2026-12-23T09:30:00Z",
     "by": "Claude"
    }
   },
@@ -146,7 +166,7 @@
    "blob": "5444cc2c527e290432de01c6bacb9962",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-23T08:20:00Z",
+    "at": "2026-12-23T09:10:23Z",
     "by": "Claude"
    }
   },
@@ -156,7 +176,17 @@
    "blob": "62ed2c9edd0e1f4904f14a047e2b3ce9",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2026-12-23T08:20:00Z",
+    "at": "2026-12-23T09:10:23Z",
+    "by": "Claude"
+   }
+  },
+  "superleague_2027": {
+   "file": "superleague_2027.csv",
+   "format": "csv",
+   "blob": "9622aff9f809be03dfcb69a33792adb0",
+   "title": "2027 Super League draw",
+   "updated": {
+    "at": "2026-12-23T09:40:00Z",
     "by": "Claude"
    }
   },
@@ -209,41 +239,12 @@
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
    }
-  },
-  "nswcup_2027": {
-   "file": "nswcup_2027.csv",
-   "format": "csv",
-   "blob": "4da5c15cf31aadf1e6a9f102e353bcd0",
-   "title": "2027 NSW Cup draw",
-   "updated": {
-    "at": "2026-12-23T09:13:01Z",
-    "by": "Claude"
-   }
-  },
-  "qcup_2027": {
-   "file": "qcup_2027.csv",
-   "format": "csv",
-   "blob": "fd09e67b6837fc7945cc1235e174cab8",
-   "title": "2027 Queensland Cup draw",
-   "updated": {
-    "at": "2026-12-23T09:13:01Z",
-    "by": "Claude"
-   }
-  },
-  "superleague_2027": {
-   "file": "superleague_2027.csv",
-   "format": "csv",
-   "blob": "9622aff9f809be03dfcb69a33792adb0",
-   "title": "2027 Super League draw",
-   "updated": {
-    "at": "2026-12-23T09:40:00Z",
-    "by": "Claude"
-   }
   }
  },
  "files": {
   "app.js": "fd0ac02ea7226eb6",
   "contracts.js": "29f094b09961f4ec",
+  "cups.js": "564284388210ae66",
   "ig.js": "fd3c39a7f1c9ae73",
   "index.html": "95c413ffd4595041",
   "ladder-ig.js": "fb5d1465fe860c34",
@@ -251,8 +252,7 @@
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "991a1c82227fd1a4",
-  "cups.js": "564284388210ae66"
+  "style.css": "991a1c82227fd1a4"
  },
  "params": {
   "season": "2026",
