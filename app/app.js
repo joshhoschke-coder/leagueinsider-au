@@ -158,6 +158,31 @@ function nrlGameLink(node, g) {
   node.onclick = () => nrlOpenGame(g);
   node.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nrlOpenGame(g); } };
 }
+// which competitions show in the Upcoming week layout (saved in this browser)
+const STRIP_COMPS = [['nrl', 'NRL'], ['nsw', 'NSW Cup'], ['qld', 'Q Cup']];
+function nrlStripComps() {
+  let v = null; try { v = JSON.parse(localStorage.getItem('leagueinsider-upcoming-comps')); } catch (_) {}
+  const on = { nrl: true, nsw: true, qld: true };
+  if (v && typeof v === 'object') STRIP_COMPS.forEach(([k]) => { if (typeof v[k] === 'boolean') on[k] = v[k]; });
+  if (!STRIP_COMPS.some(([k]) => on[k])) on.nrl = true;
+  return on;
+}
+dash.draw('strip-comps', box => {
+  box.replaceChildren();
+  const on = nrlStripComps();
+  STRIP_COMPS.forEach(([k, label]) => {
+    const b = mk('button', 'nrl-cf-chip is-' + k); b.type = 'button';
+    b.setAttribute('aria-pressed', String(on[k]));
+    b.append(mk('i'), mk('span', null, label));
+    b.onclick = () => {
+      const next = { ...nrlStripComps() }; next[k] = !next[k];
+      if (!STRIP_COMPS.some(([c]) => next[c])) return; // keep at least one on
+      try { localStorage.setItem('leagueinsider-upcoming-comps', JSON.stringify(next)); } catch (_) {}
+      dash.draw('strip-comps'); dash.draw('strip');
+    };
+    box.append(b);
+  });
+});
 dash.draw('strip', el => {
   el.replaceChildren();
   const all = drawRows('draw_2027');
@@ -172,8 +197,10 @@ dash.draw('strip', el => {
   const nrlGames = up.filter(g => g.round === up[0].round);
   const days = nrlGames.map(g => dayKey.format(new Date(g.t))).sort();
   const cups = nrlCupGames(days[0], days[days.length - 1]).filter(g => g.t > now);
-  const games = cups.length ? [...nrlGames.map(g => ({ ...g, comp: 'nrl' })), ...cups.map(g => ({ ...g, comp: g.cup }))] : nrlGames;
+  const on = nrlStripComps();
+  const games = cups.length ? [...nrlGames.map(g => ({ ...g, comp: 'nrl' })), ...cups.map(g => ({ ...g, comp: g.cup }))].filter(g => on[g.comp]) : nrlGames;
   el.classList.toggle('has-cups', !!cups.length);
+  if (!games.length) { el.textContent = 'No games for the competitions picked.'; return; }
   d3.groups(games, g => dayKey.format(new Date(g.t))).sort((a, b) => a[0].localeCompare(b[0])).forEach(([, list]) => {
     const col = mk('div', 'nrl-day'), d = new Date(list[0].t);
     const head = mk('div', 'nrl-day-head');
