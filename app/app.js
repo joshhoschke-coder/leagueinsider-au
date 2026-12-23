@@ -212,15 +212,57 @@ dash.draw('round-heading', el => {
   const team = window.nrlState.team;
   if (team) { el.textContent = team + ' · all ' + all.filter(g => g.home === team || g.away === team).length + ' games'; return; }
   const r = nrlCurrentRound(all), games = all.filter(g => g.round === r);
-  el.textContent = 'Round ' + r + (r === 11 ? ' · Magic Round' : '') + ' · ' + fmtDay.format(new Date(d3.min(games, g => g.t))) + ' – ' + fmtDay.format(new Date(d3.max(games, g => g.t))) + ' · ' + games.length + ' games';
+  const cups = nrlCupGames(...nrlRoundSpan(games)), nsw = cups.filter(g => g.cup === 'nsw').length, qld = cups.length - nsw;
+  el.textContent = 'Round ' + r + (r === 11 ? ' · Magic Round' : '') + ' · ' + fmtDay.format(new Date(d3.min(games, g => g.t))) + ' – ' + fmtDay.format(new Date(d3.max(games, g => g.t))) + ' · ' + games.length + ' NRL' + (nsw ? ' · ' + nsw + ' NSW Cup' : '') + (qld ? ' · ' + qld + ' Q Cup' : '') + ' games';
 });
+// NSW Cup and Queensland Cup games played in the same days as an NRL round (Upcoming page), all in Sydney time
+const ymdSyd = new Intl.DateTimeFormat('en-CA', { timeZone: SYD, year: 'numeric', month: '2-digit', day: '2-digit' });
+function sydLocalToUtc(date, time) { // a Sydney wall-clock time → epoch ms (AEDT or AEST, whichever matches)
+  for (const off of [11, 10]) {
+    const t = Date.parse(date + 'T' + time + ':00+' + off + ':00');
+    const back = new Intl.DateTimeFormat('en-GB', { timeZone: SYD, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(t));
+    if (back === time) return t;
+  }
+  return Date.parse(date + 'T' + time + ':00+10:00');
+}
+const CUP_NSW_TIME_VENUES = ['Preston Building Sports Complex']; // Tweed Seagulls' home ground is in NSW
+function nrlCupGames(from, to) {
+  const out = [];
+  [['nswcup_2027', 'NSW Cup', 'nsw'], ['qcup_2027', 'Q Cup', 'qld']].forEach(([id, label, k]) => {
+    const d = dash.data(id); if (d.status !== 'ok' || !d.data) return;
+    d.data.forEach(r => {
+      if (r.bye === 'yes' || !r.date || r.date < from || r.date > to) return;
+      const syd = k === 'nsw' || CUP_NSW_TIME_VENUES.includes(r.venue);
+      const tbc = !r.time;
+      const t = tbc ? Date.parse(r.date + 'T23:59:00+10:00') : syd ? sydLocalToUtc(r.date, r.time) : Date.parse(r.date + 'T' + r.time + ':00+10:00');
+      out.push({ cup: k, label, round: +r.round, home: r.home, away: r.away, venue: r.venue || 'TBA', t, tbc, day: r.date });
+    });
+  });
+  return out;
+}
+function nrlRoundSpan(games) { const days = games.map(g => ymdSyd.format(new Date(g.t))).sort(); return [days[0], days[days.length - 1]]; }
+const CUP_DOT = { 'Newtown Jets': '#2B6CC4', 'North Sydney Bears': '#D71920', 'Western Suburbs Magpies': '#C9CED6', 'Tweed Seagulls': '#2A7DE1', 'Western Clydesdales': '#2E9D57', 'Northern Pride': '#E87722', 'Sunshine Coast Falcons': '#F2C230', 'Brisbane Tigers': '#7B4BB7', 'PNG Hunters': '#E31B23', 'CQ Capras': '#0B6BCB', 'Wynnum Manly Seagulls': '#6CC4EE', 'Ipswich Jets': '#F26B21', 'Townsville Blackhawks': '#9AA3AE', 'Redcliffe Dolphins': '#E2231A', 'Norths Devils': '#B3122E', 'Souths Logan Magpies': '#D9DDE3', 'Mackay Cutters': '#A3264B', 'Burleigh Bears': '#E64B3C' };
+function cupDotCell(td, c) { const col = CUP_DOT[c] || CLUB[c]; if (!col) return; const i = mk('i', 'nrl-cdot'); i.style.background = col; td.prepend(i); }
 dash.draw('draw-rows', tb => {
   tb.replaceChildren();
   const all = drawRows('draw_2027');
   if (!all) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'muted'; td.textContent = dash.data('draw_2027').status === 'error' ? 'Could not load the 2027 draw.' : '—'; return; }
   const team = window.nrlState.team, now = Date.now();
-  (team ? all.filter(g => g.home === team || g.away === team) : all.filter(g => g.round === nrlCurrentRound(all))).sort((a, b) => a.t - b.t).forEach(g => {
-    const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(g.id);
+  const nrl = team ? all.filter(g => g.home === team || g.away === team) : all.filter(g => g.round === nrlCurrentRound(all));
+  const cups = team || !nrl.length ? [] : nrlCupGames(...nrlRoundSpan(nrl));
+  [...nrl, ...cups].sort((a, b) => a.t - b.t || (a.cup ? 1 : 0) - (b.cup ? 1 : 0)).forEach(g => {
+    const tr = tb.insertRow();
+    if (g.cup) {
+      tr.className = 'nrl-cuprow' + (g.t < now ? ' past' : '');
+      [['R' + g.round, 'n muted'], [fmtDay.format(new Date(g.t)), ''], [g.tbc ? 'TBC' : fmtTime.format(new Date(g.t)), 'muted'], [g.home, ''], [g.away, ''], [g.venue, 'muted']]
+        .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
+      const tm = document.createElement('span'); tm.className = 'nrl-dtime'; tm.textContent = tr.cells[2].textContent; tr.cells[1].append(tm);
+      cupDotCell(tr.cells[3], g.home); cupDotCell(tr.cells[4], g.away);
+      tr.cells[3].prepend(mk('span', 'nrl-comptag is-' + g.cup, g.cup === 'nsw' ? 'NSW' : 'QLD'));
+      tm.append(mk('span', 'nrl-comptag is-' + g.cup, g.cup === 'nsw' ? 'NSW' : 'QLD'));
+      return;
+    }
+    tr.dataset.key = encodeURIComponent(g.id);
     if (g.t < now) tr.className = 'past';
     [[String(g.round), 'n muted'], [fmtDay.format(new Date(g.t)), ''], [g.tbc ? 'TBC' : fmtTime.format(new Date(g.t)), 'muted'],
      [g.home, 'win' + (team === g.home ? ' hl' : '')], [g.away, team === g.away ? 'hl' : ''], [g.venue, 'muted']]
@@ -228,6 +270,7 @@ dash.draw('draw-rows', tb => {
     // phones show the kick-off time under the date, in one compact column
     const tm = document.createElement('span'); tm.className = 'nrl-dtime'; tm.textContent = tr.cells[2].textContent; tr.cells[1].append(tm);
     dotCell(tr.cells[3], g.home); dotCell(tr.cells[4], g.away);
+    if (cups.length) { tr.cells[3].prepend(mk('span', 'nrl-comptag is-nrl', 'NRL')); tm.append(mk('span', 'nrl-comptag is-nrl', 'NRL')); }
     nrlGameLink(tr, g);
   });
   tb.classList.toggle('nrl-draw-club', !!team);

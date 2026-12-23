@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=020c804a7f">
+<link rel="stylesheet" href="style.css?v=82fcc530c7">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -130,18 +130,18 @@
 
   <section id="season-2027" class="nrl-season">
     <h2>2027 season draw</h2>
-    <p class="sub"><span data-draw="sum-rounds" data-source="draw_summary" data-field="rounds" data-row="0">—</span> rounds, <span data-draw="sum-games" data-source="draw_summary" data-field="games" data-row="0">—</span> games and <span data-draw="sum-teams" data-source="draw_summary" data-field="teams" data-row="0">—</span> clubs, with the Perth Bears joining as the 18th. Rounds with fewer than nine games have byes. All times are Sydney time.</p>
+    <p class="sub"><span data-draw="sum-rounds" data-source="draw_summary" data-field="rounds" data-row="0">—</span> rounds, <span data-draw="sum-games" data-source="draw_summary" data-field="games" data-row="0">—</span> games and <span data-draw="sum-teams" data-source="draw_summary" data-field="teams" data-row="0">—</span> clubs, with the Perth Bears joining as the 18th. Rounds with fewer than nine games have byes. Each round also lists the NSW Cup and Queensland Cup games played the same days, all in kick-off order. All times are Sydney time.</p>
     <div class="nrl-controls">
       <button type="button" class="nrl-btn" id="round-prev" aria-label="Previous round">‹</button>
       <select class="dash-select" data-draw="round-select" aria-label="Round" data-source="draw_2027"></select>
       <button type="button" class="nrl-btn" id="round-next" aria-label="Next round">›</button>
       <select class="dash-select" data-draw="team-select" aria-label="Team" data-source="draw_2027"></select>
     </div>
-    <h3 class="nrl-rh" id="round-heading" data-draw="round-heading">—</h3>
+    <h3 class="nrl-rh" id="round-heading" data-draw="round-heading" data-source="draw_2027 nswcup_2027 qcup_2027">—</h3>
     <div class="nrl-wrap">
       <table data-source="draw_2027" data-row-key="id">
         <thead><tr><th data-field="round" class="n">Rd</th><th data-field="kickoff_utc">Date</th><th>Time</th><th data-field="home">Home</th><th data-field="away">Away</th><th data-field="venue">Venue</th></tr></thead>
-        <tbody data-draw="draw-rows"></tbody>
+        <tbody data-draw="draw-rows" data-source="draw_2027 nswcup_2027 qcup_2027"></tbody>
       </table>
     </div>
   </section>
@@ -669,7 +669,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=e6fdb2c8b3"></script>
+<script src="app.js?v=11d62bde1f"></script>
 <script src="market.js?v=566d7cb3a6"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=75f69746a2"></script>
