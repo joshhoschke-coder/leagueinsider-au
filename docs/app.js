@@ -500,7 +500,7 @@ window.nrlTeam = window.nrlTeam || { news: false, moves: false, squad: false, de
 window.nrlTeamShown = (key, list) => window.nrlTeam[key] ? list : list.slice(0, TEAM_TOP);
 function nrlTeamCollapse() { Object.keys(window.nrlTeam).forEach(k => { window.nrlTeam[k] = false; }); }
 function nrlTeamRedraw() {
-  ['team-list', 'team-banner', 'team-coach', 'team-games', 'team-stats-sub', 'team-stats-games', 'team-stats-head', 'team-stats-rows', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
+  ['team-list', 'team-banner', 'team-games', 'team-stats-sub', 'team-stats-games', 'team-stats-head', 'team-stats-rows', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
   nrlTeamMore(); favButtons();
 }
 function nrlTeamNews() {
@@ -537,38 +537,33 @@ document.querySelectorAll('#teams [data-more]').forEach(b => b.addEventListener(
   const k = b.dataset.more; window.nrlTeam[k] = b.dataset.expand === 'yes';
   (TEAM_DRAWS[k] || []).forEach(n => dash.draw(n)); nrlTeamMore();
 }));
+// the team title, with the head coach (contract end and time at the club, 2027 season view) beside the name
 dash.draw('team-banner', el => {
   el.replaceChildren();
   const c = squadClub(); if (!c) { el.textContent = '—'; return; }
   el.style.setProperty('--team', CLUB[c] || 'var(--nrl-accent)');
-  el.append(mk('b', null, c));
-});
-// head coach: contract end and time at the club (2027 season view)
-dash.draw('team-coach', el => {
-  el.replaceChildren();
-  const c = squadClub(), d = dash.data('coaches');
-  if (!c || d.status !== 'ok') { el.classList.add('is-empty'); return; }
-  const r = d.data.find(x => x.club === c);
-  if (!r) { el.classList.add('is-empty'); return; }
-  el.classList.remove('is-empty');
-  el.style.setProperty('--team', CLUB[c] || 'var(--nrl-accent)');
+  el.append(mk('b', 'nrl-team-name', c));
+  const d = dash.data('coaches'), r = d && d.status === 'ok' ? d.data.find(x => x.club === c) : null;
+  if (!r) return;
   const since = +r.since, until = +r.until, SEASON = 2027;
-  const head = mk('div', 'nrl-coach-head');
-  head.append(mk('span', 'nrl-coach-lbl', 'Head coach'), mk('b', 'nrl-coach-name', r.coach));
-  const stats = mk('div', 'nrl-coach-stats');
-  const stat = (lbl, big, note) => { const t = mk('div', 'nrl-coach-stat'); t.append(mk('span', 'lbl', lbl), mk('span', 'big', big)); if (note) t.append(mk('span', 'note', note)); stats.append(t); };
+  const box = mk('div', 'nrl-tb-coach');
+  const who = mk('div', 'nrl-tb-who');
+  who.append(mk('span', 'nrl-tb-lbl', 'Head coach'), mk('span', 'nrl-tb-name', r.coach));
+  const facts = mk('div', 'nrl-tb-facts');
+  const fact = (lbl, big, note) => { const f = mk('div', 'nrl-tb-fact'); f.append(mk('span', 'lbl', lbl), mk('span', 'big', big)); if (note) f.append(mk('span', 'note', note)); facts.append(f); };
   const left = until - SEASON + 1;
-  stat('Contract', 'Until end of ' + until,
-    since > SEASON ? 'Starts in ' + since + (until >= since ? ' · ' + (until - since + 1) + ' seasons' : '')
-      : left <= 1 ? '2027 is the final season of his deal' : left + ' seasons left, including 2027');
-  if (since > SEASON) stat('At the club', 'From ' + since, 'Yet to coach a game for the club');
+  fact('Contract', 'To end of ' + until,
+    since > SEASON ? 'Starts ' + since + (until >= since ? ' · ' + (until - since + 1) + ' seasons' : '')
+      : left <= 1 ? '2027 is his final season' : left + ' seasons left');
+  if (since > SEASON) fact('At the club', 'From ' + since, 'Yet to coach a game');
   else {
     const n = SEASON - since + 1;
     const ord = n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
-    stat('At the club', 'Since ' + since, n === 1 ? '2027 is his first season' : ord + ' season in 2027');
+    fact('At the club', 'Since ' + since, n === 1 ? 'First season' : ord + ' season');
   }
-  el.append(head, stats);
-  if (r.note) el.append(mk('p', 'nrl-coach-note', r.note));
+  box.append(who, facts);
+  if (r.note) box.append(mk('p', 'nrl-tb-note', r.note));
+  el.append(box);
 });
 // Teams tab: every player's tries, conversions, try assists and tackle breaks in the club's last five games
 window.nrlTStats = window.nrlTStats || { game: 'all', sort: 'pos', club: '' };
