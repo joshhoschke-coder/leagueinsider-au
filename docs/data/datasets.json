@@ -243,7 +243,7 @@
   "last5_2026": {
    "file": "last5_2026.csv",
    "format": "csv",
-   "blob": "1ad44f1c068da5b5f5ec2d7e452c54f4",
+   "blob": "371baf8769c39537a36b72cd7c9c031f",
    "title": "Last 5 games player stats (2026)",
    "updated": {
     "at": "2026-12-26T10:50:00Z",
@@ -252,17 +252,17 @@
   }
  },
  "files": {
-  "app.js": "2482e44cbbde39ac",
+  "app.js": "73faeea9f7e0fa33",
   "contracts.js": "29f094b09961f4ec",
   "cups.js": "564284388210ae66",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "cf8a7cbea01ef756",
+  "index.html": "f1654343d23577ed",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "bf9835040af4133f",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "c966bbb71b9fe3e0"
+  "style.css": "6506ef3bc21b67ac"
  },
  "params": {
   "season": "2026",

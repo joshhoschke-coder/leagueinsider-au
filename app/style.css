@@ -1251,36 +1251,56 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 }
 
 /* Teams tab: last 5 games player stats */
-.ts-games { margin: 4px 0 12px; }
-.ts-gchip { appearance: none; cursor: pointer; font: inherit; color: var(--nrl-fg); flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 12px; border-radius: 12px; line-height: 1.2; transition: background-color .2s, border-color .2s; }
-.ts-gchip b { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
-.ts-gchip span { font-size: 11px; font-weight: 600; color: var(--nrl-muted); }
+.ts-games { margin: 4px 0 14px; }
+.ts-gchip { appearance: none; cursor: pointer; font: inherit; color: var(--nrl-fg); flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 13px; border-radius: 12px; line-height: 1.2; transition: background-color .2s, border-color .2s; }
+.ts-gchip b { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.ts-gchip span { font-size: 11.5px; font-weight: 700; color: var(--nrl-muted); }
+.ts-gchip.is-w span { color: #4ADE80; }
+.ts-gchip.is-l span { color: #F87171; }
 .ts-gchip[aria-pressed="true"] { background: var(--nrl-accent); border-color: var(--nrl-accent); color: #06121f; }
-.ts-gchip[aria-pressed="true"] span { color: #06121f; opacity: .75; }
-.ts-wrap { max-height: 560px; overflow: auto; }
-.ts-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.ts-table th { position: sticky; top: 0; z-index: 1; background: var(--nrl-panel); text-align: left; padding: 0; border-bottom: 1px solid var(--nrl-line); }
-.ts-table th.n { text-align: right; }
-.ts-sort { appearance: none; border: 0; background: none; color: var(--nrl-muted); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; padding: 9px 10px; cursor: pointer; width: 100%; text-align: inherit; }
+.ts-gchip[aria-pressed="true"] span { color: #06121f; opacity: .8; }
+.ts-wrap { border: 1px solid var(--nrl-line); border-radius: 14px; overflow: hidden; }
+.ts-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ts-table th { background: var(--nrl-panel-2, var(--nrl-panel)); text-align: left; padding: 0; border-bottom: 2px solid var(--nrl-line); }
+.ts-table th.n { text-align: center; }
+.ts-sort { appearance: none; border: 0; background: none; color: var(--nrl-muted); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; padding: 11px 12px; cursor: pointer; width: 100%; text-align: inherit; white-space: nowrap; }
+.ts-sort .ts-short { display: none; }
 .ts-sort.is-on { color: var(--nrl-accent); }
 .ts-sort.is-on::after { content: " ▾"; }
-th:first-child .ts-sort.is-on::after { content: " ▴"; }
-.ts-table td { padding: 7px 10px; border-bottom: 1px solid var(--nrl-line); }
-.ts-table td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; width: 52px; }
-.ts-table td.is-zero { color: var(--nrl-muted); font-weight: 500; opacity: .7; }
-.ts-table td.is-sort { color: var(--nrl-accent); }
-.ts-table td.is-sort.is-zero { color: var(--nrl-muted); }
-.ts-name { white-space: nowrap; }
-.ts-now { margin-left: 8px; font-size: 11px; font-weight: 700; color: var(--nrl-muted); text-transform: uppercase; letter-spacing: .04em; }
-.ts-key { font-size: 12px; color: var(--nrl-muted); margin: 8px 0 0; }
+.ts-hname .ts-sort.is-on::after, .ts-hpos .ts-sort.is-on::after { content: " ▴"; }
+.ts-table td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--nrl-line) 60%, transparent); }
+.ts-table tbody tr:not(.ts-group):nth-child(even) td { background: color-mix(in srgb, var(--nrl-panel-2, #0e2140) 45%, transparent); }
+.ts-table tbody tr:not(.ts-group):hover td { background: color-mix(in srgb, var(--nrl-accent) 8%, transparent); }
+.ts-table td.n { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 16px; width: 13%; }
+.ts-table td.is-zero { color: color-mix(in srgb, var(--nrl-muted) 55%, transparent); font-weight: 500; }
+.ts-table td.is-top { color: var(--nrl-accent); font-weight: 900; }
+.ts-table td.is-sort:not(.is-zero) { background-image: linear-gradient(color-mix(in srgb, var(--nrl-accent) 9%, transparent), color-mix(in srgb, var(--nrl-accent) 9%, transparent)); }
+.ts-group td { background: transparent; padding: 14px 12px 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--nrl-accent); border-bottom: 1px solid var(--nrl-line); }
+.ts-name { font-weight: 600; }
+.ts-name .nrl-pname { font-size: 15px; }
+.ts-now { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--nrl-muted); text-transform: uppercase; letter-spacing: .04em; }
+.ts-pos { width: 56px; }
+.ts-pill { display: inline-block; min-width: 34px; padding: 3px 6px; border-radius: 6px; font-size: 11.5px; font-weight: 900; letter-spacing: .04em; text-align: center; line-height: 1.3; }
+.ts-pill.is-b { background: #1F5FB8; color: #fff; }
+.ts-pill.is-h { background: var(--nrl-accent); color: #06121f; }
+.ts-pill.is-f { background: #12804A; color: #fff; }
+.ts-pill.is-i { background: color-mix(in srgb, var(--nrl-muted) 35%, transparent); color: var(--nrl-fg); }
+.ts-key { font-size: 12.5px; color: var(--nrl-muted); margin: 10px 0 0; line-height: 1.5; }
 @media (max-width: 640px) {
   .ts-games { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
   .ts-gchip { flex: none; }
-  .ts-wrap { max-height: none; overflow: visible; }
-  .ts-table { font-size: 13px; }
-  .ts-table td { padding: 6px 6px; }
-  .ts-table td.n { width: 34px; }
-  .ts-sort { padding: 8px 6px; }
-  .ts-name { white-space: normal; }
-  .ts-now { display: block; margin: 1px 0 0; font-size: 10px; }
+  .ts-wrap { border-radius: 12px; }
+  .ts-table { font-size: 14px; }
+  .ts-sort { padding: 10px 4px; font-size: 12px; text-align: center; }
+  .ts-hname .ts-sort { text-align: left; padding-left: 10px; }
+  .ts-sort .ts-short { display: inline; }
+  .ts-sort .ts-long { display: none; }
+  .ts-table td { padding: 9px 4px; }
+  .ts-table td.ts-name { padding-left: 10px; }
+  .ts-table td.n { font-size: 15px; width: 11%; }
+  .ts-name .nrl-pname { font-size: 14px; }
+  .ts-pos { width: 40px; }
+  .ts-pill { min-width: 28px; font-size: 10.5px; padding: 3px 4px; }
+  .ts-now { font-size: 10px; }
+  .ts-group td { padding: 12px 10px 5px; font-size: 11px; }
 }

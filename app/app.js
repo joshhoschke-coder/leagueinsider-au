@@ -570,9 +570,11 @@ dash.draw('team-coach', el => {
   if (r.note) el.append(mk('p', 'nrl-coach-note', r.note));
 });
 // Teams tab: every player's tries, conversions, try assists and tackle breaks in the club's last five games
-window.nrlTStats = window.nrlTStats || { game: 'all', sort: 't', club: '' };
+window.nrlTStats = window.nrlTStats || { game: 'all', sort: 'pos', club: '' };
 const tsRows = id => { const d = dash.data(id); return d && d.status === 'ok' ? d.data : null; };
 const TS_COLS = [['t', 'T', 'Tries'], ['c', 'C', 'Conversions'], ['ta', 'TA', 'Try assists'], ['tb', 'TB', 'Tackle breaks']];
+const TS_POS = { Fullback: ['FB', 0, 'b'], Winger: ['WG', 1, 'b'], Centre: ['CE', 2, 'b'], 'Five-eighth': ['FE', 3, 'h'], Halfback: ['HB', 4, 'h'], Hooker: ['HK', 5, 'h'], Prop: ['PR', 6, 'f'], 'Second-row': ['2R', 7, 'f'], Lock: ['LK', 8, 'f'], Interchange: ['INT', 9, 'i'] };
+const TS_GROUP = { b: 'Backs', h: 'Halves and hooker', f: 'Forwards', i: 'Interchange' };
 function tsData() {
   const d = dash.data('last5_2026'), c = squadClub();
   if (!d || d.status !== 'ok' || !c) return null;
@@ -587,34 +589,36 @@ function tsData() {
   return { c, rows, games, st };
 }
 const tsShort = r => r.replace('Round ', 'R').replace('Finals Week ', 'FW').replace('Grand Final', 'GF');
+const tsRedraw = () => ['team-stats-games', 'team-stats-head', 'team-stats-rows'].forEach(n => dash.draw(n));
 dash.draw('team-stats-sub', e => {
   const t = tsData(), c = squadClub();
   if (!t) { e.textContent = dash.data('last5_2026').status === 'error' ? 'Could not load the stats.' : '—'; return; }
   if (!t.games.length) { e.textContent = 'The ' + c + ' have no 2026 games yet: their first season is 2027.'; return; }
-  e.textContent = 'Every player who played in the last five 2026 games for the ' + c + ' (' + tsShort(t.games[0].round) + ' to ' + tsShort(t.games[t.games.length - 1].round) + '), from NRL.com match stats. Pick one game, or All 5 for the totals.';
+  e.textContent = 'Every player who played in the last five 2026 games for the ' + c + ' (' + tsShort(t.games[0].round) + ' to ' + tsShort(t.games[t.games.length - 1].round) + '), from NRL.com match stats, grouped by position. Pick one game, or All 5 for the totals.';
 });
 dash.draw('team-stats-games', box => {
   box.replaceChildren();
   const t = tsData(); if (!t || !t.games.length) return;
-  const chip = (id, top, sub) => {
-    const b = mk('button', 'nrl-chip ts-gchip'); b.type = 'button';
+  const chip = (id, top, sub, cls) => {
+    const b = mk('button', 'nrl-chip ts-gchip' + (cls ? ' ' + cls : '')); b.type = 'button';
     b.setAttribute('aria-pressed', String(t.st.game === id));
     b.append(mk('b', null, top)); if (sub) b.append(mk('span', null, sub));
-    b.onclick = () => { window.nrlTStats.game = id; ['team-stats-games', 'team-stats-head', 'team-stats-rows'].forEach(n => dash.draw(n)); };
+    b.onclick = () => { window.nrlTStats.game = id; tsRedraw(); };
     box.append(b);
   };
   chip('all', 'All 5', 'totals');
-  t.games.forEach(g => chip(g.id, tsShort(g.round) + ' ' + (g.venue === 'home' ? 'v' : '@') + ' ' + g.opp, g.res || ''));
+  t.games.forEach(g => chip(g.id, tsShort(g.round) + ' ' + (g.venue === 'home' ? 'v' : '@') + ' ' + g.opp, g.res || '', g.res ? 'is-' + g.res[0].toLowerCase() : ''));
 });
+function tsCols(t) { return [['name', 'Player', 'Player', 'Player'], ['pos', 'Pos', 'Pos', 'Position'], ...(t.st.game === 'all' ? [['gp', 'GP', 'Games', 'Games played']] : []), ...TS_COLS.map(([k, s, f]) => [k, s, f, f])]; }
 dash.draw('team-stats-head', th => {
   th.replaceChildren();
   const t = tsData(); if (!t || !t.games.length) return;
   const tr = th.insertRow();
-  const cols = [['name', 'Player', 'Player'], ...(t.st.game === 'all' ? [['gp', 'GP', 'Games played']] : []), ...TS_COLS];
-  cols.forEach(([k, lab, full]) => {
-    const h = mk('th'); h.scope = 'col'; if (k !== 'name') h.className = 'n';
-    const b = mk('button', 'ts-sort' + (t.st.sort === k ? ' is-on' : ''), lab); b.type = 'button'; b.title = 'Sort by ' + full.toLowerCase();
-    if (t.st.sort === k) h.setAttribute('aria-sort', k === 'name' ? 'ascending' : 'descending');
+  tsCols(t).forEach(([k, short, long, full]) => {
+    const h = mk('th'); h.scope = 'col'; h.className = k === 'name' ? 'ts-hname' : k === 'pos' ? 'ts-hpos' : 'n';
+    const b = mk('button', 'ts-sort' + (t.st.sort === k ? ' is-on' : '')); b.type = 'button'; b.title = 'Sort by ' + full.toLowerCase();
+    b.append(mk('span', 'ts-short', short), mk('span', 'ts-long', long));
+    if (t.st.sort === k) h.setAttribute('aria-sort', k === 'name' || k === 'pos' ? 'ascending' : 'descending');
     b.onclick = () => { window.nrlTStats.sort = k; ['team-stats-head', 'team-stats-rows'].forEach(n => dash.draw(n)); };
     h.append(b); tr.append(h);
   });
@@ -624,20 +628,35 @@ dash.draw('team-stats-rows', tb => {
   const t = tsData(); if (!t || !t.games.length) return;
   const all = t.st.game === 'all', by = new Map();
   t.rows.filter(r => all || r.game_id === t.st.game).forEach(r => {
-    const p = by.get(r.player) || { name: r.player, gp: 0, t: 0, c: 0, ta: 0, tb: 0 };
+    const p = by.get(r.player) || { name: r.player, pos: r.position || 'Interchange', gp: 0, t: 0, c: 0, ta: 0, tb: 0 };
     p.gp++; p.t += +r.tries || 0; p.c += +r.conversions || 0; p.ta += +r.try_assists || 0; p.tb += +r.tackle_breaks || 0;
     by.set(r.player, p);
   });
-  const k = t.st.sort === 'gp' && !all ? 't' : t.st.sort;
-  const list = [...by.values()].sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : (b[k] - a[k]) || (b.t - a.t) || (b.tb - a.tb) || a.name.localeCompare(b.name));
-  const sq = tsRows('squads') || [];
+  const k = t.st.sort === 'gp' && !all ? 'pos' : t.st.sort;
+  const po = p => (TS_POS[p.pos] || TS_POS.Interchange)[1];
+  const list = [...by.values()].sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : k === 'pos' ? (po(a) - po(b)) || (b.gp - a.gp) || a.name.localeCompare(b.name) : (b[k] - a[k]) || (b.t - a.t) || (b.tb - a.tb) || a.name.localeCompare(b.name));
+  const fields = all ? ['gp', 't', 'c', 'ta', 'tb'] : ['t', 'c', 'ta', 'tb'];
+  const top = {}; ['t', 'c', 'ta', 'tb'].forEach(f => { top[f] = Math.max(0, ...list.map(p => p[f])); });
+  const sq = tsRows('squads') || [], ncol = fields.length + 2;
+  let grp = null;
   list.forEach(p => {
+    const [ab, , g] = TS_POS[p.pos] || TS_POS.Interchange;
+    if (k === 'pos' && g !== grp) {
+      grp = g; const hr = tb.insertRow(); hr.className = 'ts-group';
+      const hc = hr.insertCell(); hc.colSpan = ncol; hc.textContent = TS_GROUP[g];
+    }
     const tr = tb.insertRow();
     const td = tr.insertCell(); td.className = 'ts-name';
     td.append(pname(p.name, t.c));
     const now = sq.find(x => x.player === p.name && x.club === t.c) ? '' : (sq.find(x => x.player === p.name) || {}).club;
     if (now) td.append(mk('span', 'ts-now', 'now ' + now));
-    (all ? ['gp', 't', 'c', 'ta', 'tb'] : ['t', 'c', 'ta', 'tb']).forEach(f => { const c = tr.insertCell(); c.className = 'n' + (f === k ? ' is-sort' : '') + (p[f] ? '' : ' is-zero'); c.textContent = p[f]; });
+    const pc = tr.insertCell(); pc.className = 'ts-pos';
+    const pill = mk('span', 'ts-pill is-' + g, ab); pill.title = p.pos; pc.append(pill);
+    fields.forEach(f => {
+      const c = tr.insertCell(), v = p[f];
+      c.className = 'n' + (v ? '' : ' is-zero') + (f !== 'gp' && v && v === top[f] ? ' is-top' : '') + (f === k ? ' is-sort' : '');
+      c.textContent = v ? v : '–';
+    });
   });
 });
 dash.draw('team-games', ul => {
