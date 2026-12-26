@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=991a1c8222">
+<link rel="stylesheet" href="style.css?v=c966bbb71b">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -387,6 +387,21 @@
     </details>
   </section>
 
+  <section id="team-stats">
+    <details class="nrl-fold">
+    <summary><h2>Last 5 games: player stats</h2></summary>
+    <p class="sub" data-draw="team-stats-sub" data-source="last5_2026 results_2026">—</p>
+    <div class="nrl-chips ts-games" data-draw="team-stats-games" role="group" aria-label="Pick a game" data-source="last5_2026"></div>
+    <div class="nrl-wrap ts-wrap">
+      <table class="ts-table">
+        <thead data-draw="team-stats-head" data-source="last5_2026"></thead>
+        <tbody data-draw="team-stats-rows" data-source="last5_2026"></tbody>
+      </table>
+    </div>
+    <p class="ts-key">T tries · C conversions · TA try assists · TB tackle breaks · GP games played. Tap a column to sort.</p>
+    </details>
+  </section>
+
   <section id="squad-list" class="nrl-squadbox">
     <details class="nrl-fold">
     <summary><h2>Squad</h2></summary>
@@ -673,7 +688,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=d60950ae4a"></script>
+<script src="app.js?v=f835b80377"></script>
 <script src="market.js?v=566d7cb3a6"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=75f69746a2"></script>
