@@ -213,6 +213,82 @@ function nrlStripComps() {
   if (!STRIP_COMPS.some(([k]) => on[k])) on.nrl = true;
   return on;
 }
+// Upcoming: the 2027 season draw can switch between NRL, NSW Cup, Q Cup and Super League
+const UPC = { nrl: 'NRL', nsw: 'NSW Cup', qld: 'Q Cup', sl: 'Super League' };
+const UPC_SRC = { nsw: 'nswcup_2027', qld: 'qcup_2027', sl: 'superleague_2027' };
+const upcState = { nsw: { round: null, team: '' }, qld: { round: null, team: '' }, sl: { round: null, team: '' } };
+let upComp = 'nrl';
+try { const v = localStorage.getItem('leagueinsider-upcomp'); if (UPC[v]) upComp = v; } catch (_) {}
+const upcAll = k => nrlCupGames('0000-00-00', '9999-12-31').filter(g => g.cup === k);
+const upcByes = k => { const d = dash.data(UPC_SRC[k]); return d && d.status === 'ok' ? d.data.filter(r => r.bye === 'yes').map(r => ({ round: +r.round, team: r.home })) : []; };
+function upcRound(k) {
+  const st = upcState[k]; if (st.round != null) return st.round;
+  const all = upcAll(k); if (!all.length) return 1;
+  const up = all.filter(g => g.t > Date.now());
+  return up.length ? Math.min(...up.map(g => g.round)) : Math.max(...all.map(g => g.round));
+}
+const upcMax = k => Math.max(1, ...upcAll(k).map(g => g.round));
+function upcRedraw() {
+  ['upcomp', 'upc-sub', 'upc-round', 'upc-team', 'upc-heading', 'upc-rows'].forEach(n => dash.draw(n));
+  if (upComp === 'nrl') return;
+  const r = upcRound(upComp), team = upcState[upComp].team;
+  document.querySelectorAll('#upc-prev').forEach(b => { b.disabled = !!team || r <= 1; });
+  document.querySelectorAll('#upc-next').forEach(b => { b.disabled = !!team || r >= upcMax(upComp); });
+}
+dash.draw('upcomp', box => {
+  box.replaceChildren(); box.dataset.comp = upComp;
+  Object.entries(UPC).forEach(([k, lab]) => {
+    const b = mk('button', 'nrl-comp-chip', lab); b.type = 'button'; b.setAttribute('aria-pressed', String(k === upComp));
+    b.onclick = () => { if (k === upComp) return; upComp = k; try { localStorage.setItem('leagueinsider-upcomp', k); } catch (_) {} upcRedraw(); };
+    box.append(b);
+  });
+});
+dash.draw('upc-sub', e => {
+  if (upComp === 'nrl') { e.textContent = ''; return; }
+  const all = upcAll(upComp);
+  const n = new Set(all.flatMap(g => [g.home, g.away])).size;
+  e.textContent = all.length ? UPC[upComp] + ' 2027: ' + all.length + ' games over ' + upcMax(upComp) + ' rounds and ' + n + ' clubs. All times are Sydney time.' : '—';
+});
+dash.draw('upc-round', sel => {
+  sel.replaceChildren(); if (upComp === 'nrl') return;
+  const k = upComp, max = upcMax(k);
+  for (let i = 1; i <= max; i++) { const o = mk('option', null, 'Round ' + i); o.value = String(i); sel.append(o); }
+  sel.value = String(upcRound(k)); sel.disabled = !!upcState[k].team;
+  sel.onchange = () => { upcState[k].round = +sel.value; upcRedraw(); };
+});
+dash.draw('upc-team', sel => {
+  sel.replaceChildren(); if (upComp === 'nrl') return;
+  const k = upComp, o0 = mk('option', null, 'All clubs'); o0.value = ''; sel.append(o0);
+  [...new Set(upcAll(k).flatMap(g => [g.home, g.away]))].sort().forEach(t => { const o = mk('option', null, t); o.value = t; sel.append(o); });
+  sel.value = upcState[k].team;
+  sel.onchange = () => { upcState[k].team = sel.value; upcRedraw(); };
+});
+dash.draw('upc-heading', e => {
+  if (upComp === 'nrl') { e.textContent = ''; return; }
+  const k = upComp, team = upcState[k].team;
+  if (team) { e.textContent = team + ': all ' + upcAll(k).filter(g => g.home === team || g.away === team).length + ' games'; return; }
+  const r = upcRound(k), gs = upcAll(k).filter(g => g.round === r).sort((a, b) => a.t - b.t);
+  const byes = upcByes(k).filter(b => b.round === r).map(b => b.team);
+  e.textContent = 'Round ' + r + (gs.length ? ' · ' + fmtDay.format(new Date(gs[0].t)) + ' – ' + fmtDay.format(new Date(gs[gs.length - 1].t)) : '') + ' · ' + gs.length + ' games' + (byes.length ? ' · Bye: ' + byes.join(', ') : '');
+});
+dash.draw('upc-rows', tb => {
+  tb.replaceChildren(); if (upComp === 'nrl') return;
+  const k = upComp, team = upcState[k].team, now = Date.now();
+  const gs = upcAll(k).filter(g => team ? g.home === team || g.away === team : g.round === upcRound(k)).sort((a, b) => a.t - b.t);
+  tb.classList.toggle('nrl-draw-club', !!team);
+  gs.forEach(g => {
+    const tr = tb.insertRow(); if (g.t < now) tr.className = 'past';
+    const when = new Date(g.t);
+    [[g.round, 'n muted'], [fmtDay.format(when), ''], [g.tbc ? 'TBC' : fmtTime.format(when), 'muted'], [CUP_SHORT[g.home] || g.home, ''], [CUP_SHORT[g.away] || g.away, ''], [g.venue, 'muted']]
+      .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
+    const tm = mk('span', 'nrl-dtime', tr.cells[2].textContent); tr.cells[1].append(tm);
+    [3, 4].forEach(i => { const name = i === 3 ? g.home : g.away; const col = CLUB[name] || CUP_DOT[name]; if (col) { const d = mk('i', 'nrl-cdot'); d.style.background = col; tr.cells[i].prepend(d); } if (CUP_SHORT[name]) tr.cells[i].title = name; });
+  });
+});
+const upcStep = dir => { if (upComp === 'nrl' || upcState[upComp].team) return; const r = upcRound(upComp), to = Math.min(upcMax(upComp), Math.max(1, r + dir)); if (to === r) return; const go = () => { upcState[upComp].round = to; upcRedraw(); }; const box = document.querySelector('.up-cup .nrl-wrap'); window.nrlSlide && box ? window.nrlSlide(box, dir, go) : go(); };
+document.querySelectorAll('#upc-prev').forEach(b => b.addEventListener('click', () => upcStep(-1)));
+document.querySelectorAll('#upc-next').forEach(b => b.addEventListener('click', () => upcStep(1)));
+dash.onData(() => upcRedraw());
 dash.draw('strip-comps', box => {
   box.replaceChildren();
   const on = nrlStripComps();
@@ -242,7 +318,13 @@ dash.draw('strip', el => {
   const fmtDate = new Intl.DateTimeFormat('en-AU', { timeZone: SYD, day: 'numeric', month: 'short' });
   const nrlGames = up.filter(g => g.round === up[0].round);
   const days = nrlGames.map(g => dayKey.format(new Date(g.t))).sort();
-  const cups = nrlCupGames(days[0], days[days.length - 1]).filter(g => g.t > now);
+  // each other competition shows its own next round, which may fall in a different week from the NRL round
+  const cupAll = nrlCupGames('0000-00-00', '9999-12-31').filter(g => g.t > now);
+  const cups = ['nsw', 'qld', 'sl'].flatMap(k => {
+    const mine = cupAll.filter(g => g.cup === k); if (!mine.length) return [];
+    const r = Math.min(...mine.map(g => g.round));
+    return mine.filter(g => g.round === r);
+  });
   const on = nrlStripComps();
   const games = cups.length ? [...nrlGames.map(g => ({ ...g, comp: 'nrl' })), ...cups.map(g => ({ ...g, comp: g.cup }))].filter(g => on[g.comp]) : nrlGames;
   el.classList.toggle('has-cups', !!cups.length);

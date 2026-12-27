@@ -1345,3 +1345,14 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   .dcd-games { grid-template-columns: repeat(var(--n2, 1), minmax(0, 1fr)); }
   .dcd-teams { font-size: 13px; }
 }
+
+/* Upcoming: season draw competition switch */
+#season-2027:has(> .nrl-comp:not([data-comp="nrl"])) > :not(h2):not(.nrl-comp):not(.up-cup) { display: none !important; }
+#season-2027:has(> .nrl-comp:not([data-comp="nrl"])) > .up-cup { display: block; animation: nrlCupIn .28s ease-out; }
+#season-2027 > .nrl-comp { margin: 6px 0 12px; }
+@media (max-width: 640px) {
+  .up-cup .nrl-controls { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; }
+  .up-cup .nrl-controls .nrl-btn { width: 46px; height: 46px; font-size: 22px; }
+  .up-cup .nrl-controls .dash-select { min-height: 46px; }
+  .up-cup .nrl-controls [data-draw="upc-team"] { grid-column: 1 / -1; }
+}
