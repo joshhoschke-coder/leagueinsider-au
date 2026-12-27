@@ -51,7 +51,7 @@
   const maxRound = all => Math.max(...all.map(g => g.round));
 
   function redrawAll() {
-    ['comp-draw', 'comp-ladder', 'cupd-title', 'cupd-sub', 'cupd-round', 'cupd-team', 'cupd-heading', 'cupd-byes', 'cupd-games', 'cupl-title', 'cupl-sub', 'cupl-rows', 'cupl-key'].forEach(n => dash.draw(n));
+    ['comp-draw', 'comp-ladder', 'draw-cd', 'cupd-title', 'cupd-sub', 'cupd-round', 'cupd-team', 'cupd-heading', 'cupd-byes', 'cupd-games', 'cupl-title', 'cupl-sub', 'cupl-rows', 'cupl-key'].forEach(n => dash.draw(n));
     const b = (id, dis) => document.querySelectorAll('#' + id).forEach(x => { x.disabled = dis; });
     if (comp !== 'nrl') { const all = rows(comp); if (all) { const r = curRound(comp, all), team = state[comp].team; b('cupd-prev', !!team || r <= 1); b('cupd-next', !!team || r >= maxRound(all)); } }
   }

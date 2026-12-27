@@ -105,6 +105,51 @@ function nrlCupGames(from, to) {
   return out;
 }
 const COMP_TAG = { nrl: 'NRL', nsw: 'NSW', qld: 'QLD', sl: 'SL' };
+// Draw page: a small countdown to the next game of the competition picked above it. Games that kick off at the
+// same time sit side by side.
+const DCD_NAME = { nrl: 'NRL', nsw: 'NSW Cup', qld: 'Q Cup', sl: 'Super League' };
+function dcdNext() {
+  const comp = window.nrlComp ? window.nrlComp() : 'nrl';
+  if (comp === 'nrl') { const n = nextGames('draw_2027', ''); return n ? { comp, target: n.target, games: n.games.map(g => ({ home: g.home, away: g.away, venue: g.venue })) } : { comp }; }
+  const now = Date.now();
+  const up = nrlCupGames('0000-00-00', '9999-12-31').filter(g => g.cup === comp && !g.tbc && g.t > now).sort((a, b) => a.t - b.t);
+  return up.length ? { comp, target: up[0].t, games: up.filter(g => g.t === up[0].t) } : { comp };
+}
+dash.draw('draw-cd', {
+  mount: el => {
+    let key = '';
+    const tick = () => {
+      const n = dcdNext(), k = n.comp + ':' + (n.target || '') + ':' + (n.games || []).length;
+      if (k !== key) {
+        key = k; el.replaceChildren(); el.dataset.comp = n.comp;
+        const top = mk('div', 'dcd-top');
+        top.append(mk('span', 'nrl-comptag is-' + n.comp, COMP_TAG[n.comp]), mk('span', 'dcd-lbl', 'Next ' + DCD_NAME[n.comp] + (n.games && n.games.length > 1 ? ' games' : ' game')));
+        if (n.target) top.append(mk('span', 'dcd-when', fmtDay.format(new Date(n.target)) + ', ' + fmtTime.format(new Date(n.target))));
+        const clock = mk('span', 'dcd-clock'); clock.setAttribute('role', 'timer'); top.append(clock);
+        el.append(top);
+        if (!n.target) { clock.textContent = 'No upcoming games with a kick-off time'; return; }
+        const row = mk('div', 'dcd-games');
+        row.style.setProperty('--n', Math.min(n.games.length, 4)); row.style.setProperty('--n2', Math.min(n.games.length, 2));
+        n.games.forEach(g => {
+          const c = mk('div', 'dcd-game');
+          const t = mk('div', 'dcd-teams');
+          [g.home, g.away].forEach((name, i) => { if (i) t.append(mk('span', 'dcd-v', 'v')); const s = mk('span', 'dcd-team'); const d = mk('i'); d.style.background = CLUB[name] || CUP_DOT[name] || 'var(--nrl-accent)'; s.append(d, mk('b', null, CUP_SHORT[name] || name)); if (CUP_SHORT[name]) s.title = name; t.append(s); });
+          c.append(t, mk('div', 'dcd-venue', g.venue || 'Venue TBA'));
+          row.append(c);
+        });
+        el.append(row);
+      }
+      const clock = el.querySelector('.dcd-clock'); if (!n.target || !clock) return;
+      let ms = Math.max(0, n.target - Date.now());
+      const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, sec = Math.floor(ms / 1000) % 60;
+      clock.textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(sec).padStart(2, '0') + 's';
+    };
+    tick();
+    return { tick, timer: setInterval(tick, 1000) };
+  },
+  update: (el, made) => made.tick(),
+  unmount: (el, made) => clearInterval(made.timer)
+});
 function fixtureCard(g, timeOnly) {
   const card = mk('div', 'nrl-fx');
   const comp = g.comp; // set only in the Upcoming week layout, where NRL and the cups share a day

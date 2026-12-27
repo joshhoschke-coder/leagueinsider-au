@@ -1145,7 +1145,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .nrl-comp-chip[aria-pressed="true"] { background: var(--nrl-accent, #12d27f); color: #06121f; }
 .nrl-comp-chip:focus-visible { outline: 2px solid var(--nrl-fg); outline-offset: 2px; }
 .nrl-cup { display: none; }
-.nrl-pane:has(> .nrl-comp:not([data-comp="nrl"])) > :not(.nrl-comp):not(.nrl-cup) { display: none !important; }
+.nrl-pane:has(> .nrl-comp:not([data-comp="nrl"])) > :not(.nrl-comp):not(.nrl-cup):not(.nrl-dcd) { display: none !important; }
 .nrl-pane:has(> .nrl-comp:not([data-comp="nrl"])) > .nrl-cup { display: block; animation: nrlCupIn .28s ease-out; }
 @keyframes nrlCupIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .cup-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 10px; min-height: 200px; touch-action: pan-y; }
@@ -1324,4 +1324,24 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   .nrl-tb-facts { display: grid; grid-template-columns: 1fr 1fr; }
   .nrl-tb-fact { padding: 7px 10px; }
   .nrl-tb-fact .big { font-size: 14px; }
+}
+
+/* Draw page: small next-game countdown for the picked competition */
+.nrl-dcd { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border: 1px solid var(--nrl-line); border-radius: 14px; background: var(--nrl-panel); }
+.dcd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; }
+.dcd-lbl { font-weight: 800; }
+.dcd-when { color: var(--nrl-muted); font-weight: 600; }
+.dcd-clock { margin-left: auto; font-weight: 900; font-size: 15px; color: var(--nrl-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dcd-games { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 8px; }
+.dcd-game { padding: 8px 10px; border-radius: 10px; background: var(--nrl-panel-2, rgba(255,255,255,.04)); min-width: 0; }
+.dcd-teams { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-size: 14px; }
+.dcd-team { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.dcd-team i { width: 3px; height: 13px; border-radius: 2px; flex: none; }
+.dcd-v { color: var(--nrl-muted); font-size: 12px; }
+.dcd-venue { font-size: 11.5px; color: var(--nrl-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .nrl-dcd { padding: 9px 11px; }
+  .dcd-clock { font-size: 14px; }
+  .dcd-games { grid-template-columns: repeat(var(--n2, 1), minmax(0, 1fr)); }
+  .dcd-teams { font-size: 13px; }
 }
