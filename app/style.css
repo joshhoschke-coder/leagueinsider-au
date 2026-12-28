@@ -1391,7 +1391,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 
 /* Home: the countdown takes half the width on computers */
 @media (min-width: 1024px) {
-  #home > #next-game { grid-column: 1; grid-row: 1; align-self: stretch; justify-content: center; }
+  #home > #next-game { grid-column: 1; grid-row: 1; align-self: start; }
 }
 
 /* Compare tab */
