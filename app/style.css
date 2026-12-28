@@ -1356,3 +1356,35 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   .up-cup .nrl-controls .dash-select { min-height: 46px; }
   .up-cup .nrl-controls [data-draw="upc-team"] { grid-column: 1 / -1; }
 }
+ 
+/* Upcoming: one countdown per ticked competition, side by side */
+.nrl-upcds:not(.is-multi) { display: none; }
+.nrl-pane:has(> .nrl-upcds.is-multi) > #up-next-game { display: none; }
+.nrl-upcds.is-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.upcd { container-type: inline-size; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: var(--nrl-panel); border: 2px solid rgba(245,184,0,0.45); box-shadow: 0 0 24px rgba(245,184,0,0.10); }
+.upcd.is-nsw { border-color: color-mix(in srgb, #1F5FB8 70%, transparent); box-shadow: 0 0 24px rgba(31,95,184,0.14); }
+.upcd.is-qld { border-color: color-mix(in srgb, #7A1F3D 80%, transparent); box-shadow: 0 0 24px rgba(122,31,61,0.18); }
+.upcd.is-sl { border-color: color-mix(in srgb, #0E8C8C 75%, transparent); box-shadow: 0 0 24px rgba(14,140,140,0.15); }
+.upcd-top { display: flex; align-items: center; gap: 8px; }
+.upcd-lbl { font-weight: 800; font-size: 14px; }
+.upcd-round { font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(15px, 7cqi, 20px); line-height: 1.1; }
+.upcd-when { color: var(--nrl-muted); font-size: 13px; font-weight: 600; margin-top: -4px; }
+.upcd-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.upcd-unit { text-align: center; border-radius: 10px; padding: 8px 2px 6px; background: var(--nrl-panel-2); min-width: 0; }
+.upcd-unit b { display: block; font-weight: 900; font-style: italic; font-size: clamp(20px, 11cqi, 38px); line-height: 1; font-variant-numeric: tabular-nums; }
+.upcd-unit span { display: block; margin-top: 4px; color: var(--nrl-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+.upcd-match { display: flex; flex-direction: column; gap: 6px; }
+.upcd-game { padding: 7px 10px; border-radius: 10px; background: var(--nrl-panel-2, rgba(255,255,255,.04)); min-width: 0; }
+@media (max-width: 560px) {
+  .nrl-upcds.is-multi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .nrl-upcds.is-multi:has(> .upcd:only-child) { grid-template-columns: 1fr; }
+  .nrl-upcds.is-multi > .upcd:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .upcd { padding: 10px; gap: 6px; border-radius: 14px; }
+  .upcd-lbl { font-size: 12px; }
+  .upcd-unit { padding: 6px 1px 5px; border-radius: 8px; }
+  .upcd-unit span { font-size: 8.5px; letter-spacing: 0.04em; }
+  .upcd-clock { gap: 3px; }
+  .upcd-when { font-size: 11.5px; }
+  .upcd-game { padding: 6px 8px; }
+  .upcd .dcd-teams { font-size: 12.5px; }
+}

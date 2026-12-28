@@ -231,7 +231,69 @@ function nextUpcoming() {
   return { target: up[0].t, games, label };
 }
 countdown('', 'draw_2027', false, nextUpcoming);
-const UP_CD_DRAWS = ['cd-d', 'cd-h', 'cd-m', 'cd-s', 'next-round', 'next-when', 'next-match', 'next-venue'];
+const UP_CD_DRAWS = ['cd-d', 'cd-h', 'cd-m', 'cd-s', 'next-round', 'next-when', 'next-match', 'next-venue', 'up-cds'];
+// More than one competition ticked: one countdown card per competition, side by side
+function upCompNext(c) {
+  const now = Date.now();
+  const all = c === 'nrl' ? (drawRows('draw_2027') || []) : nrlCupGames('0000-00-00', '9999-12-31').filter(g => g.cup === c);
+  let up = all.filter(g => !isNaN(g.t) && g.t > now);
+  if (up.some(g => !g.tbc)) up = up.filter(g => !g.tbc);
+  if (!up.length) return { comp: c };
+  up.sort((a, b) => a.t - b.t);
+  const games = up.filter(g => g.t === up[0].t), r = games[0].round;
+  const started = all.some(g => String(g.round) === String(r) && g.t < up[0].t);
+  return { comp: c, target: up[0].t, games, tbc: games[0].tbc, label: 'Round ' + r + (started ? ' continues' : ' kicks off') };
+}
+dash.draw('up-cds', {
+  mount: el => {
+    let key = '';
+    const tick = () => {
+      const on = nrlStripComps(), comps = STRIP_COMPS.map(([k]) => k).filter(k => on[k]);
+      const multi = comps.length > 1;
+      el.classList.toggle('is-multi', multi);
+      if (!multi) { if (key) { key = ''; el.replaceChildren(); } return; }
+      const ns = comps.map(upCompNext).sort((a, b) => (a.target || Infinity) - (b.target || Infinity));
+      const k = ns.map(n => n.comp + ':' + (n.target || '') + ':' + (n.games || []).length).join('|');
+      if (k !== key) {
+        key = k; el.replaceChildren();
+        el.style.setProperty('--n', ns.length);
+        ns.forEach(n => {
+          const card = mk('div', 'upcd is-' + n.comp); card.dataset.comp = n.comp;
+          const top = mk('div', 'upcd-top');
+          top.append(mk('span', 'nrl-comptag is-' + n.comp, COMP_TAG[n.comp]), mk('span', 'upcd-lbl', DCD_NAME[n.comp]));
+          card.append(top, mk('div', 'upcd-round', n.target ? n.label : 'No upcoming games'));
+          if (n.target) {
+            card.append(mk('div', 'upcd-when', fmtDay.format(new Date(n.target)) + (n.tbc ? ', time TBC' : ', ' + fmtTime.format(new Date(n.target)))));
+            const clock = mk('div', 'upcd-clock'); clock.setAttribute('role', 'timer'); clock.setAttribute('aria-label', 'Countdown to the next ' + DCD_NAME[n.comp] + ' game');
+            [['d', 'days'], ['h', 'hrs'], ['m', 'mins'], ['s', 'secs']].forEach(([u, l]) => { const b = mk('div', 'upcd-unit'); b.append(mk('b', null, '—')); b.firstChild.dataset.u = u; b.append(mk('span', null, l)); clock.append(b); });
+            card.append(clock);
+            const m = mk('div', 'upcd-match');
+            n.games.forEach(g => {
+              const row = mk('div', 'upcd-game');
+              const t = mk('div', 'dcd-teams');
+              [g.home, g.away].forEach((name, i) => { if (i) t.append(mk('span', 'dcd-v', 'v')); const sp = mk('span', 'dcd-team'); const d = mk('i'); d.style.background = CLUB[name] || CUP_DOT[name] || 'var(--nrl-accent)'; sp.append(d, mk('b', null, CUP_SHORT[name] || name)); if (CUP_SHORT[name]) sp.title = name; t.append(sp); });
+              row.append(t, mk('div', 'dcd-venue', g.venue || 'Venue TBA'));
+              m.append(row);
+            });
+            card.append(m);
+          }
+          card._target = n.target;
+          el.append(card);
+        });
+      }
+      el.querySelectorAll('.upcd').forEach(card => {
+        if (!card._target) return;
+        const ms = Math.max(0, card._target - Date.now());
+        const v = { d: Math.floor(ms / 86400000), h: Math.floor(ms / 3600000) % 24, m: Math.floor(ms / 60000) % 60, s: Math.floor(ms / 1000) % 60 };
+        card.querySelectorAll('.upcd-unit b').forEach(b => { const x = v[b.dataset.u]; b.textContent = b.dataset.u === 'd' ? String(x) : String(x).padStart(2, '0'); });
+      });
+    };
+    tick();
+    return { tick, timer: setInterval(tick, 1000) };
+  },
+  update: (el, made) => made.tick(),
+  unmount: (el, made) => clearInterval(made.timer)
+});
 // Upcoming: the 2027 season draw can switch between NRL, NSW Cup, Q Cup and Super League
 const UPC = { nrl: 'NRL', nsw: 'NSW Cup', qld: 'Q Cup', sl: 'Super League' };
 const UPC_SRC = { nsw: 'nswcup_2027', qld: 'qcup_2027', sl: 'superleague_2027' };
