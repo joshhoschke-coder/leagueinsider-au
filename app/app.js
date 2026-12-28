@@ -1901,3 +1901,17 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     }
   });
 })();
+
+/* ---------- Socials: Instagram and Facebook links from the header ---------- */
+(function () {
+  const btn = document.getElementById('soc-btn'), menu = document.getElementById('soc-menu'), wrap = document.getElementById('nrl-socials');
+  if (!btn || !menu) return;
+  // the menu sits outside the header (the website's sticky header clips anything below it), lined up under the button
+  const place = () => { const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = menu.offsetWidth; menu.style.top = Math.round(r.bottom + 6) + 'px'; menu.style.left = Math.round(Math.min(Math.max(8, r.right - w), vw - w - 8)) + 'px'; };
+  const open = on => { menu.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', String(on)); if (on) { place(); const f = menu.querySelector('a'); if (f) f.focus({ preventScroll: true }); } };
+  btn.addEventListener('click', () => open(!menu.classList.contains('is-open')));
+  document.addEventListener('click', e => { if (menu.classList.contains('is-open') && !wrap.contains(e.target) && !menu.contains(e.target)) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { open(false); btn.focus(); } });
+  ['scroll', 'resize'].forEach(ev => window.addEventListener(ev, () => { if (menu.classList.contains('is-open')) place(); }, { passive: true }));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
+})();
