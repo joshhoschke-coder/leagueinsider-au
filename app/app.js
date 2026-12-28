@@ -609,7 +609,7 @@ const FAV_KEY = 'leagueinsider-my-team';
 function favTeam() { try { return localStorage.getItem(FAV_KEY) || ''; } catch (e) { return ''; } }
 window.nrlFavTeam = favTeam;
 // home page "My team": news and signings for the chosen club (the latest across the NRL until one is picked)
-function nrlMyTeamRedraw() { ['h-cd-d', 'h-cd-h', 'h-cd-m', 'h-cd-s', 'h-next-round', 'h-next-when', 'h-next-match', 'h-next-venue', 'mt-pick', 'mt-sub', 'mt-news-h', 'mt-moves-h', 'home-news', 'latest-moves'].forEach(n => dash.draw(n)); }
+function nrlMyTeamRedraw() { ['h-cd-d', 'h-cd-h', 'h-cd-m', 'h-cd-s', 'h-next-round', 'h-next-when', 'h-next-match', 'h-next-venue', 'mt-pick', 'mt-sub', 'mt-recap', 'mt-news-h', 'mt-moves-h', 'home-news', 'latest-moves'].forEach(n => dash.draw(n)); }
 window.nrlMyTeamRedraw = nrlMyTeamRedraw;
 function setFavTeam(c) { try { if (c) localStorage.setItem(FAV_KEY, c); else localStorage.removeItem(FAV_KEY); } catch (e) { /* storage blocked: choice lasts this visit only */ } }
 function favButtons() {
@@ -637,7 +637,48 @@ dash.draw('mt-pick', sel => {
 });
 dash.draw('mt-sub', el => {
   const c = favTeam();
-  el.textContent = c ? 'The latest news and moves for the ' + c + '. Change your team any time.' : "Pick your team to see its news and signings here. Until then, here's the latest across the NRL.";
+  el.textContent = c ? '' : "Pick your team for a recap of its last season, plus its news and signings. Until then, here's the latest across the NRL.";
+});
+// My team: a short recap of the club's last season, from the final ladder, finals results and player stats
+dash.draw('mt-recap', el => {
+  el.replaceChildren();
+  const c = favTeam(); el.style.setProperty('--team', CLUB[c] || 'var(--nrl-accent)'); if (!c) return;
+  const rows = id => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data : null; };
+  const lad = rows('ladder'), fin = rows('finals'), ps = rows('player_stats');
+  if (!lad) { el.append(mk('p', 'mt-rc-txt', dash.data('ladder').status === 'error' ? 'Could not load last season.' : 'Loading…')); return; }
+  const yrs = [...new Set(lad.map(r => +r.season))].sort((a, b) => b - a), y = yrs[0];
+  const me = lad.find(r => +r.season === y && r.team === c), prev = lad.find(r => +r.season === y - 1 && r.team === c);
+  const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  const head = mk('div', 'mt-rc-head');
+  head.append(mk('span', 'mt-rc-k', y + ' season'));
+  el.append(head);
+  if (!me) { el.append(mk('p', 'mt-rc-txt', 'The ' + c + " didn't play in " + y + '. ' + (c === 'Bears' ? 'The Perth Bears join the NRL in 2027.' : ''))); return; }
+  const pos = +me.pos, w = +me.won, l = +me.lost, d = +me.drawn, pd = +me.pd;
+  const chips = mk('div', 'mt-rc-chips');
+  const chip = (big, small, cls) => { const b = mk('div', 'mt-rc-chip' + (cls ? ' ' + cls : '')); b.append(mk('b', null, big), mk('span', null, small)); chips.append(b); };
+  chip(ord(pos), 'on the ladder', pos <= 8 ? 'is-good' : '');
+  chip(w + '–' + l + (d ? '–' + d : ''), 'won–lost' + (d ? '–drawn' : ''));
+  chip((pd > 0 ? '+' : '') + pd, 'points diff', pd > 0 ? 'is-good' : pd < 0 ? 'is-bad' : '');
+  chip(me.finish || 'Missed finals', 'finish', me.finish === 'Premiers' ? 'is-gold' : '');
+  head.append(chips);
+  const bits = [];
+  let s1 = 'The ' + c + ' finished ' + ord(pos) + ' with ' + w + (w === 1 ? ' win' : ' wins') + ' from ' + me.played + ' games';
+  if (prev) { const pp = +prev.pos; s1 += pp === pos ? ', the same spot as ' + (y - 1) : ', ' + (pp > pos ? 'up' : 'down') + ' from ' + ord(pp) + ' in ' + (y - 1); }
+  bits.push(s1 + '.');
+  const games = (fin || []).filter(r => +r.season === y && (r.winner === c || r.loser === c)).sort((a, b) => (a.week || '').localeCompare(b.week || ''));
+  if (games.length) {
+    const lower = g => g.stage.charAt(0).toLowerCase() + g.stage.slice(1);
+    const parts = games.map(g => g.winner === c ? 'beat the ' + g.loser + ' ' + g.winner_score + '–' + g.loser_score + ' in the ' + lower(g) : 'lost the ' + lower(g) + ' to the ' + g.winner + ' ' + g.winner_score + '–' + g.loser_score);
+    const last = parts.pop();
+    bits.push('In the finals they ' + (parts.length ? parts.join(', ') + ', then ' : '') + last + (me.finish === 'Premiers' ? ' to win the premiership.' : '.'));
+  } else if (pos > 8) bits.push('They missed the finals' + (me.finish === 'Wooden spoon' ? ' and took the wooden spoon.' : '.'));
+  const mine = (ps || []).filter(r => r.team_2026 === c && +r.gp);
+  if (mine.length) {
+    const top = k => mine.reduce((a, b) => (+b[k] || 0) > (+a[k] || 0) ? b : a);
+    const tt = top('t'), tp = top('p');
+    bits.push('Top try scorer: ' + tt.player + ' (' + tt.t + '). Top points: ' + tp.player + ' (' + tp.p + ').');
+  }
+  el.append(mk('p', 'mt-rc-txt', bits.join(' ')));
 });
 dash.draw('mt-news-h', el => { const c = favTeam(); el.textContent = c ? c + ' news' : 'Latest NRL news'; });
 dash.draw('mt-moves-h', el => { const c = favTeam(); el.textContent = c ? c + ' signings' : 'Latest signings'; });
