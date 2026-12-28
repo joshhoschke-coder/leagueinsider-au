@@ -178,6 +178,7 @@
       form.forEach(c => pills.append(mk2('i', 's26-pill is-' + c.toLowerCase(), c)));
       row.append(pills); body.append(row);
     });
+    const kk = mk2('p', 's26-key', 'Rd round · GF grand final · W win, L loss, D draw · last 5 results, oldest first'); body.append(kk);
     det.append(body);
     return det;
   }

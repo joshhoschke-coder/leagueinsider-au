@@ -360,6 +360,7 @@
       row.append(pills);
       body.append(row);
     });
+    body.append(el('p', 's26-key', 'Rd round · GF grand final · W win, L loss, D draw · last 5 results, oldest first'));
     det.append(body);
     return det;
   }

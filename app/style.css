@@ -1610,3 +1610,4 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 }
 .cup-game { align-content: start; }
 .cup-game .s26-h2h { margin-top: 2px; }
+.s26-key { margin: 2px 0 0; font-size: 10.5px; line-height: 1.4; color: var(--nrl-muted); opacity: .8; }
