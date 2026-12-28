@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=c02c27f23b">
+<link rel="stylesheet" href="style.css?v=e2a5ae56b1">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -62,6 +62,10 @@
 <option value="el">Ελληνικά</option>
 </select></div><div id="google_translate_element" hidden></div>
   </header>
+  <div class="nrl-search" id="nrl-search" role="search">
+    <label class="srch-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="srch-sr">Search</span><input type="search" id="srch-q" placeholder="Search players, teams or news" autocomplete="off" spellcheck="false" aria-controls="srch-panel" aria-expanded="false"></label>
+    <div class="srch-panel" id="srch-panel" data-draw="search-results" data-source="squads player_stats news" aria-live="polite"></div>
+  </div>
 
   <div class="nrl-pane" id="home" role="tabpanel" aria-labelledby="nav-home">
   <section class="nrl-next" id="next-game">
@@ -739,7 +743,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=2dc195c330"></script>
+<script src="app.js?v=cb7852d381"></script>
 <script src="market.js?v=0733d4e7a8"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=75f69746a2"></script>

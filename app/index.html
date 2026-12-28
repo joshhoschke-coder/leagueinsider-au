@@ -20,6 +20,10 @@
     </div>
     <button type="button" class="nrl-reset" id="nrl-reset" title="Clear filters and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Reset</button>
   </header>
+  <div class="nrl-search" id="nrl-search" role="search">
+    <label class="srch-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="srch-sr">Search</span><input type="search" id="srch-q" placeholder="Search players, teams or news" autocomplete="off" spellcheck="false" aria-controls="srch-panel" aria-expanded="false"></label>
+    <div class="srch-panel" id="srch-panel" data-draw="search-results" data-source="squads player_stats news" aria-live="polite"></div>
+  </div>
 
   <div class="nrl-pane" id="home" role="tabpanel" aria-labelledby="nav-home">
   <section class="nrl-next" id="next-game">

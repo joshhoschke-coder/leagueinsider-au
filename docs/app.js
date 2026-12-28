@@ -1759,4 +1759,77 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
   });
 })();
 
+/* ---------- Search: players, teams and words in news headlines ---------- */
+(function () {
+  const wrap = document.getElementById('nrl-search'), q = document.getElementById('srch-q');
+  if (!wrap || !q) return;
+  const rows = id => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data : null; };
+  const norm = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const TEAM_ALIAS = { Broncos: 'Brisbane', Raiders: 'Canberra', Bulldogs: 'Canterbury Bankstown', Sharks: 'Cronulla Sutherland', Dolphins: 'Redcliffe', Titans: 'Gold Coast', 'Sea Eagles': 'Manly Warringah', Storm: 'Melbourne', Knights: 'Newcastle', Cowboys: 'North Queensland', Eels: 'Parramatta', Panthers: 'Penrith', Rabbitohs: 'South Sydney Souths', Dragons: 'St George Illawarra Saints', Roosters: 'Sydney Easts Eastern Suburbs', Warriors: 'New Zealand Auckland', 'Wests Tigers': 'Wests Balmain', Bears: 'Perth North Sydney' };
+  let term = '';
+  const open = on => { wrap.classList.toggle('is-open', on); q.setAttribute('aria-expanded', String(on)); };
+  q.addEventListener('input', () => { term = q.value; open(!!norm(term)); dash.draw('search-results'); });
+  q.addEventListener('focus', () => { if (norm(q.value)) open(true); });
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { if (q.value) { q.value = ''; term = ''; dash.draw('search-results'); } open(false); } });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) open(false); });
+  wrap.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const items = [...wrap.querySelectorAll('.srch-item')]; if (!items.length) return;
+    e.preventDefault();
+    const i = items.indexOf(document.activeElement);
+    const n = e.key === 'ArrowDown' ? (i < 0 ? 0 : Math.min(items.length - 1, i + 1)) : (i <= 0 ? -1 : i - 1);
+    (n < 0 ? q : items[n]).focus();
+  });
+  const done = () => { open(false); q.blur(); };
+  // every typed word must start a word of the name, the team or the story's headline, summary or clubs
+  const wordsHit = (toks, text) => { const w = text.split(' '); return toks.every(t => w.some(x => x.startsWith(t))); };
+  function group(box, title, n) { const g = mk('div', 'srch-group'); const h = mk('div', 'srch-gh'); h.append(mk('span', null, title), mk('span', 'srch-n', String(n))); g.append(h); box.append(g); return g; }
+  dash.draw('search-results', box => {
+    box.replaceChildren();
+    const s = norm(term); if (!s) return;
+    const toks = s.split(' ').filter(Boolean);
+    const sq = rows('squads') || [], ps = rows('player_stats') || [], news = rows('news') || [];
+    // players: 2027 squads first, then anyone who played in 2026
+    const seen = new Map();
+    sq.forEach(r => { if (r.player && !seen.has(r.player) && !(+r.first_year > 2027 && sq.some(x => x.player === r.player && !(+x.first_year > 2027)))) seen.set(r.player, { row: r, club: r.club, pos: '' }); });
+    ps.forEach(r => { if (!r.player || !+r.gp) return; const e = seen.get(r.player); if (e) e.pos = r.position || r.pos_2026 || ''; else seen.set(r.player, { row: { player: r.player, club: '' }, club: r.team_2026 || '', pos: r.position || r.pos_2026 || '', past: true }); });
+    const players = [...seen.values()].filter(p => wordsHit(toks, norm(p.row.player))).sort((a, b) => (norm(b.row.player).startsWith(s) - norm(a.row.player).startsWith(s)) || a.row.player.localeCompare(b.row.player));
+    const clubs = [...new Set(sq.map(r => r.club))].filter(Boolean);
+    const teams = clubs.filter(c => wordsHit(toks, norm(c + ' ' + (TEAM_ALIAS[c] || '')))).sort();
+    const stories = news.filter(r => wordsHit(toks, norm(r.headline + ' ' + (r.summary || '') + ' ' + (r.teams || '').replace(/;/g, ' ')))).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (!players.length && !teams.length && !stories.length) { box.append(mk('p', 'srch-none', 'Nothing found for “' + term.trim() + '”.')); return; }
+    if (teams.length) {
+      const g = group(box, 'Teams', teams.length);
+      teams.slice(0, 6).forEach(c => {
+        const b = mk('button', 'srch-item srch-team'); b.type = 'button';
+        const dot = mk('i'); dot.style.background = CLUB[c] || 'var(--nrl-accent)';
+        b.append(dot, mk('b', null, c), mk('span', 'srch-meta', TEAM_ALIAS[c] ? TEAM_ALIAS[c].split(' ').slice(0, 2).join(' ') : ''));
+        b.onclick = () => { done(); window.nrlSquad.club = c; nrlTeamCollapse(); document.querySelectorAll('#nav-teams').forEach(n => n.click()); nrlTeamRedraw(); };
+        g.append(b);
+      });
+    }
+    if (players.length) {
+      const g = group(box, 'Players', players.length);
+      players.slice(0, 8).forEach(p => {
+        const b = mk('button', 'srch-item srch-player'); b.type = 'button';
+        const dot = mk('i'); dot.style.background = CLUB[p.club] || 'var(--nrl-muted)';
+        b.append(dot, mk('b', null, p.row.player), mk('span', 'srch-meta', [p.past ? (p.club ? p.club + ' in 2026' : '') : p.club, p.pos].filter(Boolean).join(' · ')));
+        b.onclick = () => { done(); window.nrlPlayerPop(p.row, q); };
+        g.append(b);
+      });
+      if (players.length > 8) g.append(mk('p', 'srch-more', players.length - 8 + ' more: keep typing to narrow it down.'));
+    }
+    if (stories.length) {
+      const g = group(box, 'News', stories.length);
+      stories.slice(0, 8).forEach(r => {
+        const a = mk('a', 'srch-item srch-story'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+        a.append(mk('b', null, r.headline), mk('span', 'srch-meta', [r.source, r.date ? fmtDay.format(new Date(r.date + 'T12:00:00')) : ''].filter(Boolean).join(' · ')));
+        a.onclick = () => done();
+        g.append(a);
+      });
+      if (stories.length > 8) g.append(mk('p', 'srch-more', stories.length - 8 + ' older stories also match.'));
+    }
+  });
+})();
+
 })();
