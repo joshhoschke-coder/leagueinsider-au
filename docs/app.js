@@ -49,8 +49,8 @@ function nextGames(id, team) {
   return { target: up[0].t, games: up.filter(g => g.t === up[0].t) };
 }
 // byTeam: count down to the next game of the club picked under My team (any game until one is picked)
-function countdown(p, id, byTeam) {
-  const nx = () => nextGames(id, byTeam ? favTeam() : '');
+function countdown(p, id, byTeam, pick) {
+  const nx = pick || (() => nextGames(id, byTeam ? favTeam() : ''));
   const units = { d: [86400000, Infinity], h: [3600000, 24], m: [60000, 60], s: [1000, 60] };
   Object.entries(units).forEach(([u, [size, mod]]) => {
     dash.draw(p + 'cd-' + u, {
@@ -71,6 +71,7 @@ function countdown(p, id, byTeam) {
   });
   dash.draw(p + 'next-match', el => { const n = nx(); el.textContent = n ? n.games.map(g => g.home + ' v ' + g.away).join(' & ') : '—'; });
   dash.draw(p + 'next-round', el => { const n = nx(); const t = byTeam ? favTeam() : '';
+    if (n && n.label) { el.textContent = n.label; return; }
     el.textContent = !n ? (t ? 'No ' + t + ' games left' : '—') : t ? t + ' play next · Round ' + n.games[0].round : 'Round ' + n.games[0].round + ' kicks off'; });
   dash.draw(p + 'next-when', el => {
     const n = nx();
@@ -80,7 +81,6 @@ function countdown(p, id, byTeam) {
   });
   dash.draw(p + 'next-venue', el => { const n = nx(); el.textContent = n ? n.games[0].venue : '—'; });
 }
-countdown('', 'draw_2027');
 countdown('h-', 'draw_2027', true);
 
 // NSW Cup and Queensland Cup games on the same days as the next NRL round (Upcoming week layout), all in Sydney time
@@ -213,6 +213,26 @@ function nrlStripComps() {
   if (!STRIP_COMPS.some(([k]) => on[k])) on.nrl = true;
   return on;
 }
+// Upcoming tab countdown: the next game in any competition ticked in the week filter below it
+const UP_COMP_NAME = { nrl: 'NRL', nsw: 'NSW Cup', qld: 'Q Cup', sl: 'Super League' };
+function nextUpcoming() {
+  const on = nrlStripComps(), now = Date.now(), all = [];
+  if (on.nrl) (drawRows('draw_2027') || []).forEach(g => all.push({ ...g, comp: 'nrl' }));
+  nrlCupGames('0000-00-00', '9999-12-31').forEach(g => { if (on[g.cup]) all.push({ ...g, comp: g.cup }); });
+  let up = all.filter(g => !isNaN(g.t) && g.t > now);
+  if (up.some(g => !g.tbc)) up = up.filter(g => !g.tbc); // a game with no time yet can't anchor a countdown
+  if (!up.length) return null;
+  up.sort((a, b) => a.t - b.t);
+  const games = up.filter(g => g.t === up[0].t), onlyNrl = STRIP_COMPS.every(([k]) => k === 'nrl' ? on[k] : !on[k]);
+  const label = [...new Set(games.map(g => g.comp))].map(c => {
+    const r = games.find(g => g.comp === c).round;
+    const started = all.some(g => g.comp === c && String(g.round) === String(r) && g.t < up[0].t);
+    return (onlyNrl ? '' : UP_COMP_NAME[c] + ' ') + 'Round ' + r + (started ? ' continues' : ' kicks off');
+  }).join(' & ');
+  return { target: up[0].t, games, label };
+}
+countdown('', 'draw_2027', false, nextUpcoming);
+const UP_CD_DRAWS = ['cd-d', 'cd-h', 'cd-m', 'cd-s', 'next-round', 'next-when', 'next-match', 'next-venue'];
 // Upcoming: the 2027 season draw can switch between NRL, NSW Cup, Q Cup and Super League
 const UPC = { nrl: 'NRL', nsw: 'NSW Cup', qld: 'Q Cup', sl: 'Super League' };
 const UPC_SRC = { nsw: 'nswcup_2027', qld: 'qcup_2027', sl: 'superleague_2027' };
@@ -300,7 +320,7 @@ dash.draw('strip-comps', box => {
       const next = { ...nrlStripComps() }; next[k] = !next[k];
       if (!STRIP_COMPS.some(([c]) => next[c])) return; // keep at least one on
       try { localStorage.setItem('leagueinsider-upcoming-comps', JSON.stringify(next)); } catch (_) {}
-      dash.draw('strip-comps'); dash.draw('strip');
+      dash.draw('strip-comps'); dash.draw('strip'); UP_CD_DRAWS.forEach(n => dash.draw(n));
     };
     box.append(b);
   });
