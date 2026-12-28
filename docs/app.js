@@ -1216,18 +1216,21 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (section === 'home' || section === 'news-pane' || section === 'teams' || section === 'compare') return section;
+  if (['home', 'news-pane', 'teams', 'compare', 'more'].includes(section)) return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
+// tabs that live under More: the More button stays lit while one of them is open
+const NRL_MORE = ['more', 'previous', 'compare', 'tipping'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
   document.querySelectorAll('.nrl-pane').forEach(p => { p.hidden = p.id !== id; });
-  document.querySelectorAll('.nrl-nav').forEach(t => { t.setAttribute('aria-selected', String(t.dataset.tab === section)); });
+  const inMore = NRL_MORE.includes(section);
+  document.querySelectorAll('.nrl-nav').forEach(t => { t.setAttribute('aria-selected', String(t.dataset.tab === section || (t.dataset.tab === 'more' && inMore))); });
   document.querySelectorAll('.nrl-lg').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.league === league)); });
   if (push) dash.setLink(id);
 }
-document.querySelectorAll('.nrl-nav').forEach(t => t.addEventListener('click', () => {
+document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back').forEach(t => t.addEventListener('click', () => {
   window.nrlUI.section = t.dataset.tab;
   nrlShow(true); window.scrollTo({ top: 0 });
 }));

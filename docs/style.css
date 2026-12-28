@@ -1463,3 +1463,17 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   .nrl-nav { font-size: 9px; letter-spacing: -0.01em; }
   .nrl-nav svg { width: 20px; height: 20px; }
 }
+
+/* More tab: a menu of the less-used sections */
+.nrl-mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; margin-top: 12px; }
+.nrl-mlink { font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; border: 1px solid var(--nrl-line); background: var(--nrl-panel-2); min-height: 76px; }
+.nrl-mlink:hover { border-color: color-mix(in srgb, var(--nrl-accent) 60%, var(--nrl-line)); }
+.nrl-mlink:focus-visible, .nrl-back:focus-visible { outline: 2px solid var(--nrl-accent); outline-offset: 3px; }
+.nrl-mlink > svg { flex: none; width: 40px; height: 40px; padding: 9px; box-sizing: border-box; border-radius: 12px; background: var(--nrl-accent-soft); fill: none; stroke: var(--nrl-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nrl-mlink .ml-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nrl-mlink .ml-txt b { font-size: 16px; font-weight: 800; }
+.nrl-mlink .ml-txt span { font-size: 13px; color: var(--nrl-muted); line-height: 1.35; }
+.nrl-mlink > i { font-style: normal; font-size: 24px; color: var(--nrl-muted); }
+.nrl-back { font: inherit; align-self: flex-start; justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 6px 14px 6px 8px; margin-bottom: 4px; border-radius: 999px; border: 1px solid var(--nrl-line); background: transparent; color: var(--nrl-muted); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.nrl-back:hover { color: var(--nrl-fg); }
+.nrl-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

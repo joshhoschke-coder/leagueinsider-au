@@ -23,11 +23,11 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=4a6e9f0fd8">
+<link rel="stylesheet" href="style.css?v=96a9c1a9a0">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
-.nrl-bottomnav{grid-template-columns:repeat(8,1fr)}
+.nrl-bottomnav{grid-template-columns:repeat(7,1fr)}
 .nrl-reset svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .nrl .nrl-homelink{color:inherit;text-decoration:none;cursor:pointer}.nrl-mark .nrl-homelink{display:block}.nrl-homelink:focus-visible{outline:2px solid var(--nrl-accent);outline-offset:4px;border-radius:6px}
 </style>
@@ -248,7 +248,8 @@
   </section>
   </div>
 
-  <div class="nrl-pane" id="previous" role="tabpanel" aria-labelledby="nav-previous" hidden="">
+  <div class="nrl-pane" id="previous" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
   <div class="nrl-p26" id="p26-season">
   <div class="nrl-yearhead">
     <span class="nrl-kicker">Previous season</span>
@@ -382,7 +383,8 @@
   </section>
   </div>
 
-  <div class="nrl-pane" id="compare" role="tabpanel" aria-labelledby="nav-compare" hidden="">
+  <div class="nrl-pane" id="compare" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
   <section id="cmp">
     <h2>Compare players</h2>
     <p class="sub">Pick two players to see their 2026 averages side by side, with their contracts and time in the NRL.</p>
@@ -393,6 +395,24 @@
       <datalist id="cmp-names" data-draw="cmp-names" data-source="player_stats squads"></datalist>
     </div>
     <div class="cmp-out" data-draw="cmp-out" data-source="player_stats squads careers" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="more" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <section id="more-menu">
+    <h2>More</h2>
+    <div class="nrl-mgrid">
+      <button type="button" class="nrl-mlink" data-tab="compare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg>
+        <span class="ml-txt"><b>Compare players</b><span>Two players side by side: 2026 averages, contracts and NRL careers.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="previous">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
+        <span class="ml-txt"><b>Previous years</b><span>The 2026 season and earlier: ladders, finals, awards and records.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+    </div>
   </section>
   </div>
 
@@ -703,10 +723,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v18"></path></svg>
       <span>Ladder</span>
     </button>
-    <button type="button" class="nrl-nav" role="tab" id="nav-previous" data-tab="previous" aria-selected="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg>
-      <span>Previous years</span>
-    </button>
     <button type="button" class="nrl-nav" role="tab" id="nav-news" data-tab="news-pane" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h10M7 17h6"></path></svg>
       <span>News</span>
@@ -715,15 +731,15 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 4 2.2 4 5"></path></svg>
       <span>Teams</span>
     </button>
-    <button type="button" class="nrl-nav" role="tab" id="nav-compare" data-tab="compare" aria-selected="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg>
-      <span>Compare</span>
+    <button type="button" class="nrl-nav" role="tab" id="nav-more" data-tab="more" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+      <span>More</span>
     </button>
   </nav>
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=6e5a1d0f11"></script>
+<script src="app.js?v=2dc195c330"></script>
 <script src="market.js?v=566d7cb3a6"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=75f69746a2"></script>
