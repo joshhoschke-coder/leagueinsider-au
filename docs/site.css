@@ -53,3 +53,7 @@ body { background: transparent; }
   .nrl { padding-bottom: 8px; }
   .site-foot { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
+
+/* Last updated, in the footer */
+.site-upd { display: block; margin-bottom: 6px; } .site-upd .lbl { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: 11.5px; } .site-upd b { color: #F2F5F9; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nrl-bar > .nrl-socials { margin-left: auto; }

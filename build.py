@@ -53,7 +53,10 @@ def main():
     banner = open(os.path.join(SHELL, 'insider-banner.html'), encoding='utf-8').read()
     # the banner and footer go inside the page column, just above the menu,
     # so the phone menu stays pinned at the bottom of the screen over them
-    foot = '<footer class="site-foot">LeagueInsider.au is an independent fan site and isn\'t affiliated with the NRL or its clubs. Follow <a href="https://www.instagram.com/leagueinsider.au/">@leagueinsider.au</a>.</footer>'
+    # "Last updated" moves from the header to the footer
+    body, n = re.subn(r'\s*<div class="nrl-updated" id="last-updated">.*?</div>\s*</div>', '', body, count=1, flags=re.S)
+    assert n == 1, 'header Last updated not found'
+    foot = '<footer class="site-foot"><span class="site-upd" id="last-updated"><span class="lbl">Last updated</span> <b data-draw="last-updated">—</b></span>LeagueInsider.au is an independent fan site and isn\'t affiliated with the NRL or its clubs. Follow <a href="https://www.instagram.com/leagueinsider.au/">@leagueinsider.au</a>.</footer>'
     k = body.find('<nav class="nrl-bottomnav"')
     if k < 0:
         body = body + banner + foot
