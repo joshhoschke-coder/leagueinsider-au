@@ -626,15 +626,39 @@ document.querySelectorAll('#team-fav').forEach(b => b.addEventListener('click', 
   setFavTeam(c === favTeam() ? '' : c);
   favButtons(); dash.draw('team-list'); dash.draw('lad27-rows'); nrlMyTeamRedraw();
 }));
-dash.draw('mt-pick', sel => {
+// My team picker: the same club buttons as the Teams tab, opening from a button that shows your team
+let mtOpen = false;
+function mtSet(open) {
+  mtOpen = open;
+  const el = document.getElementById('mt-pick'); if (!el) return;
+  el.classList.toggle('is-open', open);
+  const b = el.querySelector('.mt-dd-btn'); if (b) b.setAttribute('aria-expanded', String(open));
+  if (open) { const cur = el.querySelector('.mt-dd-list [aria-pressed="true"]') || el.querySelector('.mt-dd-list .nrl-team'); if (cur) setTimeout(() => cur.focus({ preventScroll: true }), 0); }
+}
+function mtPick(c) { setFavTeam(c); mtSet(false); favButtons(); dash.draw('team-list'); dash.draw('lad27-rows'); nrlMyTeamRedraw(); const b = document.querySelector('#mt-pick .mt-dd-btn'); if (b) b.focus({ preventScroll: true }); }
+const mtPaint = (el, c) => { if (CLUB[c]) { el.style.setProperty('--team', CLUB[c]); el.style.setProperty('--team-ink', teamInk(CLUB[c])); } };
+dash.draw('mt-pick', box => {
+  box.replaceChildren();
   const rows = squadRows();
   const clubs = rows ? [...new Set(rows.map(r => r.club))].sort() : Object.keys(CLUB).sort();
   const fav = favTeam();
   if (fav && !clubs.includes(fav)) clubs.push(fav);
-  sel.replaceChildren(new Option('Pick your team…', ''), ...clubs.map(c => new Option(c, c)));
-  sel.value = fav;
-  sel.onchange = () => { setFavTeam(sel.value); favButtons(); dash.draw('team-list'); dash.draw('lad27-rows'); nrlMyTeamRedraw(); };
+  const btn = mk('button', 'nrl-team mt-dd-btn' + (fav ? '' : ' is-empty')); btn.type = 'button';
+  btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', String(mtOpen)); btn.setAttribute('aria-labelledby', 'mt-pick-lbl mt-pick-cur');
+  const cur = mk('span', null, fav || 'Pick your team…'); cur.id = 'mt-pick-cur';
+  const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chev.setAttribute('viewBox', '0 0 24 24'); chev.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M6 9l6 6 6-6'); chev.append(path);
+  btn.append(cur, chev);
+  if (fav) { mtPaint(btn, fav); btn.setAttribute('aria-pressed', 'true'); }
+  btn.onclick = () => mtSet(!mtOpen);
+  const list = mk('div', 'mt-dd-list'); list.setAttribute('role', 'group'); list.setAttribute('aria-label', 'Pick your team');
+  clubs.forEach(c => { const o = mk('button', 'nrl-team', c); o.type = 'button'; o.setAttribute('aria-pressed', String(c === fav)); mtPaint(o, c); o.onclick = () => mtPick(c); list.append(o); });
+  if (fav) { const x = mk('button', 'mt-dd-clear', 'No team'); x.type = 'button'; x.onclick = () => mtPick(''); list.append(x); }
+  box.append(btn, list);
+  box.classList.toggle('is-open', mtOpen);
 });
+document.addEventListener('click', e => { const el = document.getElementById('mt-pick'); if (mtOpen && el && !el.contains(e.target)) mtSet(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && mtOpen) { mtSet(false); const b = document.querySelector('#mt-pick .mt-dd-btn'); if (b) b.focus(); } });
 dash.draw('mt-sub', el => {
   const c = favTeam();
   el.textContent = c ? '' : "Pick your team for a recap of its last season, plus its news and signings. Until then, here's the latest across the NRL.";
@@ -650,7 +674,7 @@ dash.draw('mt-recap', el => {
   const me = lad.find(r => +r.season === y && r.team === c), prev = lad.find(r => +r.season === y - 1 && r.team === c);
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   const head = mk('div', 'mt-rc-head');
-  head.append(mk('span', 'mt-rc-k', y + ' season'));
+  const top = mk('div', 'mt-rc-top'); if (window.nrlTeamTag) top.append(window.nrlTeamTag(c)); top.append(mk('span', 'mt-rc-k', y + ' season')); head.append(top);
   el.append(head);
   if (!me) { el.append(mk('p', 'mt-rc-txt', 'The ' + c + " didn't play in " + y + '. ' + (c === 'Bears' ? 'The Perth Bears join the NRL in 2027.' : ''))); return; }
   const pos = +me.pos, w = +me.won, l = +me.lost, d = +me.drawn, pd = +me.pd;
@@ -680,8 +704,9 @@ dash.draw('mt-recap', el => {
   }
   el.append(mk('p', 'mt-rc-txt', bits.join(' ')));
 });
-dash.draw('mt-news-h', el => { const c = favTeam(); el.textContent = c ? c + ' news' : 'Latest NRL news'; });
-dash.draw('mt-moves-h', el => { const c = favTeam(); el.textContent = c ? c + ' signings' : 'Latest signings'; });
+const mtHead = (el, c, word, none) => { el.replaceChildren(); if (c && window.nrlTeamTag) el.append(window.nrlTeamTag(c), word); else el.textContent = c ? c + ' ' + word : none; };
+dash.draw('mt-news-h', el => mtHead(el, favTeam(), 'news', 'Latest NRL news'));
+dash.draw('mt-moves-h', el => mtHead(el, favTeam(), 'signings', 'Latest signings'));
 dash.draw('squad-club', sel => {
   const rows = squadRows();
   const clubs = rows ? [...new Set(rows.map(r => r.club))].sort() : [];
@@ -1260,7 +1285,7 @@ function paneId(section, league) {
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
-const NRL_MORE = ['more', 'previous', 'compare', 'tipping'];
+const NRL_MORE = ['more', 'previous', 'compare'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
@@ -1294,6 +1319,7 @@ dash.draw('home-news', ul => {
   const fav = favTeam();
   const rows = d.data.filter(r => (r.league || 'NRL') === 'NRL')
     .filter(r => !fav || (r.teams || '').split(';').map(s => s.trim()).includes(fav))
+    .filter(r => (r.teams || '').split(';').filter(t => t.trim()).length <= 3) // round-ups tagging lots of clubs stay on the News tab
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.id.localeCompare(b.id)).slice(0, 3);
   if (!rows.length) { ul.append(mk('li', 'nrl-story', fav ? 'No recent stories about the ' + fav + ' yet.' : 'No recent stories yet.')); return; }
   rows.forEach(r => {

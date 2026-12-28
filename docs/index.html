@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=1f859181dc">
+<link rel="stylesheet" href="style.css?v=c78315f9ef">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -68,6 +68,7 @@
   <div class="srch-panel" id="srch-panel" data-draw="search-results" data-source="squads player_stats news" aria-live="polite"></div>
 
   <div class="nrl-pane" id="home" role="tabpanel" aria-labelledby="nav-home">
+  <div class="home-col home-col-a">
   <section class="nrl-next" id="next-game">
     <div class="nrl-cd-top">
       <span class="nrl-kicker"><span data-draw="h-next-round" data-source="draw_2027">—</span></span>
@@ -85,7 +86,7 @@
   <section id="home-myteam" class="nrl-newsbox">
     <details class="nrl-fold" open>
     <summary><h2>My team</h2></summary>
-    <div class="nrl-mt-pick"><label for="mt-pick">Your team</label><select id="mt-pick" class="dash-select" data-draw="mt-pick" data-source="squads"></select></div>
+    <div class="nrl-mt-pick"><span class="mt-lbl" id="mt-pick-lbl">Your team</span><div class="mt-dd" id="mt-pick" data-draw="mt-pick" data-source="squads"></div></div>
     <p class="sub" data-draw="mt-sub"></p>
     <div class="mt-recap" data-draw="mt-recap" data-source="ladder finals player_stats"></div>
     <div class="nrl-mt-grid">
@@ -94,14 +95,11 @@
       <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
       <button type="button" class="nrl-more" id="home-news-all">See all news</button>
     </div>
-    <div id="latest-signings">
-      <h3 class="nrl-mt-h"><span data-draw="mt-moves-h"></span></h3>
-      <ul class="nrl-moves" data-draw="latest-moves" data-source="signings"></ul>
-      <button type="button" class="nrl-more" id="latest-all">See every signing</button>
-    </div>
     </div>
     </details>
   </section>
+  </div>
+  <div class="home-col home-col-b">
   <section id="team-lists">
     <h2>Team lists</h2>
     <p class="sub">From NRL.com. Round 1 sides are named on the Tuesday of Round 1 week.</p>
@@ -116,6 +114,13 @@
       </table>
     </div>
   </section>
+  <section id="home-signings">
+    <h2 class="hm-sg-h" data-draw="mt-moves-h"></h2>
+    <p class="sub">The three most recent signings and re-signings.</p>
+    <ul class="hm-moves" data-draw="latest-moves" data-source="signings"></ul>
+    <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+  </section>
+  </div>
   </div>
 
   <div class="nrl-pane" id="current" role="tabpanel" aria-labelledby="nav-current" hidden="">
@@ -744,9 +749,9 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=6dce5b4e4d"></script>
+<script src="app.js?v=f91fdb7c49"></script>
 <script src="market.js?v=9ab35de89e"></script>
-<script src="contracts.js?v=8a93fc7600"></script>
+<script src="contracts.js?v=799c070a5b"></script>
 <script src="season26.js?v=75f69746a2"></script>
 <script src="cups.js?v=a6eb25827f"></script>
 <script src="refresh.js?v=c8f5cced40"></script>

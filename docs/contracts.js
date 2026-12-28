@@ -258,26 +258,21 @@
       .sort((a, b) => b.r.date.localeCompare(a.r.date) || a.i - b.i).slice(0, 3).map(x => x.r);
     if (!rows.length) { ul.append(mk('li', 'nrl-move', fav ? 'No signings or re-signings for the ' + fav + ' yet.' : 'No signings yet.')); return; }
     rows.forEach(r => {
-      // the same move card as the signings tracker on the News tab
-      if (window.nrlMoveItem) { ul.append(window.nrlMoveItem(r)); return; }
-      const li = mk('li', 'nrl-move'); li.dataset.key = encodeURIComponent(r.id);
-      const t = Date.parse(r.date + 'T00:00:00Z');
-      li.append(mk('div', 'nrl-move-d', isNaN(t) ? '' : fmtMoveDay(new Date(t))));
-      const body = mk('div', 'nrl-move-b');
-      const top = mk('div', 'nrl-move-top');
-      top.append(mk('b', null, r.player), mk('span', 'nrl-badge ' + (r.move === 'Signed' ? 'is-moved' : r.move === 'Re-signed' ? 'is-signed' : 'is-avail'), r.move));
-      if (r.reported === 'yes') top.append(mk('span', 'nrl-badge is-reported', 'Reported'));
-      if (r.new === 'yes') top.append(mk('span', 'nrl-new', 'New'));
-      let where;
-      if (r.move === 'Retired') where = 'Retires from ' + r.from_club;
-      else if (r.move === 'Released') where = 'Released by the ' + r.from_club + (r.to_club ? ' · joins ' + r.to_club : '');
-      else if (r.move === 'Re-signed') where = 'Stays at ' + r.to_club;
-      else if (!r.from_club) where = 'Joins ' + r.to_club;
-      else where = r.from_club + ' → ' + r.to_club;
-      const line = mk('div', 'nrl-move-l');
-      const dot = mk('i'); dot.style.background = CLUB[r.to_club || r.from_club] || 'var(--nrl-muted)';
-      line.append(window.nrlTeamTag ? window.nrlTeamTag(r.to_club || r.from_club) : dot, mk('span', null, where + (r.until ? ' · until ' + r.until : '')));
-      body.append(top, line); li.append(body); ul.append(li);
+      // Home: compact rows, sized like the team lists table beside them
+      const li = mk('li', 'hm-mv'); li.dataset.key = encodeURIComponent(r.id);
+      const t0 = Date.parse(r.date + 'T00:00:00Z');
+      li.append(mk('span', 'hm-mv-d', isNaN(t0) ? '' : fmtMoveDay(new Date(t0))));
+      const mid = mk('div', 'hm-mv-b');
+      const nm = window.nrlPName ? window.nrlPName(r.player, r.to_club || r.from_club) : mk('b', null, r.player);
+      nm.classList.add('hm-mv-n');
+      const wh = mk('div', 'hm-mv-w');
+      const club = r.to_club || r.from_club;
+      if (window.nrlTeamTag && club) wh.append(window.nrlTeamTag(club));
+      const where = r.move === 'Retired' ? 'Retiring' : r.move === 'Released' ? 'Released by ' + r.from_club : r.move === 'Re-signed' ? 'Re-signed' + (r.until ? ' to ' + r.until : '') : (r.from_club ? 'from ' + r.from_club : 'New signing') + (r.until ? ' · to ' + r.until : '') + (r.from_year && +r.from_year > 2027 ? ' · from ' + r.from_year : '');
+      wh.append(mk('span', null, where));
+      mid.append(nm, wh);
+      const st = mk('span', 'nrl-badge ' + (r.move === 'Signed' ? 'is-moved' : r.move === 'Re-signed' ? 'is-signed' : 'is-avail'), r.reported === 'yes' ? 'Reported' : r.move);
+      li.append(mid, st); ul.append(li);
     });
   });
   document.querySelectorAll('#latest-all').forEach(b => b.addEventListener('click', () => {

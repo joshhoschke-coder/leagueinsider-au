@@ -17,9 +17,7 @@ IN = os.path.join(ROOT, 'incoming')
 MANIFEST = os.path.join(ROOT, 'data', 'datasets.json')
 PARAMS = {'season': '2026', 'wseason': '2026'}
 
-# The dashboard's Tipping tab is private: its datasets and files (every id starting "tipping")
-# and the blocks of index.html between these markers never come to this repository or the website.
-PRIVATE = 'tipping'
+# Blocks of index.html between these markers are dashboard-only and never come to the website.
 PRIVATE_BLOCK = re.compile(r'<!-- dashboard-only:start -->.*?<!-- dashboard-only:end -->\n?', re.S)
 
 def load(p, default):
@@ -72,17 +70,15 @@ def prepare(dpath, fpath):
     shutil.rmtree(IN, ignore_errors=True)
     os.makedirs(os.path.join(IN, 'app'))
     os.makedirs(os.path.join(IN, 'data'))
-    sets = [d for d in read_docs(dpath) if not d['id'].startswith(PRIVATE)]
+    sets = read_docs(dpath)
     json.dump(sets, open(os.path.join(IN, 'datasets.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     files = []
     for f in read_docs(fpath):
         text = (f['data'] or {}).get('text')
-        if not isinstance(text, str) or '/' in f['id'] or f['id'].startswith('.') or f['id'].startswith(PRIVATE):
+        if not isinstance(text, str) or '/' in f['id'] or f['id'].startswith('.'):
             continue
         if f['id'] == 'index.html':
             text = PRIVATE_BLOCK.sub('', text)
-            if PRIVATE in text:
-                sys.exit('the private Tipping tab is still in index.html after removing the dashboard-only blocks: not syncing')
         open(os.path.join(IN, 'app', f['id']), 'w', encoding='utf-8').write(text)
         files.append({'id': f['id'], 'version': hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]})
     json.dump(files, open(os.path.join(IN, 'files.json'), 'w', encoding='utf-8'))

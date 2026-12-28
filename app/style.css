@@ -619,8 +619,8 @@
 
   /* Home: countdown, then My team across the page with news and signings side by side */
   #home:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 24px; align-items: start; }
-  #home > #next-game { grid-column: 1 / span 2; grid-row: 1; }
-  #home > #home-myteam { grid-column: 1 / span 2; grid-row: 2; }
+  #home .home-col > #next-game { grid-column: 1 / span 2; grid-row: 1; }
+  #home .home-col > #home-myteam { grid-column: 1 / span 2; grid-row: 2; }
   #home-myteam .nrl-mt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   #home-myteam .nrl-mt-grid > #latest-signings { margin-top: 0; }
   .nrl-next { padding: 24px; border-radius: 18px; gap: 14px; }
@@ -801,7 +801,7 @@
 #team-lists .nrl-tiles { margin-bottom: var(--cds-gap-md); }
 @media (min-width: 1024px) {
   #home:not([hidden]) { grid-template-rows: auto 1fr; }
-  #home > #team-lists { grid-column: 2; grid-row: 1; align-self: stretch; }
+  #home .home-col > #team-lists { grid-column: 2; grid-row: 1; align-self: stretch; }
   #teamnews > #signings-tracker { grid-column: 1 / -1; }
 }
 
@@ -1391,7 +1391,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 
 /* Home: the countdown takes half the width on computers */
 @media (min-width: 1024px) {
-  #home > #next-game { grid-column: 1; grid-row: 1; align-self: start; }
+  #home .home-col > #next-game { grid-column: 1; grid-row: 1; align-self: start; }
 }
 
 /* Compare tab */
@@ -1481,15 +1481,15 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 /* Home on computers: team lists sit beside the countdown, compact so the two boxes match */
 .tl-count { display: none; }
 @media (min-width: 1024px) {
-  #home > #team-lists .nrl-tiles { display: none; }
-  #home > #team-lists .tl-count { display: inline; color: var(--nrl-muted); font-weight: 600; }
-  #home > #team-lists h2 { margin-bottom: 2px; }
-  #home > #team-lists td, #home > #team-lists th { padding-top: 7px; padding-bottom: 7px; }
-  #home > #next-game .nrl-clock .num { font-size: clamp(40px, 4.4vw, 60px); }
+  #home .home-col > #team-lists .nrl-tiles { display: none; }
+  #home .home-col > #team-lists .tl-count { display: inline; color: var(--nrl-muted); font-weight: 600; }
+  #home .home-col > #team-lists h2 { margin-bottom: 2px; }
+  #home .home-col > #team-lists td, #home .home-col > #team-lists th { padding-top: 7px; padding-bottom: 7px; }
+  #home .home-col > #next-game .nrl-clock .num { font-size: clamp(40px, 4.4vw, 60px); }
 }
 @media (min-width: 1024px) and (max-width: 1239px) {
-  #home > #team-lists table { font-size: 13px; }
-  #home > #team-lists td, #home > #team-lists th { padding-left: 6px; padding-right: 6px; }
+  #home .home-col > #team-lists table { font-size: 13px; }
+  #home .home-col > #team-lists td, #home .home-col > #team-lists th { padding-left: 6px; padding-right: 6px; }
 }
 
 /* Search bar under the header: players, teams and news headlines */
@@ -1527,7 +1527,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 }
 @media (min-width: 1024px) {
   #home:not([hidden]) { grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr); }
-  #home > #team-lists table { width: 100%; }
+  #home .home-col > #team-lists table { width: 100%; }
 }
 
 /* Home: My team sits under the countdown, condensed, with a recap of last season */
@@ -1545,9 +1545,9 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 @media (max-width: 560px) { .mt-rc-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) {
   #home:not([hidden]) { grid-template-rows: auto 1fr; }
-  #home > #next-game { grid-column: 1; grid-row: 1; }
-  #home > #home-myteam { grid-column: 1; grid-row: 2; align-self: start; padding: 18px 22px; }
-  #home > #team-lists { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  #home .home-col > #next-game { grid-column: 1; grid-row: 1; }
+  #home .home-col > #home-myteam { grid-column: 1; grid-row: 2; align-self: start; padding: 18px 22px; }
+  #home .home-col > #team-lists { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
   #home-myteam h2 { font-size: 18px; }
   #home-myteam .nrl-mt-grid { column-gap: 16px; }
   #home-myteam .nrl-mt-h { margin: 12px 0 6px; font-size: 12.5px; }
@@ -1561,3 +1561,50 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 }
 #home-myteam .nrl-news .nrl-story:nth-child(n+3), #home-myteam .nrl-moves > li:nth-child(n+3) { display: none; }
 .nrl-mt-pick label { white-space: nowrap; }
+
+/* My team picker: club buttons in the Teams tab style */
+.mt-lbl { font-weight: 700; color: var(--nrl-muted); font-size: 14px; white-space: nowrap; }
+.mt-dd { position: relative; }
+.mt-dd-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 200px; min-height: 44px; }
+.mt-dd-btn.is-empty { --team: var(--nrl-muted); font-style: normal; text-transform: none; font-weight: 700; color: var(--nrl-muted); }
+.mt-dd-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.mt-dd.is-open .mt-dd-btn svg { transform: rotate(180deg); }
+.mt-dd-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: min(540px, calc(100vw - 48px)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 10px; border-radius: 16px; border: 1px solid var(--nrl-line); background: var(--nrl-panel); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }
+.mt-dd:not(.is-open) .mt-dd-list { display: none; }
+.mt-dd-list .nrl-team { min-height: 42px; padding: 8px 12px; font-size: 13.5px; }
+.mt-dd-clear { grid-column: 1 / -1; font: inherit; font-size: 13px; font-weight: 700; color: var(--nrl-muted); background: transparent; border: 1px dashed var(--nrl-line); border-radius: 12px; min-height: 40px; cursor: pointer; }
+.mt-dd-clear:hover { color: var(--nrl-fg); }
+.mt-rc-top { display: flex; align-items: center; gap: 2px; }
+.nrl-mt-h .nrl-team-tag { font-size: 12px; vertical-align: middle; }
+@media (max-width: 560px) {
+  .mt-dd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mt-dd-btn { min-width: 180px; }
+}
+
+/* Home: signings box under the team lists, compact rows */
+.hm-sg-h { display: flex; align-items: center; gap: 2px; }
+.hm-sg-h .nrl-team-tag { font-size: 13px; }
+#home-signings .sub { margin-top: 2px; }
+.hm-moves { list-style: none; margin: 10px 0 0; padding: 0; }
+.hm-mv { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-bottom: 1px solid var(--nrl-line); }
+.hm-mv-d { font-size: 13px; color: var(--nrl-muted); font-weight: 600; }
+.hm-mv-b { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hm-mv-n { font-weight: 800; font-size: 15px; justify-self: start; text-align: left; }
+.hm-mv-w { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; font-size: 13px; color: var(--nrl-muted); }
+.hm-mv-w .nrl-team-tag { font-size: 10.5px; padding: 4px 7px 4px 6px; margin-right: 6px; }
+.hm-mv .nrl-badge { white-space: nowrap; }
+#home-signings .nrl-more { margin-top: 12px; }
+#home-myteam .nrl-mt-grid { display: block; }
+@media (min-width: 1024px) {
+  #home .home-col > #team-lists { grid-row: 1; align-self: stretch; }
+  #home .home-col > #home-signings { grid-column: 2; grid-row: 2; align-self: start; }
+}
+
+/* Home: two columns that stack on their own (countdown and My team | team lists and signings) */
+.home-col { display: flex; flex-direction: column; gap: var(--cds-gap-xl, 24px); min-width: 0; }
+@media (min-width: 1024px) {
+  #home:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr); grid-template-rows: auto; gap: 24px; align-items: start; }
+  #home > .home-col-a { grid-column: 1; grid-row: 1; }
+  #home > .home-col-b { grid-column: 2; grid-row: 1; }
+  #home .home-col > section { margin: 0; }
+}
