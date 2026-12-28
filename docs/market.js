@@ -124,7 +124,7 @@
       return [{ games: games.length, named: games.filter(g => named.has(g.home)).length }];
     }
   });
-  ['games', 'named'].forEach(f => dash.draw('r1-' + f, el => { const d = dash.data('r1_lists'); text(el, d.status === 'ok' && d.data && d.data[0] ? d.data[0][f] : null); }));
+  ['games', 'named', 'games-h', 'named-h'].forEach(n => { const f = n.replace('-h', ''); dash.draw('r1-' + n, el => { const d = dash.data('r1_lists'); text(el, d.status === 'ok' && d.data && d.data[0] ? d.data[0][f] : null); }); });
   const fmtDay = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' });
   dash.draw('r1-rows', tb => {
     tb.replaceChildren();

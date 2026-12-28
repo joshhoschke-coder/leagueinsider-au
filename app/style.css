@@ -800,8 +800,8 @@
 /* Home: team lists under the countdown, news and signings */
 #team-lists .nrl-tiles { margin-bottom: var(--cds-gap-md); }
 @media (min-width: 1024px) {
-  #home:not([hidden]) { grid-template-rows: auto 1fr auto; }
-  #home > #team-lists { grid-column: 1 / -1; grid-row: 3; }
+  #home:not([hidden]) { grid-template-rows: auto 1fr; }
+  #home > #team-lists { grid-column: 2; grid-row: 1; align-self: stretch; }
   #teamnews > #signings-tracker { grid-column: 1 / -1; }
 }
 
@@ -1391,7 +1391,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 
 /* Home: the countdown takes half the width on computers */
 @media (min-width: 1024px) {
-  #home > #next-game { justify-self: center; width: 50%; }
+  #home > #next-game { grid-column: 1; grid-row: 1; align-self: stretch; justify-content: center; }
 }
 
 /* Compare tab */
@@ -1477,3 +1477,17 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .nrl-back { font: inherit; align-self: flex-start; justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 6px 14px 6px 8px; margin-bottom: 4px; border-radius: 999px; border: 1px solid var(--nrl-line); background: transparent; color: var(--nrl-muted); font-size: 13.5px; font-weight: 700; cursor: pointer; }
 .nrl-back:hover { color: var(--nrl-fg); }
 .nrl-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Home on computers: team lists sit beside the countdown, compact so the two boxes match */
+.tl-count { display: none; }
+@media (min-width: 1024px) {
+  #home > #team-lists .nrl-tiles { display: none; }
+  #home > #team-lists .tl-count { display: inline; color: var(--nrl-muted); font-weight: 600; }
+  #home > #team-lists h2 { margin-bottom: 2px; }
+  #home > #team-lists td, #home > #team-lists th { padding-top: 7px; padding-bottom: 7px; }
+  #home > #next-game .nrl-clock .num { font-size: clamp(40px, 4.4vw, 60px); }
+}
+@media (min-width: 1024px) and (max-width: 1239px) {
+  #home > #team-lists table { font-size: 13px; }
+  #home > #team-lists td, #home > #team-lists th { padding-left: 6px; padding-right: 6px; }
+}

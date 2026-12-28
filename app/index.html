@@ -36,6 +36,20 @@
     <div class="nrl-cd-match"><b data-draw="h-next-match" data-source="draw_2027">—</b> · <span data-draw="h-next-venue" data-source="draw_2027">—</span></div>
     <p class="sub">Sydney time. Counts to your team's next game once you pick one under My team. Where a kick-off time isn't announced yet, the clock counts to the start of that day.</p>
   </section>
+  <section id="team-lists">
+    <h2>Team lists</h2>
+    <p class="sub">From NRL.com. Round 1 sides are named on the Tuesday of Round 1 week.</p>
+    <div class="nrl-tiles">
+      <div class="nrl-tile"><div class="lbl">Round 1 team lists</div><div class="big"><span data-draw="r1-named" data-source="r1_lists" data-field="named" data-row="0">—</span> of <span data-draw="r1-games" data-source="r1_lists" data-field="games" data-row="0">—</span></div><div class="note">games named</div></div>
+    </div>
+    <h3 class="nrl-rh">Round 1, 2027<span class="tl-count"> · <span data-draw="r1-named-h" data-source="r1_lists" data-field="named" data-row="0">—</span> of <span data-draw="r1-games-h" data-source="r1_lists" data-field="games" data-row="0">—</span> games named</span></h3>
+    <div class="nrl-wrap">
+      <table data-source="draw_2027" data-row-key="id">
+        <thead><tr><th data-field="kickoff_utc">Date</th><th data-field="home">Home</th><th data-field="away">Away</th><th>Team lists</th></tr></thead>
+        <tbody data-draw="r1-rows"></tbody>
+      </table>
+    </div>
+  </section>
   <section id="home-myteam" class="nrl-newsbox">
     <details class="nrl-fold" open>
     <summary><h2>My team</h2></summary>
@@ -54,20 +68,6 @@
     </div>
     </div>
     </details>
-  </section>
-  <section id="team-lists">
-    <h2>Team lists</h2>
-    <p class="sub">From NRL.com. Round 1 sides are named on the Tuesday of Round 1 week.</p>
-    <div class="nrl-tiles">
-      <div class="nrl-tile"><div class="lbl">Round 1 team lists</div><div class="big"><span data-draw="r1-named" data-source="r1_lists" data-field="named" data-row="0">—</span> of <span data-draw="r1-games" data-source="r1_lists" data-field="games" data-row="0">—</span></div><div class="note">games named</div></div>
-    </div>
-    <h3 class="nrl-rh">Round 1, 2027</h3>
-    <div class="nrl-wrap">
-      <table data-source="draw_2027" data-row-key="id">
-        <thead><tr><th data-field="kickoff_utc">Date</th><th data-field="home">Home</th><th data-field="away">Away</th><th>Team lists</th></tr></thead>
-        <tbody data-draw="r1-rows"></tbody>
-      </table>
-    </div>
   </section>
   </div>
 
