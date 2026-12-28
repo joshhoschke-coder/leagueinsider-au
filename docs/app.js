@@ -1216,7 +1216,7 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (section === 'home' || section === 'news-pane' || section === 'teams') return section;
+  if (section === 'home' || section === 'news-pane' || section === 'teams' || section === 'compare') return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 function nrlShow(push) {
@@ -1638,6 +1638,122 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     const s = e.target.matches && e.target.matches(SEL) ? e.target : null; if (!s) return;
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp' || (e.altKey && e.key === 'ArrowDown')) { e.preventDefault(); open(s); }
   }, true);
+})();
+
+/* ---------- Compare tab: two players side by side (2026 per-game averages, contracts, NRL careers) ---------- */
+(function () {
+  const ia = document.getElementById('cmp-a'), ib = document.getElementById('cmp-b');
+  if (!ia || !ib) return;
+  const KEY = 'leagueinsider-compare';
+  const rows = id => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data : null; };
+  const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) {}
+  ia.value = typeof saved.a === 'string' ? saved.a : 'Nathan Cleary';
+  ib.value = typeof saved.b === 'string' ? saved.b : 'Jahrome Hughes';
+  function names() {
+    const out = new Map();
+    (rows('squads') || []).forEach(r => { if (r.player && !out.has(r.player)) out.set(r.player, r.club); });
+    (rows('player_stats') || []).forEach(r => { if (r.player && num(r.gp) && !out.has(r.player)) out.set(r.player, r.team_2026 || ''); });
+    return out;
+  }
+  const pick = v => { const n = names(), k = (v || '').trim().toLowerCase(); for (const name of n.keys()) if (name.toLowerCase() === k) return name; return ''; };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ a: ia.value.trim(), b: ib.value.trim() })); } catch (_) {} }
+  [ia, ib].forEach(inp => {
+    inp.addEventListener('input', () => { if (pick(inp.value) || !inp.value.trim()) { save(); dash.draw('cmp-out'); } });
+    inp.addEventListener('change', () => { save(); dash.draw('cmp-out'); });
+  });
+  document.getElementById('cmp-swap').addEventListener('click', () => { const t = ia.value; ia.value = ib.value; ib.value = t; save(); dash.draw('cmp-out'); });
+  dash.draw('cmp-names', el => {
+    el.replaceChildren();
+    [...names().entries()].sort((x, y) => x[0].localeCompare(y[0])).forEach(([n, club]) => { const o = mk('option'); o.value = n; if (club) o.label = club; el.append(o); });
+  });
+  const age = dob => {
+    const b = new Date(dob + 'T00:00:00'); if (isNaN(b)) return null;
+    const n = new Date(); let a = n.getFullYear() - b.getFullYear();
+    if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
+    return a;
+  };
+  function contract(name) {
+    const sq = (rows('squads') || []).filter(r => r.player === name);
+    if (!sq.length) return { text: 'Not in a 2027 NRL squad', club: '' };
+    const now = sq.find(r => !(+r.first_year > 2027)) || null, later = sq.filter(r => +r.first_year > 2027).sort((x, y) => +x.first_year - +y.first_year)[0];
+    const parts = [];
+    if (now) {
+      const opt = window.nrlOptTxt ? window.nrlOptTxt(now) : '';
+      parts.push((+now.last_year ? 'Until the end of ' + now.last_year : 'End year not reported') + (opt ? ' · ' + opt : ''));
+      if (now.leaving_to && !later) parts.push('Leaving for the ' + now.leaving_to);
+    }
+    if (later) parts.push((now ? 'Then the ' : 'Joins the ') + later.club + ' from ' + later.first_year + (+later.last_year ? ' to ' + later.last_year : ''));
+    return { text: parts.join('. '), club: (now || later).club, years: now && +now.last_year ? +now.last_year - 2026 : null };
+  }
+  // [label, column, per (column or 'gp'), lower is better, decimals]
+  const STATS = [
+    ['Minutes', 'mins', 'gp', false, 0], ['Points', 'p', 'gp', false, 1], ['Tries', 't', 'gp', false, 2], ['Goals', 'g', 'gp', false, 1],
+    ['Try assists', 'ta', 'gp', false, 2], ['Line breaks', 'lb', 'gp', false, 2], ['Line break assists', 'lba', 'gp', false, 2],
+    ['Runs', 'ar', 'gp', false, 1], ['Run metres', 'arm', 'gp', false, 0], ['Tackle breaks', 'tb', 'gp', false, 1], ['Offloads', 'ol', 'gp', false, 1],
+    ['Tackles', 'tk', 'gp', false, 1], ['Missed tackles', 'mt', 'gp', true, 1], ['Kick metres', 'km', 'log_games', false, 0],
+    ['Errors', 'er', 'gp', true, 1], ['Penalties', 'pe', 'gp', true, 1]
+  ];
+  const fmt = (v, d) => v == null ? '–' : v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function info(name) {
+    const st = (rows('player_stats') || []).find(r => r.player === name) || null;
+    const cr = (rows('careers') || []).find(r => r.player === name) || null;
+    const ct = contract(name);
+    return { name, st, cr, ct, club: ct.club || (st && st.team_2026) || '', pos: st ? (st.position || st.pos_2026 || '') : '', age: st && st.dob ? age(st.dob) : null, gp: st ? num(st.gp) || 0 : 0 };
+  }
+  function avg(p, k, per) { if (!p.st || !p.gp) return null; const tot = num(p.st[k]); const den = per === 'gp' ? p.gp : num(p.st[per]); return tot == null || !den ? null : tot / den; }
+  dash.draw('cmp-out', el => {
+    el.replaceChildren();
+    if (!rows('player_stats') || !rows('squads')) { el.append(mk('p', 'sub', ['player_stats', 'squads'].some(id => dash.data(id).status === 'error') ? 'Could not load the player data.' : 'Loading…')); return; }
+    const a = pick(ia.value), b = pick(ib.value);
+    if (!a || !b) { el.append(mk('p', 'cmp-empty', !a && !b ? 'Pick two players above to compare them.' : 'Pick ' + (a ? 'a second' : 'a first') + ' player to compare.')); return; }
+    const P = [info(a), info(b)];
+    // player cards
+    const heads = mk('div', 'cmp-heads');
+    P.forEach((p, i) => {
+      const c = mk('div', 'cmp-head ' + (i ? 'is-b' : 'is-a'));
+      c.style.setProperty('--team', CLUB[p.club] || 'var(--nrl-line)');
+      c.append(mk('div', 'cmp-name', p.name));
+      const sub = mk('div', 'cmp-sub');
+      if (p.club) sub.append(window.nrlTeamTag ? window.nrlTeamTag(p.club) : mk('span', null, p.club));
+      if (p.pos) sub.append(mk('span', null, p.pos));
+      if (p.age != null) sub.append(mk('span', null, 'Age ' + p.age));
+      c.append(sub);
+      heads.append(c);
+    });
+    el.append(heads);
+    // contract and career
+    const facts = mk('div', 'cmp-facts');
+    const fact = (label, vals) => { const r = mk('div', 'cmp-fact'); r.append(mk('div', 'cmp-fv is-a', vals[0]), mk('div', 'cmp-fl', label), mk('div', 'cmp-fv is-b', vals[1])); facts.append(r); };
+    fact('Contract', P.map(p => p.ct.text));
+    fact('NRL debut', P.map(p => p.cr ? String(p.cr.nrl_debut) : 'Yet to debut'));
+    fact('Seasons in the NRL', P.map(p => p.cr ? p.cr.nrl_seasons + (+p.cr.nrl_seasons === 1 ? ' season' : ' seasons') + (+p.cr.nrl_seasons !== 2026 - +p.cr.nrl_debut + 1 ? ' (since ' + p.cr.nrl_debut + ')' : '') : '–'));
+    fact('NRL games', P.map(p => p.cr ? (+p.cr.nrl_games).toLocaleString('en-AU') : '0'));
+    fact('2026 games', P.map(p => p.gp ? p.gp + (p.st && num(p.st.finals_gp) ? ' (' + p.st.finals_gp + ' finals)' : '') + (p.st && p.st.team_2026 && p.st.team_2026 !== p.club ? ' for the ' + p.st.team_2026 : '') : 'None'));
+    el.append(facts);
+    // per-game averages
+    const sec = mk('div', 'cmp-stats');
+    sec.append(mk('h3', null, '2026 averages per game'));
+    if (!P[0].gp && !P[1].gp) { sec.append(mk('p', 'sub', 'Neither player played an NRL game in 2026.')); el.append(sec); return; }
+    STATS.forEach(([label, k, per, low, d]) => {
+      const v = P.map(p => avg(p, k, per));
+      if (v[0] == null && v[1] == null) return;
+      const max = Math.max(v[0] || 0, v[1] || 0);
+      const r = mk('div', 'cmp-row');
+      const better = v[0] == null || v[1] == null || v[0] === v[1] ? -1 : (low ? (v[0] < v[1] ? 0 : 1) : (v[0] > v[1] ? 0 : 1));
+      [0, 1].forEach(i => {
+        const side = mk('div', 'cmp-side ' + (i ? 'is-b' : 'is-a') + (better === i ? ' is-best' : ''));
+        const bar = mk('span', 'cmp-bar'); bar.style.setProperty('--w', max ? Math.round((v[i] || 0) / max * 100) + '%' : '0%');
+        side.append(mk('b', 'cmp-v', fmt(v[i], d)), bar);
+        r.append(side);
+        if (!i) r.append(mk('div', 'cmp-l', label));
+      });
+      sec.append(r);
+    });
+    sec.append(mk('p', 'pp-src', '2026 stats from Zero Tackle, including finals; kick metres are regular season only. NRL debut, seasons and games (1998–2026) from the Rugby League Project. The better average is highlighted; for missed tackles, errors and penalties, lower is better.'));
+    el.append(sec);
+  });
 })();
 
 })();

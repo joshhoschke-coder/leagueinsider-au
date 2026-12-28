@@ -249,20 +249,30 @@
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
    }
+  },
+  "careers": {
+   "file": "careers.csv",
+   "format": "csv",
+   "blob": "e91ce8115538cc187fb24985391a0168",
+   "title": "NRL careers 1998–2026 (debut, seasons, games)",
+   "updated": {
+    "at": "2026-12-28T09:10:00Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
-  "app.js": "9c215fd80a3a297a",
+  "app.js": "c63b497c8134107e",
   "contracts.js": "29f094b09961f4ec",
   "cups.js": "f2b0ef62e05da2eb",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "b85653eb72426bec",
+  "index.html": "975d8253ce0c70aa",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "bf9835040af4133f",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "4ee76b010d3883e8"
+  "style.css": "4a6e9f0fd80e1f58"
  },
  "params": {
   "season": "2026",

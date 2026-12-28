@@ -874,7 +874,7 @@
   .lad27 td.lclub i { height: 26px; width: 5px; }
 }
 /* seven tabs in the menu */
-.nrl-bottomnav { grid-template-columns: repeat(7, 1fr); }
+.nrl-bottomnav { grid-template-columns: repeat(8, 1fr); }
 
 /* Signings: the club label from the Teams tab, on each move */
 .nrl-team-tag { display: inline-flex; align-items: center; flex: none; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; font-size: 11.5px; line-height: 1; padding: 5px 9px 5px 8px; border-radius: 7px; background: var(--team); color: var(--team-ink); border-left: 4px solid color-mix(in srgb, var(--team) 70%, #000); white-space: nowrap; margin-right: 8px; }
@@ -1387,4 +1387,79 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   .upcd-when { font-size: 11.5px; }
   .upcd-game { padding: 6px 8px; }
   .upcd .dcd-teams { font-size: 12.5px; }
+}
+
+/* Home: the countdown takes half the width on computers */
+@media (min-width: 1024px) {
+  #home > #next-game { justify-self: center; width: 50%; }
+}
+
+/* Compare tab */
+#cmp { display: flex; flex-direction: column; gap: 14px; }
+#cmp h2 { margin: 0; }
+#cmp .sub { margin: 0; }
+.cmp-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; }
+.cmp-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.cmp-field span { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--nrl-muted); }
+.cmp-field.is-a span { color: var(--nrl-accent); }
+.cmp-field.is-b span { color: #4FC3D9; }
+.cmp-field input { font: inherit; font-size: 16px; font-weight: 700; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--nrl-line); background: var(--nrl-panel-2); color: var(--nrl-fg); min-width: 0; width: 100%; box-sizing: border-box; }
+.cmp-field.is-a input { border-color: color-mix(in srgb, var(--nrl-accent) 55%, var(--nrl-line)); }
+.cmp-field.is-b input { border-color: color-mix(in srgb, #4FC3D9 55%, var(--nrl-line)); }
+.cmp-swap { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--nrl-line); background: var(--nrl-panel-2); color: var(--nrl-fg); cursor: pointer; display: grid; place-items: center; }
+.cmp-swap svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-empty { margin: 0; padding: 18px; border-radius: 14px; border: 1px dashed var(--nrl-line); color: var(--nrl-muted); text-align: center; }
+.cmp-out { display: flex; flex-direction: column; gap: 14px; }
+.cmp-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cmp-head { padding: 14px 16px; border-radius: 14px; background: var(--nrl-panel-2); border-top: 4px solid var(--team); min-width: 0; }
+.cmp-head.is-b { text-align: right; }
+.cmp-head.is-a .cmp-name { color: var(--nrl-accent); }
+.cmp-head.is-b .cmp-name { color: #4FC3D9; }
+.cmp-name { font-size: clamp(18px, 3vw, 26px); font-weight: 900; font-style: italic; text-transform: uppercase; line-height: 1.05; overflow-wrap: anywhere; }
+.cmp-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 13px; color: var(--nrl-muted); font-weight: 600; }
+.cmp-head.is-b .cmp-sub { justify-content: flex-end; }
+.cmp-facts { display: flex; flex-direction: column; border: 1px solid var(--nrl-line); border-radius: 14px; overflow: hidden; }
+.cmp-fact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 150px) minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 14px; }
+.cmp-fact + .cmp-fact { border-top: 1px solid var(--nrl-line); }
+.cmp-fl { text-align: center; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--nrl-muted); }
+.cmp-fv { font-size: 14px; font-weight: 700; line-height: 1.35; min-width: 0; }
+.cmp-fv.is-b { text-align: right; }
+.cmp-stats { display: flex; flex-direction: column; gap: 4px; }
+.cmp-stats h3 { margin: 4px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
+.cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 150px) minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 0; }
+.cmp-l { text-align: center; font-size: 13px; font-weight: 700; color: var(--nrl-muted); }
+.cmp-side { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cmp-side.is-a { flex-direction: row-reverse; }
+.cmp-bar { flex: 1 1 auto; height: 10px; border-radius: 6px; background: var(--nrl-panel-2); position: relative; overflow: hidden; display: flex; }
+.cmp-side.is-a .cmp-bar { justify-content: flex-end; }
+.cmp-bar::after { content: ""; width: var(--w); border-radius: 6px; background: color-mix(in srgb, var(--c) 45%, transparent); }
+.cmp-side.is-a { --c: var(--nrl-accent); }
+.cmp-side.is-b { --c: #4FC3D9; }
+.cmp-side.is-best .cmp-bar::after { background: var(--c); }
+.cmp-v { min-width: 3.4em; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--nrl-muted); }
+.cmp-side.is-a .cmp-v { text-align: right; }
+.cmp-side.is-best .cmp-v { color: var(--nrl-fg); }
+@media (max-width: 600px) {
+  .cmp-pick { grid-template-columns: minmax(0, 1fr) auto; }
+  .cmp-pick .cmp-field.is-b { grid-column: 1; }
+  .cmp-swap { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .cmp-head { padding: 10px 12px; }
+  .cmp-sub { font-size: 12px; gap: 4px 8px; }
+  .cmp-fact { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: 6px; padding: 9px 10px; }
+  .cmp-fl { font-size: 10px; letter-spacing: .04em; }
+  .cmp-fv { font-size: 12.5px; }
+  .cmp-row { grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 6px; }
+  .cmp-l { font-size: 11.5px; line-height: 1.15; }
+  .cmp-v { font-size: 13.5px; min-width: 2.9em; }
+  .cmp-side { gap: 5px; }
+}
+/* eight tabs on phones: tighter labels so none breaks mid-word */
+@media (max-width: 1023px) {
+  .nrl-bottomnav { padding: 6px 2px; }
+  .nrl-nav { padding-left: 0; padding-right: 0; }
+  .nrl-nav span { overflow-wrap: normal; word-break: normal; }
+}
+@media (max-width: 420px) {
+  .nrl-nav { font-size: 9px; letter-spacing: -0.01em; }
+  .nrl-nav svg { width: 20px; height: 20px; }
 }

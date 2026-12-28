@@ -3,7 +3,7 @@
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
-.nrl-bottomnav{grid-template-columns:repeat(7,1fr)}
+.nrl-bottomnav{grid-template-columns:repeat(8,1fr)}
 .nrl-reset svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .nrl .nrl-homelink{color:inherit;text-decoration:none;cursor:pointer}.nrl-mark .nrl-homelink{display:block}.nrl-homelink:focus-visible{outline:2px solid var(--nrl-accent);outline-offset:4px;border-radius:6px}
 </style>
@@ -340,6 +340,20 @@
   </section>
   </div>
 
+  <div class="nrl-pane" id="compare" role="tabpanel" aria-labelledby="nav-compare" hidden="">
+  <section id="cmp">
+    <h2>Compare players</h2>
+    <p class="sub">Pick two players to see their 2026 averages side by side, with their contracts and time in the NRL.</p>
+    <div class="cmp-pick">
+      <label class="cmp-field is-a"><span>Player 1</span><input type="search" id="cmp-a" list="cmp-names" placeholder="Start typing a name" autocomplete="off" spellcheck="false"></label>
+      <button type="button" class="cmp-swap" id="cmp-swap" aria-label="Swap players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"></path></svg></button>
+      <label class="cmp-field is-b"><span>Player 2</span><input type="search" id="cmp-b" list="cmp-names" placeholder="Start typing a name" autocomplete="off" spellcheck="false"></label>
+      <datalist id="cmp-names" data-draw="cmp-names" data-source="player_stats squads"></datalist>
+    </div>
+    <div class="cmp-out" data-draw="cmp-out" data-source="player_stats squads careers" aria-live="polite"></div>
+  </section>
+  </div>
+
   <div class="nrl-pane" id="teams" role="tabpanel" aria-labelledby="nav-teams" hidden="">
   <section id="team-picker">
     <h2>Teams</h2>
@@ -515,6 +529,10 @@
     <button type="button" class="nrl-nav" role="tab" id="nav-teams" data-tab="teams" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 4 2.2 4 5"></path></svg>
       <span>Teams</span>
+    </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-compare" data-tab="compare" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg>
+      <span>Compare</span>
     </button>
   </nav>
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
