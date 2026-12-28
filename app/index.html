@@ -19,17 +19,14 @@
       <label class="srch-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="srch-sr">Search</span><input type="search" id="srch-q" placeholder="Search players, teams, news" autocomplete="off" spellcheck="false" aria-controls="srch-panel" aria-expanded="false"></label>
     </div>
     <div class="nrl-socials" id="nrl-socials">
-      <button type="button" class="soc-btn" id="soc-btn" aria-haspopup="true" aria-expanded="false" aria-controls="soc-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg><span>Socials</span></button>
+      <a class="soc-ico" href="https://www.instagram.com/leagueinsider.au/" target="_blank" rel="noopener" aria-label="LeagueInsider.au on Instagram" title="Instagram @leagueinsider.au"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+      <a class="soc-ico" href="https://www.facebook.com/leagueinsider.au" target="_blank" rel="noopener" aria-label="LeagueInsider.au on Facebook" title="Facebook LeagueInsider.au"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5h3l.5-3.5h-3.5V7.8c0-.7.4-1.3 1.3-1.3H15z"></path></svg></a>
     </div>
     <div class="nrl-updated" id="last-updated">
       <div class="nrl-updated-row"><span class="lbl">Last updated</span> <b data-draw="last-updated">—</b></div>
     </div>
     <button type="button" class="nrl-reset" id="nrl-reset" title="Clear filters and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Reset</button>
   </header>
-  <div class="soc-menu" id="soc-menu" aria-label="LeagueInsider.au on social media">
-    <a class="soc-link" href="https://www.instagram.com/leagueinsider.au/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg><span><b>Instagram</b><small>@leagueinsider.au</small></span></a>
-    <a class="soc-link" href="https://www.facebook.com/leagueinsider.au" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5h3l.5-3.5h-3.5V7.8c0-.7.4-1.3 1.3-1.3H15z"></path></svg><span><b>Facebook</b><small>LeagueInsider.au</small></span></a>
-  </div>
   <div class="srch-panel" id="srch-panel" data-draw="search-results" data-source="squads player_stats news" aria-live="polite"></div>
 
   <div class="nrl-pane" id="home" role="tabpanel" aria-labelledby="nav-home">
