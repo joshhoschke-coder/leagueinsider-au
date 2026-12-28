@@ -10,6 +10,16 @@
     "by": "Claude"
    }
   },
+  "careers": {
+   "file": "careers.csv",
+   "format": "csv",
+   "blob": "e91ce8115538cc187fb24985391a0168",
+   "title": "NRL careers 1998–2026 (debut, seasons, games)",
+   "updated": {
+    "at": "2026-12-28T09:10:00Z",
+    "by": "Claude"
+   }
+  },
   "coaches": {
    "file": "coaches.csv",
    "format": "csv",
@@ -17,6 +27,16 @@
    "title": "NRL head coaches and contracts",
    "updated": {
     "at": "2026-12-20T10:11:17Z",
+    "by": "Claude"
+   }
+  },
+  "cup_history": {
+   "file": "cup_history.csv",
+   "format": "csv",
+   "blob": "e504fc51fb5406062fbbde940a500dd7",
+   "title": "NSW Cup, Queensland Cup and Super League results 2024–2026",
+   "updated": {
+    "at": "2026-12-28T09:40:00Z",
     "by": "Claude"
    }
   },
@@ -106,7 +126,7 @@
    "blob": "da424aefe04909ec9d334d5c9b1e6a9f",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2026-12-28T08:20:00Z",
+    "at": "2026-12-28T09:10:00Z",
     "by": "Claude"
    }
   },
@@ -176,7 +196,7 @@
    "blob": "c0b1ac1799bb5913e4c5f9052e38623f",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-28T08:20:00Z",
+    "at": "2026-12-28T09:10:00Z",
     "by": "Claude"
    }
   },
@@ -186,7 +206,7 @@
    "blob": "c3426167d32c72e744fe2136153212b5",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2026-12-28T08:20:00Z",
+    "at": "2026-12-28T09:10:00Z",
     "by": "Claude"
    }
   },
@@ -247,26 +267,6 @@
    "title": "Final NRLW ladders 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
-    "by": "Claude"
-   }
-  },
-  "careers": {
-   "file": "careers.csv",
-   "format": "csv",
-   "blob": "e91ce8115538cc187fb24985391a0168",
-   "title": "NRL careers 1998–2026 (debut, seasons, games)",
-   "updated": {
-    "at": "2026-12-28T09:10:00Z",
-    "by": "Claude"
-   }
-  },
-  "cup_history": {
-   "file": "cup_history.csv",
-   "format": "csv",
-   "blob": "e504fc51fb5406062fbbde940a500dd7",
-   "title": "NSW Cup, Queensland Cup and Super League results 2024–2026",
-   "updated": {
-    "at": "2026-12-28T09:40:00Z",
     "by": "Claude"
    }
   }
