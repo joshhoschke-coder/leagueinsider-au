@@ -1,0 +1,1489 @@
+comp,season,stage,date,home,home_score,away,away_score
+nsw,2024,Round 1,2024-03-07,Knights,22,Raiders,38
+nsw,2024,Round 1,2024-03-08,Warriors,28,Newtown Jets,24
+nsw,2024,Round 1,2024-03-09,Blacktown Workers,24,Rabbitohs,20
+nsw,2024,Round 1,2024-03-09,Eels,36,Bulldogs,38
+nsw,2024,Round 1,2024-03-09,Panthers,28,Roosters,22
+nsw,2024,Round 1,2024-03-10,Dragons,4,North Sydney Bears,28
+nsw,2024,Round 2,2024-03-15,Newtown Jets,28,Bulldogs,16
+nsw,2024,Round 2,2024-03-15,Panthers,24,Eels,4
+nsw,2024,Round 2,2024-03-16,Raiders,50,Western Suburbs Magpies,12
+nsw,2024,Round 2,2024-03-16,Dragons,30,Knights,16
+nsw,2024,Round 2,2024-03-17,Warriors,18,North Sydney Bears,38
+nsw,2024,Round 2,2024-03-17,Blacktown Workers,12,Roosters,34
+nsw,2024,Round 3,2024-03-22,Roosters,12,Rabbitohs,28
+nsw,2024,Round 3,2024-03-23,Bulldogs,10,Panthers,34
+nsw,2024,Round 3,2024-03-23,Raiders,42,Warriors,4
+nsw,2024,Round 3,2024-03-24,Eels,20,Blacktown Workers,40
+nsw,2024,Round 3,2024-03-24,Western Suburbs Magpies,24,Newtown Jets,25
+nsw,2024,Round 3,2024-03-24,Knights,50,North Sydney Bears,24
+nsw,2024,Round 4,2024-03-29,Rabbitohs,20,Bulldogs,22
+nsw,2024,Round 4,2024-03-30,Newtown Jets,28,Raiders,28
+nsw,2024,Round 4,2024-03-30,Dragons,38,Blacktown Workers,10
+nsw,2024,Round 4,2024-03-31,Warriors,26,Knights,12
+nsw,2024,Round 4,2024-03-31,Roosters,14,Panthers,30
+nsw,2024,Round 4,2024-04-01,Eels,26,Western Suburbs Magpies,32
+nsw,2024,Round 5,2024-04-05,Knights,30,Dragons,24
+nsw,2024,Round 5,2024-04-06,Rabbitohs,26,Warriors,20
+nsw,2024,Round 5,2024-04-06,Blacktown Workers,20,Panthers,26
+nsw,2024,Round 5,2024-04-06,Bulldogs,20,Roosters,14
+nsw,2024,Round 5,2024-04-07,North Sydney Bears,42,Western Suburbs Magpies,16
+nsw,2024,Round 5,2024-04-07,Raiders,30,Eels,6
+nsw,2024,Round 6,2024-04-11,Knights,30,Roosters,26
+nsw,2024,Round 6,2024-04-13,Warriors,18,Blacktown Workers,24
+nsw,2024,Round 6,2024-04-13,Western Suburbs Magpies,18,Dragons,24
+nsw,2024,Round 6,2024-04-13,Eels,30,North Sydney Bears,28
+nsw,2024,Round 6,2024-04-13,Rabbitohs,24,Newtown Jets,12
+nsw,2024,Round 6,2024-04-14,Raiders,20,Bulldogs,26
+nsw,2024,Round 7,2024-04-20,Panthers,40,Western Suburbs Magpies,14
+nsw,2024,Round 7,2024-04-20,Dragons,24,Warriors,26
+nsw,2024,Round 7,2024-04-20,Newtown Jets,10,Blacktown Workers,14
+nsw,2024,Round 7,2024-04-21,Bulldogs,52,Knights,6
+nsw,2024,Round 7,2024-04-21,North Sydney Bears,20,Raiders,12
+nsw,2024,Round 7,2024-04-21,Roosters,24,Eels,20
+nsw,2024,Round 8,2024-04-27,Warriors,22,Panthers,22
+nsw,2024,Round 8,2024-04-27,Dragons,18,Roosters,19
+nsw,2024,Round 8,2024-04-27,Western Suburbs Magpies,16,North Sydney Bears,28
+nsw,2024,Round 8,2024-04-28,Raiders,42,Newtown Jets,12
+nsw,2024,Round 8,2024-04-28,Knights,34,Rabbitohs,12
+nsw,2024,Round 8,2024-04-28,Blacktown Workers,22,Eels,36
+nsw,2024,Round 9,2024-05-02,Rabbitohs,10,Panthers,30
+nsw,2024,Round 9,2024-05-04,Bulldogs,42,Western Suburbs Magpies,12
+nsw,2024,Round 9,2024-05-04,Blacktown Workers,22,Raiders,42
+nsw,2024,Round 9,2024-05-04,Newtown Jets,26,Dragons,10
+nsw,2024,Round 9,2024-05-05,Knights,7,Warriors,12
+nsw,2024,Round 9,2024-05-05,North Sydney Bears,10,Roosters,10
+nsw,2024,Round 10,2024-05-10,Panthers,12,Bulldogs,30
+nsw,2024,Round 10,2024-05-11,Dragons,26,Rabbitohs,6
+nsw,2024,Round 10,2024-05-12,Warriors,26,Roosters,20
+nsw,2024,Round 10,2024-05-12,Western Suburbs Magpies,24,Knights,10
+nsw,2024,Round 10,2024-05-12,Blacktown Workers,16,Newtown Jets,22
+nsw,2024,Round 10,2024-05-12,North Sydney Bears,24,Eels,31
+nsw,2024,Round 11,2024-05-18,Panthers,10,Warriors,22
+nsw,2024,Round 11,2024-05-18,Raiders,16,Dragons,24
+nsw,2024,Round 11,2024-05-18,North Sydney Bears,30,Rabbitohs,20
+nsw,2024,Round 11,2024-05-19,Western Suburbs Magpies,14,Eels,36
+nsw,2024,Round 11,2024-05-19,Newtown Jets,52,Knights,12
+nsw,2024,Round 11,2024-05-19,Blacktown Workers,32,Bulldogs,16
+nsw,2024,Round 12,2024-05-23,Bulldogs,12,Dragons,28
+nsw,2024,Round 12,2024-05-25,Raiders,36,Roosters,28
+nsw,2024,Round 12,2024-05-25,Newtown Jets,44,Panthers,6
+nsw,2024,Round 12,2024-05-25,Rabbitohs,24,Eels,32
+nsw,2024,Round 12,2024-05-26,North Sydney Bears,22,Warriors,16
+nsw,2024,Round 12,2024-05-26,Blacktown Workers,50,Western Suburbs Magpies,30
+nsw,2024,Round 13,2024-05-30,Eels,18,Newtown Jets,34
+nsw,2024,Round 13,2024-05-31,Knights,38,Bulldogs,16
+nsw,2024,Round 13,2024-06-01,Panthers,10,Dragons,26
+nsw,2024,Round 13,2024-06-01,Rabbitohs,30,Western Suburbs Magpies,8
+nsw,2024,Round 13,2024-06-02,Blacktown Workers,22,North Sydney Bears,28
+nsw,2024,Round 13,2024-06-02,Roosters,16,Warriors,24
+nsw,2024,Round 14,2024-06-07,Dragons,14,Eels,18
+nsw,2024,Round 14,2024-06-08,Western Suburbs Magpies,20,Raiders,22
+nsw,2024,Round 14,2024-06-08,Newtown Jets,38,Roosters,4
+nsw,2024,Round 14,2024-06-09,Panthers,16,North Sydney Bears,22
+nsw,2024,Round 14,2024-06-09,Knights,16,Blacktown Workers,36
+nsw,2024,Round 14,2024-06-10,Bulldogs,46,Rabbitohs,4
+nsw,2024,Round 15,2024-06-15,Western Suburbs Magpies,6,Warriors,36
+nsw,2024,Round 15,2024-06-15,Rabbitohs,18,Raiders,18
+nsw,2024,Round 15,2024-06-15,Newtown Jets,12,North Sydney Bears,16
+nsw,2024,Round 15,2024-06-15,Eels,28,Roosters,20
+nsw,2024,Round 15,2024-06-16,Knights,42,Panthers,22
+nsw,2024,Round 15,2024-06-16,Blacktown Workers,26,Dragons,14
+nsw,2024,Round 16,2024-06-22,Warriors,18,Dragons,4
+nsw,2024,Round 16,2024-06-22,Panthers,16,Newtown Jets,20
+nsw,2024,Round 16,2024-06-22,Eels,0,Raiders,30
+nsw,2024,Round 16,2024-06-22,Roosters,0,Knights,36
+nsw,2024,Round 16,2024-06-22,Rabbitohs,20,Blacktown Workers,42
+nsw,2024,Round 16,2024-06-23,Western Suburbs Magpies,16,Bulldogs,38
+nsw,2024,Round 17,2024-06-29,Warriors,24,Raiders,18
+nsw,2024,Round 17,2024-06-29,Roosters,32,Newtown Jets,18
+nsw,2024,Round 17,2024-06-29,Western Suburbs Magpies,6,Panthers,30
+nsw,2024,Round 17,2024-06-29,Knights,8,Eels,30
+nsw,2024,Round 17,2024-06-29,Rabbitohs,18,Dragons,32
+nsw,2024,Round 17,2024-06-30,North Sydney Bears,18,Bulldogs,10
+nsw,2024,Round 18,2024-07-04,Eels,20,Rabbitohs,16
+nsw,2024,Round 18,2024-07-06,Bulldogs,46,Warriors,16
+nsw,2024,Round 18,2024-07-06,Newtown Jets,32,Western Suburbs Magpies,24
+nsw,2024,Round 18,2024-07-07,Roosters,14,Dragons,18
+nsw,2024,Round 18,2024-07-07,Raiders,38,Knights,24
+nsw,2024,Round 18,2024-07-07,North Sydney Bears,28,Blacktown Workers,10
+nsw,2024,Round 19,2024-07-13,Panthers,24,Raiders,26
+nsw,2024,Round 19,2024-07-13,Newtown Jets,44,Bulldogs,18
+nsw,2024,Round 19,2024-07-13,Eels,28,Warriors,46
+nsw,2024,Round 19,2024-07-14,Blacktown Workers,14,Knights,26
+nsw,2024,Round 19,2024-07-14,Rabbitohs,20,North Sydney Bears,22
+nsw,2024,Round 19,2024-07-14,Roosters,4,Western Suburbs Magpies,44
+nsw,2024,Round 20,2024-07-19,Bulldogs,32,Eels,22
+nsw,2024,Round 20,2024-07-20,Rabbitohs,44,Roosters,24
+nsw,2024,Round 20,2024-07-20,Raiders,12,North Sydney Bears,20
+nsw,2024,Round 20,2024-07-20,Knights,34,Newtown Jets,24
+nsw,2024,Round 20,2024-07-21,Panthers,48,Blacktown Workers,18
+nsw,2024,Round 20,2024-07-21,Dragons,52,Western Suburbs Magpies,16
+nsw,2024,Round 21,2024-07-26,Warriors,14,Western Suburbs Magpies,20
+nsw,2024,Round 21,2024-07-27,Bulldogs,32,North Sydney Bears,10
+nsw,2024,Round 21,2024-07-27,Dragons,24,Panthers,30
+nsw,2024,Round 21,2024-07-27,Newtown Jets,30,Eels,16
+nsw,2024,Round 21,2024-07-28,Raiders,56,Rabbitohs,16
+nsw,2024,Round 21,2024-07-28,Roosters,58,Blacktown Workers,6
+nsw,2024,Round 22,2024-08-02,Warriors,46,Eels,10
+nsw,2024,Round 22,2024-08-03,Western Suburbs Magpies,6,Roosters,64
+nsw,2024,Round 22,2024-08-03,Newtown Jets,38,Rabbitohs,16
+nsw,2024,Round 22,2024-08-04,Panthers,40,Knights,26
+nsw,2024,Round 22,2024-08-04,Bulldogs,22,Raiders,12
+nsw,2024,Round 22,2024-08-04,North Sydney Bears,20,Dragons,32
+nsw,2024,Round 23,2024-08-09,Eels,22,Panthers,22
+nsw,2024,Round 23,2024-08-10,Raiders,52,Blacktown Workers,12
+nsw,2024,Round 23,2024-08-10,Dragons,30,Bulldogs,6
+nsw,2024,Round 23,2024-08-11,Warriors,28,Rabbitohs,10
+nsw,2024,Round 23,2024-08-11,Knights,14,Western Suburbs Magpies,22
+nsw,2024,Round 23,2024-08-11,North Sydney Bears,8,Newtown Jets,18
+nsw,2024,Round 24,2024-08-17,Blacktown Workers,28,Warriors,22
+nsw,2024,Round 24,2024-08-17,Eels,34,Knights,42
+nsw,2024,Round 24,2024-08-17,Western Suburbs Magpies,14,Rabbitohs,28
+nsw,2024,Round 24,2024-08-18,Dragons,12,Raiders,28
+nsw,2024,Round 24,2024-08-18,North Sydney Bears,24,Panthers,24
+nsw,2024,Round 24,2024-08-18,Roosters,23,Bulldogs,22
+nsw,2024,Round 25,2024-08-23,Warriors,42,Bulldogs,10
+nsw,2024,Round 25,2024-08-24,Dragons,34,Newtown Jets,24
+nsw,2024,Round 25,2024-08-24,Western Suburbs Magpies,40,Blacktown Workers,36
+nsw,2024,Round 25,2024-08-24,Raiders,24,Panthers,26
+nsw,2024,Round 25,2024-08-24,Rabbitohs,24,Knights,36
+nsw,2024,Round 25,2024-08-25,Roosters,24,North Sydney Bears,20
+nsw,2024,Round 26,2024-08-30,Panthers,32,Rabbitohs,28
+nsw,2024,Round 26,2024-08-31,Eels,12,Dragons,38
+nsw,2024,Round 26,2024-08-31,Bulldogs,40,Blacktown Workers,30
+nsw,2024,Round 26,2024-08-31,Newtown Jets,39,Warriors,36
+nsw,2024,Round 26,2024-08-31,North Sydney Bears,30,Knights,24
+nsw,2024,Round 26,2024-09-01,Roosters,34,Raiders,21
+nsw,2024,Minor qualifying semi,2024-09-07,Warriors,12,Panthers,24
+nsw,2024,Major qualifying semi,2024-09-07,Newtown Jets,38,Raiders,16
+nsw,2024,Minor semi-final,2024-09-15,Raiders,30,Panthers,14
+nsw,2024,Major semi-final,2024-09-15,North Sydney Bears,18,Newtown Jets,16
+nsw,2024,Preliminary final,2024-09-21,Raiders,16,Newtown Jets,18
+nsw,2024,Grand final,2024-09-29,North Sydney Bears,22,Newtown Jets,28
+nsw,2025,Round 1,2025-03-08,Raiders,16,Warriors,18
+nsw,2025,Round 1,2025-03-08,Panthers,12,Newtown Jets,26
+nsw,2025,Round 1,2025-03-08,Western Suburbs Magpies,10,Knights,36
+nsw,2025,Round 1,2025-03-08,Dragons,34,Bulldogs,26
+nsw,2025,Round 1,2025-03-08,Sea Eagles,20,Rabbitohs,22
+nsw,2025,Round 1,2025-03-09,Roosters,12,North Sydney Bears,10
+nsw,2025,Round 2,2025-03-14,Warriors,31,Sea Eagles,20
+nsw,2025,Round 2,2025-03-15,Panthers,38,Roosters,10
+nsw,2025,Round 2,2025-03-15,Dragons,30,Rabbitohs,18
+nsw,2025,Round 2,2025-03-15,Newtown Jets,23,Knights,22
+nsw,2025,Round 2,2025-03-16,Eels,20,Western Suburbs Magpies,10
+nsw,2025,Round 2,2025-03-16,Bulldogs,46,North Sydney Bears,28
+nsw,2025,Round 3,2025-03-21,Warriors,46,Roosters,12
+nsw,2025,Round 3,2025-03-22,Newtown Jets,40,Rabbitohs,10
+nsw,2025,Round 3,2025-03-22,Western Suburbs Magpies,32,North Sydney Bears,24
+nsw,2025,Round 3,2025-03-22,Knights,12,Panthers,26
+nsw,2025,Round 3,2025-03-23,Eels,23,Bulldogs,16
+nsw,2025,Round 3,2025-03-23,Sea Eagles,28,Raiders,26
+nsw,2025,Round 4,2025-03-29,Dragons,24,North Sydney Bears,28
+nsw,2025,Round 4,2025-03-29,Raiders,26,Roosters,34
+nsw,2025,Round 4,2025-03-29,Newtown Jets,28,Bulldogs,18
+nsw,2025,Round 4,2025-03-29,Rabbitohs,22,Panthers,26
+nsw,2025,Round 4,2025-03-30,Sea Eagles,32,Eels,22
+nsw,2025,Round 4,2025-03-30,Western Suburbs Magpies,20,Warriors,34
+nsw,2025,Round 5,2025-04-05,Eels,28,Dragons,28
+nsw,2025,Round 5,2025-04-05,Panthers,24,North Sydney Bears,26
+nsw,2025,Round 5,2025-04-05,Raiders,42,Newtown Jets,14
+nsw,2025,Round 5,2025-04-06,Sea Eagles,52,Western Suburbs Magpies,26
+nsw,2025,Round 5,2025-04-06,Bulldogs,26,Knights,24
+nsw,2025,Round 5,2025-04-06,Rabbitohs,10,Roosters,24
+nsw,2025,Round 6,2025-04-11,Sea Eagles,0,Panthers,56
+nsw,2025,Round 6,2025-04-12,Warriors,20,Newtown Jets,28
+nsw,2025,Round 6,2025-04-12,Dragons,44,Roosters,12
+nsw,2025,Round 6,2025-04-12,Eels,28,Raiders,20
+nsw,2025,Round 6,2025-04-13,Knights,24,Western Suburbs Magpies,40
+nsw,2025,Round 6,2025-04-13,North Sydney Bears,30,Rabbitohs,12
+nsw,2025,Round 7,2025-04-18,Bulldogs,62,Rabbitohs,18
+nsw,2025,Round 7,2025-04-18,Roosters,6,Panthers,32
+nsw,2025,Round 7,2025-04-19,Warriors,40,Dragons,12
+nsw,2025,Round 7,2025-04-20,Knights,12,Newtown Jets,40
+nsw,2025,Round 7,2025-04-20,Raiders,46,Sea Eagles,12
+nsw,2025,Round 7,2025-04-21,Western Suburbs Magpies,10,Eels,22
+nsw,2025,Round 8,2025-04-26,Warriors,30,Knights,18
+nsw,2025,Round 8,2025-04-26,Dragons,36,Sea Eagles,6
+nsw,2025,Round 8,2025-04-26,Rabbitohs,20,Eels,50
+nsw,2025,Round 8,2025-04-26,Western Suburbs Magpies,6,Newtown Jets,18
+nsw,2025,Round 8,2025-04-26,Bulldogs,34,Panthers,18
+nsw,2025,Round 8,2025-04-27,Raiders,36,North Sydney Bears,26
+nsw,2025,Round 9,2025-05-03,Newtown Jets,18,Eels,28
+nsw,2025,Round 9,2025-05-04,North Sydney Bears,14,Warriors,56
+nsw,2025,Round 9,2025-05-04,Rabbitohs,24,Knights,26
+nsw,2025,Round 9,2025-05-04,Panthers,10,Raiders,16
+nsw,2025,Round 9,2025-05-04,Western Suburbs Magpies,26,Dragons,60
+nsw,2025,Round 9,2025-05-04,Roosters,38,Bulldogs,31
+nsw,2025,Round 10,2025-05-10,Panthers,40,Western Suburbs Magpies,16
+nsw,2025,Round 10,2025-05-10,Warriors,46,Raiders,30
+nsw,2025,Round 10,2025-05-10,Knights,24,North Sydney Bears,26
+nsw,2025,Round 10,2025-05-11,Newtown Jets,4,Dragons,34
+nsw,2025,Round 10,2025-05-11,Sea Eagles,20,Roosters,36
+nsw,2025,Round 10,2025-05-11,Eels,28,Bulldogs,41
+nsw,2025,Round 11,2025-05-16,Knights,10,Eels,30
+nsw,2025,Round 11,2025-05-17,Sea Eagles,18,Bulldogs,16
+nsw,2025,Round 11,2025-05-17,Newtown Jets,18,Raiders,30
+nsw,2025,Round 11,2025-05-18,Roosters,14,Warriors,24
+nsw,2025,Round 11,2025-05-18,North Sydney Bears,18,Dragons,28
+nsw,2025,Round 11,2025-05-18,Western Suburbs Magpies,24,Rabbitohs,6
+nsw,2025,Round 12,2025-05-24,Eels,36,Sea Eagles,26
+nsw,2025,Round 12,2025-05-24,Rabbitohs,18,North Sydney Bears,2
+nsw,2025,Round 12,2025-05-24,Roosters,0,Newtown Jets,54
+nsw,2025,Round 12,2025-05-25,Warriors,40,Bulldogs,24
+nsw,2025,Round 12,2025-05-25,Panthers,16,Knights,36
+nsw,2025,Round 12,2025-05-25,Raiders,28,Dragons,36
+nsw,2025,Round 13,2025-05-30,Dragons,28,Knights,24
+nsw,2025,Round 13,2025-05-31,Rabbitohs,6,Warriors,24
+nsw,2025,Round 13,2025-05-31,Newtown Jets,22,Western Suburbs Magpies,32
+nsw,2025,Round 13,2025-05-31,Sea Eagles,20,North Sydney Bears,24
+nsw,2025,Round 13,2025-06-01,Panthers,42,Eels,28
+nsw,2025,Round 13,2025-06-01,Roosters,48,Raiders,24
+nsw,2025,Round 14,2025-06-05,Knights,24,Sea Eagles,48
+nsw,2025,Round 14,2025-06-07,Newtown Jets,16,Warriors,22
+nsw,2025,Round 14,2025-06-08,Eels,28,Roosters,16
+nsw,2025,Round 14,2025-06-08,Raiders,14,Rabbitohs,24
+nsw,2025,Round 14,2025-06-08,North Sydney Bears,16,Panthers,26
+nsw,2025,Round 14,2025-06-09,Bulldogs,34,Western Suburbs Magpies,34
+nsw,2025,Round 15,2025-06-14,Eels,22,Warriors,46
+nsw,2025,Round 15,2025-06-14,Dragons,38,Panthers,6
+nsw,2025,Round 15,2025-06-14,Western Suburbs Magpies,32,Sea Eagles,10
+nsw,2025,Round 15,2025-06-14,Knights,6,Roosters,28
+nsw,2025,Round 15,2025-06-15,Rabbitohs,36,Bulldogs,22
+nsw,2025,Round 15,2025-06-15,North Sydney Bears,34,Raiders,28
+nsw,2025,Round 16,2025-06-21,Warriors,32,Panthers,12
+nsw,2025,Round 16,2025-06-21,Dragons,38,Western Suburbs Magpies,18
+nsw,2025,Round 16,2025-06-21,Bulldogs,30,Raiders,18
+nsw,2025,Round 16,2025-06-21,Rabbitohs,24,Sea Eagles,22
+nsw,2025,Round 16,2025-06-22,North Sydney Bears,12,Newtown Jets,24
+nsw,2025,Round 16,2025-06-22,Eels,28,Knights,24
+nsw,2025,Round 17,2025-06-27,Panthers,36,Bulldogs,6
+nsw,2025,Round 17,2025-06-27,Knights,26,Raiders,40
+nsw,2025,Round 17,2025-06-28,Western Suburbs Magpies,28,Roosters,14
+nsw,2025,Round 17,2025-06-28,Sea Eagles,4,Warriors,26
+nsw,2025,Round 17,2025-06-28,Dragons,22,Eels,36
+nsw,2025,Round 17,2025-06-29,Rabbitohs,18,Newtown Jets,42
+nsw,2025,Round 18,2025-07-04,Panthers,30,Rabbitohs,26
+nsw,2025,Round 18,2025-07-05,Raiders,18,Western Suburbs Magpies,22
+nsw,2025,Round 18,2025-07-05,Knights,26,Bulldogs,18
+nsw,2025,Round 18,2025-07-05,Newtown Jets,36,North Sydney Bears,22
+nsw,2025,Round 18,2025-07-06,Roosters,38,Eels,18
+nsw,2025,Round 18,2025-07-06,Sea Eagles,22,Dragons,30
+nsw,2025,Round 19,2025-07-12,Knights,36,Rabbitohs,24
+nsw,2025,Round 19,2025-07-12,Newtown Jets,26,Sea Eagles,24
+nsw,2025,Round 19,2025-07-13,Warriors,22,Western Suburbs Magpies,14
+nsw,2025,Round 19,2025-07-13,Eels,26,Panthers,20
+nsw,2025,Round 19,2025-07-13,North Sydney Bears,50,Bulldogs,0
+nsw,2025,Round 19,2025-07-13,Roosters,18,Dragons,28
+nsw,2025,Round 20,2025-07-19,Warriors,32,North Sydney Bears,18
+nsw,2025,Round 20,2025-07-19,Bulldogs,58,Sea Eagles,20
+nsw,2025,Round 20,2025-07-19,Rabbitohs,22,Dragons,32
+nsw,2025,Round 20,2025-07-19,Western Suburbs Magpies,24,Panthers,28
+nsw,2025,Round 20,2025-07-19,Newtown Jets,24,Roosters,26
+nsw,2025,Round 20,2025-07-19,Raiders,22,Eels,16
+nsw,2025,Round 21,2025-07-25,North Sydney Bears,22,Western Suburbs Magpies,24
+nsw,2025,Round 21,2025-07-26,Warriors,68,Rabbitohs,6
+nsw,2025,Round 21,2025-07-26,Newtown Jets,40,Dragons,16
+nsw,2025,Round 21,2025-07-26,Panthers,34,Sea Eagles,40
+nsw,2025,Round 21,2025-07-27,Raiders,28,Knights,16
+nsw,2025,Round 21,2025-07-27,Bulldogs,26,Roosters,24
+nsw,2025,Round 22,2025-08-02,Western Suburbs Magpies,18,Raiders,58
+nsw,2025,Round 22,2025-08-02,Eels,52,Rabbitohs,4
+nsw,2025,Round 22,2025-08-02,Dragons,14,Warriors,14
+nsw,2025,Round 22,2025-08-02,Sea Eagles,12,Roosters,20
+nsw,2025,Round 22,2025-08-03,Bulldogs,18,Newtown Jets,18
+nsw,2025,Round 22,2025-08-03,North Sydney Bears,32,Knights,18
+nsw,2025,Round 23,2025-08-09,Bulldogs,30,Warriors,34
+nsw,2025,Round 23,2025-08-09,Dragons,14,Raiders,32
+nsw,2025,Round 23,2025-08-09,Sea Eagles,30,Knights,12
+nsw,2025,Round 23,2025-08-09,Newtown Jets,16,Panthers,26
+nsw,2025,Round 23,2025-08-10,Eels,32,North Sydney Bears,30
+nsw,2025,Round 23,2025-08-10,Roosters,26,Rabbitohs,24
+nsw,2025,Round 24,2025-08-16,Panthers,20,Warriors,18
+nsw,2025,Round 24,2025-08-16,Rabbitohs,24,Western Suburbs Magpies,42
+nsw,2025,Round 24,2025-08-16,Raiders,26,Bulldogs,22
+nsw,2025,Round 24,2025-08-16,Knights,22,Dragons,6
+nsw,2025,Round 24,2025-08-16,Eels,30,Newtown Jets,28
+nsw,2025,Round 24,2025-08-17,North Sydney Bears,24,Roosters,28
+nsw,2025,Round 25,2025-08-23,Warriors,54,Eels,4
+nsw,2025,Round 25,2025-08-23,Western Suburbs Magpies,18,Bulldogs,40
+nsw,2025,Round 25,2025-08-23,Panthers,30,Dragons,31
+nsw,2025,Round 25,2025-08-23,Rabbitohs,26,Raiders,38
+nsw,2025,Round 25,2025-08-24,Roosters,24,Knights,28
+nsw,2025,Round 25,2025-08-24,North Sydney Bears,18,Sea Eagles,38
+nsw,2025,Round 26,2025-08-30,Knights,12,Warriors,20
+nsw,2025,Round 26,2025-08-30,Raiders,34,Panthers,8
+nsw,2025,Round 26,2025-08-30,Bulldogs,46,Dragons,10
+nsw,2025,Round 26,2025-08-30,North Sydney Bears,54,Eels,6
+nsw,2025,Round 26,2025-08-31,Sea Eagles,42,Newtown Jets,30
+nsw,2025,Round 26,2025-08-31,Roosters,50,Western Suburbs Magpies,18
+nsw,2025,Minor qualifying semi,2025-09-06,Newtown Jets,20,Raiders,24
+nsw,2025,Major qualifying semi,2025-09-06,Dragons,24,Eels,18
+nsw,2025,Major semi-final,2025-09-14,Warriors,10,Dragons,24
+nsw,2025,Minor semi-final,2025-09-14,Eels,36,Raiders,30
+nsw,2025,Preliminary final,2025-09-20,Warriors,42,Eels,14
+nsw,2025,Grand final,2025-09-28,Dragons,12,Warriors,30
+nsw,2026,Round 1,2026-03-05,Storm,22,Eels,36
+nsw,2026,Round 1,2026-03-06,Warriors,14,Roosters,48
+nsw,2026,Round 1,2026-03-07,Panthers,20,North Sydney Bears,16
+nsw,2026,Round 1,2026-03-07,Bulldogs,10,Dragons,14
+nsw,2026,Round 1,2026-03-07,Sea Eagles,28,Raiders,26
+nsw,2026,Round 1,2026-03-08,Knights,52,Rabbitohs,10
+nsw,2026,Round 2,2026-03-13,Warriors,44,Raiders,12
+nsw,2026,Round 2,2026-03-14,Western Suburbs Magpies,16,North Sydney Bears,26
+nsw,2026,Round 2,2026-03-14,Dragons,42,Storm,26
+nsw,2026,Round 2,2026-03-14,Panthers,16,Newtown Jets,38
+nsw,2026,Round 2,2026-03-15,Sea Eagles,24,Knights,46
+nsw,2026,Round 2,2026-03-15,Rabbitohs,18,Roosters,30
+nsw,2026,Round 3,2026-03-21,Knights,32,Warriors,22
+nsw,2026,Round 3,2026-03-21,Storm,20,Newtown Jets,12
+nsw,2026,Round 3,2026-03-21,Raiders,26,Bulldogs,28
+nsw,2026,Round 3,2026-03-21,Rabbitohs,20,Western Suburbs Magpies,12
+nsw,2026,Round 3,2026-03-22,Eels,8,Dragons,38
+nsw,2026,Round 3,2026-03-22,Roosters,12,Panthers,38
+nsw,2026,Round 4,2026-03-27,Warriors,29,Western Suburbs Magpies,28
+nsw,2026,Round 4,2026-03-28,Bulldogs,32,Knights,28
+nsw,2026,Round 4,2026-03-28,Sea Eagles,18,Roosters,44
+nsw,2026,Round 4,2026-03-28,Dragons,14,North Sydney Bears,32
+nsw,2026,Round 4,2026-03-28,Panthers,26,Eels,26
+nsw,2026,Round 4,2026-03-29,Raiders,26,Newtown Jets,34
+nsw,2026,Round 5,2026-04-03,Rabbitohs,36,Bulldogs,10
+nsw,2026,Round 5,2026-04-03,Panthers,40,Storm,12
+nsw,2026,Round 5,2026-04-04,Sea Eagles,18,North Sydney Bears,26
+nsw,2026,Round 5,2026-04-04,Newtown Jets,24,Warriors,26
+nsw,2026,Round 5,2026-04-05,Knights,25,Raiders,24
+nsw,2026,Round 5,2026-04-06,Eels,24,Western Suburbs Magpies,30
+nsw,2026,Round 6,2026-04-10,Bulldogs,10,Panthers,42
+nsw,2026,Round 6,2026-04-11,Dragons,52,Sea Eagles,12
+nsw,2026,Round 6,2026-04-11,Newtown Jets,33,Roosters,32
+nsw,2026,Round 6,2026-04-11,Storm,32,Warriors,24
+nsw,2026,Round 6,2026-04-12,North Sydney Bears,40,Raiders,24
+nsw,2026,Round 6,2026-04-12,Eels,16,Rabbitohs,38
+nsw,2026,Round 6,2026-04-12,Western Suburbs Magpies,22,Knights,24
+nsw,2026,Round 7,2026-04-18,Warriors,38,Sea Eagles,22
+nsw,2026,Round 7,2026-04-18,Raiders,48,Storm,12
+nsw,2026,Round 7,2026-04-18,Rabbitohs,28,Dragons,22
+nsw,2026,Round 7,2026-04-19,Roosters,38,Knights,10
+nsw,2026,Round 7,2026-04-19,Eels,22,Bulldogs,42
+nsw,2026,Round 8,2026-04-24,Storm,16,Rabbitohs,22
+nsw,2026,Round 8,2026-04-25,Warriors,22,North Sydney Bears,40
+nsw,2026,Round 8,2026-04-25,Western Suburbs Magpies,24,Raiders,44
+nsw,2026,Round 8,2026-04-25,Newtown Jets,25,Bulldogs,10
+nsw,2026,Round 8,2026-04-26,Knights,26,Panthers,42
+nsw,2026,Round 8,2026-04-26,Sea Eagles,18,Eels,24
+nsw,2026,Round 8,2026-04-26,Dragons,28,Roosters,48
+nsw,2026,Round 9,2026-05-01,Bulldogs,22,North Sydney Bears,18
+nsw,2026,Round 9,2026-05-02,Eels,43,Warriors,14
+nsw,2026,Round 9,2026-05-02,Newtown Jets,4,Western Suburbs Magpies,28
+nsw,2026,Round 9,2026-05-03,Knights,46,Storm,20
+nsw,2026,Round 9,2026-05-03,Panthers,40,Sea Eagles,36
+nsw,2026,Round 9,2026-05-03,Roosters,22,Raiders,35
+nsw,2026,Round 10,2026-05-09,Dragons,32,Knights,10
+nsw,2026,Round 10,2026-05-09,Bulldogs,10,Roosters,28
+nsw,2026,Round 10,2026-05-09,Eels,10,North Sydney Bears,46
+nsw,2026,Round 10,2026-05-10,Storm,22,Western Suburbs Magpies,38
+nsw,2026,Round 10,2026-05-10,Rabbitohs,18,Newtown Jets,26
+nsw,2026,Round 10,2026-05-10,Raiders,18,Panthers,38
+nsw,2026,Round 11,2026-05-16,Panthers,28,Western Suburbs Magpies,14
+nsw,2026,Round 11,2026-05-16,Knights,44,Newtown Jets,22
+nsw,2026,Round 11,2026-05-16,North Sydney Bears,36,Roosters,24
+nsw,2026,Round 11,2026-05-17,Rabbitohs,26,Sea Eagles,18
+nsw,2026,Round 11,2026-05-17,Warriors,46,Storm,4
+nsw,2026,Round 11,2026-05-17,Dragons,12,Eels,20
+nsw,2026,Round 12,2026-05-23,Bulldogs,38,Storm,14
+nsw,2026,Round 12,2026-05-23,Raiders,35,Sea Eagles,16
+nsw,2026,Round 12,2026-05-23,Dragons,20,Warriors,24
+nsw,2026,Round 12,2026-05-24,North Sydney Bears,12,Rabbitohs,16
+nsw,2026,Round 13,2026-05-30,Knights,50,Eels,16
+nsw,2026,Round 13,2026-05-30,Newtown Jets,34,Sea Eagles,20
+nsw,2026,Round 13,2026-05-30,Storm,60,Roosters,6
+nsw,2026,Round 13,2026-05-31,Raiders,44,Dragons,16
+nsw,2026,Round 13,2026-05-31,Panthers,30,Warriors,20
+nsw,2026,Round 13,2026-05-31,Western Suburbs Magpies,38,Bulldogs,26
+nsw,2026,Round 14,2026-06-06,Storm,28,Knights,34
+nsw,2026,Round 14,2026-06-06,Sea Eagles,24,Rabbitohs,34
+nsw,2026,Round 14,2026-06-06,Newtown Jets,34,Dragons,22
+nsw,2026,Round 14,2026-06-07,Western Suburbs Magpies,16,Panthers,30
+nsw,2026,Round 14,2026-06-07,Roosters,28,North Sydney Bears,33
+nsw,2026,Round 14,2026-06-08,Bulldogs,60,Eels,4
+nsw,2026,Round 15,2026-06-13,Rabbitohs,20,North Sydney Bears,34
+nsw,2026,Round 15,2026-06-13,Warriors,30,Newtown Jets,22
+nsw,2026,Round 15,2026-06-14,Western Suburbs Magpies,68,Roosters,8
+nsw,2026,Round 15,2026-06-14,Eels,12,Raiders,38
+nsw,2026,Round 16,2026-06-19,Knights,24,Dragons,18
+nsw,2026,Round 16,2026-06-20,Western Suburbs Magpies,46,Sea Eagles,12
+nsw,2026,Round 16,2026-06-21,Warriors,16,Bulldogs,44
+nsw,2026,Round 16,2026-06-21,Storm,26,Raiders,36
+nsw,2026,Round 16,2026-06-21,North Sydney Bears,16,Panthers,30
+nsw,2026,Round 16,2026-06-21,Roosters,12,Newtown Jets,30
+nsw,2026,Round 17,2026-06-26,Eels,22,Knights,26
+nsw,2026,Round 17,2026-06-27,Dragons,34,Panthers,8
+nsw,2026,Round 17,2026-06-27,Roosters,20,Rabbitohs,14
+nsw,2026,Round 17,2026-06-28,Raiders,34,Warriors,16
+nsw,2026,Round 17,2026-06-28,North Sydney Bears,22,Storm,43
+nsw,2026,Round 17,2026-06-28,Sea Eagles,10,Bulldogs,64
+nsw,2026,Round 18,2026-07-04,Panthers,34,Rabbitohs,32
+nsw,2026,Round 18,2026-07-05,Dragons,8,Western Suburbs Magpies,42
+nsw,2026,Round 18,2026-07-05,North Sydney Bears,12,Newtown Jets,10
+nsw,2026,Round 18,2026-07-05,Eels,44,Sea Eagles,10
+nsw,2026,Round 19,2026-07-11,Western Suburbs Magpies,20,Warriors,44
+nsw,2026,Round 19,2026-07-11,Rabbitohs,16,Knights,24
+nsw,2026,Round 19,2026-07-12,Bulldogs,26,Raiders,26
+nsw,2026,Round 19,2026-07-12,Roosters,50,Eels,12
+nsw,2026,Round 19,2026-07-12,Newtown Jets,18,Storm,20
+nsw,2026,Round 19,2026-07-12,North Sydney Bears,32,Sea Eagles,20
+nsw,2026,Round 20,2026-07-17,Roosters,27,Storm,18
+nsw,2026,Round 20,2026-07-18,Warriors,31,Dragons,26
+nsw,2026,Round 20,2026-07-18,Sea Eagles,0,Panthers,40
+nsw,2026,Round 20,2026-07-18,Newtown Jets,14,Knights,16
+nsw,2026,Round 20,2026-07-18,Raiders,20,Rabbitohs,30
+nsw,2026,Round 20,2026-07-19,Bulldogs,30,Western Suburbs Magpies,36
+nsw,2026,Round 21,2026-07-24,Knights,14,Roosters,50
+nsw,2026,Round 21,2026-07-24,Eels,10,Panthers,6
+nsw,2026,Round 21,2026-07-25,Bulldogs,16,Warriors,38
+nsw,2026,Round 21,2026-07-25,Rabbitohs,26,Storm,22
+nsw,2026,Round 21,2026-07-25,Raiders,32,Western Suburbs Magpies,4
+nsw,2026,Round 21,2026-07-26,Sea Eagles,6,Newtown Jets,52
+nsw,2026,Round 21,2026-07-26,North Sydney Bears,42,Dragons,20
+nsw,2026,Round 22,2026-07-31,Storm,10,Bulldogs,20
+nsw,2026,Round 22,2026-08-01,Roosters,20,Dragons,24
+nsw,2026,Round 22,2026-08-01,North Sydney Bears,34,Knights,16
+nsw,2026,Round 22,2026-08-01,Panthers,28,Raiders,16
+nsw,2026,Round 22,2026-08-01,Newtown Jets,14,Rabbitohs,8
+nsw,2026,Round 22,2026-08-02,Western Suburbs Magpies,50,Eels,24
+nsw,2026,Round 23,2026-08-07,Warriors,36,Panthers,24
+nsw,2026,Round 23,2026-08-08,Rabbitohs,26,Eels,28
+nsw,2026,Round 23,2026-08-09,Dragons,12,Newtown Jets,36
+nsw,2026,Round 23,2026-08-09,Roosters,32,Bulldogs,24
+nsw,2026,Round 23,2026-08-09,Storm,26,Sea Eagles,18
+nsw,2026,Round 23,2026-08-09,North Sydney Bears,48,Western Suburbs Magpies,16
+nsw,2026,Round 23,2026-08-09,Raiders,16,Knights,20
+nsw,2026,Round 24,2026-08-14,Bulldogs,24,Rabbitohs,18
+nsw,2026,Round 24,2026-08-14,Panthers,12,Roosters,25
+nsw,2026,Round 24,2026-08-15,Sea Eagles,12,Warriors,18
+nsw,2026,Round 24,2026-08-15,Newtown Jets,42,Raiders,30
+nsw,2026,Round 24,2026-08-16,Western Suburbs Magpies,24,Dragons,36
+nsw,2026,Round 24,2026-08-16,North Sydney Bears,30,Eels,22
+nsw,2026,Round 25,2026-08-21,Storm,20,Panthers,40
+nsw,2026,Round 25,2026-08-22,Knights,12,Sea Eagles,40
+nsw,2026,Round 25,2026-08-22,Dragons,10,Bulldogs,40
+nsw,2026,Round 25,2026-08-22,Rabbitohs,12,Warriors,38
+nsw,2026,Round 25,2026-08-22,Raiders,50,Eels,22
+nsw,2026,Round 25,2026-08-22,Newtown Jets,40,North Sydney Bears,30
+nsw,2026,Round 25,2026-08-23,Roosters,44,Western Suburbs Magpies,28
+nsw,2026,Round 26,2026-08-29,Sea Eagles,14,Dragons,40
+nsw,2026,Round 26,2026-08-29,Panthers,42,Bulldogs,28
+nsw,2026,Round 26,2026-08-29,Western Suburbs Magpies,16,Rabbitohs,44
+nsw,2026,Round 26,2026-08-29,North Sydney Bears,32,Storm,6
+nsw,2026,Round 26,2026-08-30,Warriors,10,Knights,10
+nsw,2026,Round 26,2026-08-30,Eels,16,Newtown Jets,50
+nsw,2026,Elimination final,2026-09-05,Newtown Jets,24,Warriors,18
+nsw,2026,Qualifying final,2026-09-05,North Sydney Bears,20,Knights,26
+nsw,2026,Minor semi-final,2026-09-12,North Sydney Bears,25,Newtown Jets,26
+nsw,2026,Major semi-final,2026-09-12,Panthers,44,Knights,20
+nsw,2026,Preliminary final,2026-09-19,Knights,14,Newtown Jets,30
+nsw,2026,Grand final,2026-09-26,Panthers,36,Newtown Jets,6
+qld,2024,Round 1,2024-03-09,Northern Pride,32,Tweed Seagulls,16
+qld,2024,Round 1,2024-03-09,PNG Hunters,36,Wynnum Manly Seagulls,22
+qld,2024,Round 1,2024-03-09,Western Clydesdales,10,CQ Capras,28
+qld,2024,Round 1,2024-03-09,Burleigh Bears,12,Norths Devils,25
+qld,2024,Round 1,2024-03-09,Ipswich Jets,16,Townsville Blackhawks,20
+qld,2024,Round 1,2024-03-09,Redcliffe Dolphins,28,Souths Logan Magpies,16
+qld,2024,Round 1,2024-03-10,Brisbane Tigers,24,Sunshine Coast Falcons,30
+qld,2024,Round 2,2024-03-16,Northern Pride,38,Brisbane Tigers,12
+qld,2024,Round 2,2024-03-16,Burleigh Bears,30,Townsville Blackhawks,10
+qld,2024,Round 2,2024-03-16,CQ Capras,38,PNG Hunters,18
+qld,2024,Round 2,2024-03-16,Sunshine Coast Falcons,10,Mackay Cutters,30
+qld,2024,Round 2,2024-03-16,Souths Logan Magpies,24,Tweed Seagulls,16
+qld,2024,Round 2,2024-03-17,Redcliffe Dolphins,16,Norths Devils,12
+qld,2024,Round 2,2024-03-17,Western Clydesdales,16,Ipswich Jets,36
+qld,2024,Round 3,2024-03-23,PNG Hunters,22,Sunshine Coast Falcons,10
+qld,2024,Round 3,2024-03-23,Townsville Blackhawks,10,Northern Pride,18
+qld,2024,Round 3,2024-03-23,Mackay Cutters,26,CQ Capras,14
+qld,2024,Round 3,2024-03-23,Norths Devils,32,Souths Logan Magpies,8
+qld,2024,Round 3,2024-03-23,Tweed Seagulls,12,Burleigh Bears,38
+qld,2024,Round 3,2024-03-24,Brisbane Tigers,24,Ipswich Jets,0
+qld,2024,Round 3,2024-03-24,Wynnum Manly Seagulls,22,Redcliffe Dolphins,12
+qld,2024,Round 4,2024-04-06,Brisbane Tigers,48,Western Clydesdales,0
+qld,2024,Round 4,2024-04-06,Wynnum Manly Seagulls,26,Norths Devils,20
+qld,2024,Round 4,2024-04-06,Townsville Blackhawks,19,Mackay Cutters,18
+qld,2024,Round 4,2024-04-06,Tweed Seagulls,36,PNG Hunters,28
+qld,2024,Round 4,2024-04-06,Sunshine Coast Falcons,32,Northern Pride,10
+qld,2024,Round 4,2024-04-07,CQ Capras,30,Burleigh Bears,24
+qld,2024,Round 4,2024-04-07,Ipswich Jets,32,Redcliffe Dolphins,40
+qld,2024,Round 5,2024-04-13,Townsville Blackhawks,30,Wynnum Manly Seagulls,40
+qld,2024,Round 5,2024-04-13,Norths Devils,38,CQ Capras,8
+qld,2024,Round 5,2024-04-13,Redcliffe Dolphins,30,Northern Pride,22
+qld,2024,Round 5,2024-04-13,Sunshine Coast Falcons,48,Souths Logan Magpies,12
+qld,2024,Round 5,2024-04-14,Western Clydesdales,14,Mackay Cutters,52
+qld,2024,Round 5,2024-04-14,Ipswich Jets,18,Burleigh Bears,28
+qld,2024,Round 6,2024-04-20,Ipswich Jets,12,Tweed Seagulls,38
+qld,2024,Round 6,2024-04-20,Northern Pride,38,Norths Devils,12
+qld,2024,Round 6,2024-04-20,PNG Hunters,20,Redcliffe Dolphins,39
+qld,2024,Round 6,2024-04-20,Burleigh Bears,34,Souths Logan Magpies,16
+qld,2024,Round 6,2024-04-20,Mackay Cutters,28,Wynnum Manly Seagulls,24
+qld,2024,Round 6,2024-04-20,Sunshine Coast Falcons,28,Townsville Blackhawks,14
+qld,2024,Round 6,2024-04-21,Brisbane Tigers,12,CQ Capras,12
+qld,2024,Round 7,2024-04-27,Burleigh Bears,48,PNG Hunters,24
+qld,2024,Round 7,2024-04-27,Norths Devils,38,Western Clydesdales,12
+qld,2024,Round 7,2024-04-27,Tweed Seagulls,50,Brisbane Tigers,12
+qld,2024,Round 7,2024-04-27,CQ Capras,14,Sunshine Coast Falcons,22
+qld,2024,Round 7,2024-04-27,Souths Logan Magpies,46,Mackay Cutters,32
+qld,2024,Round 7,2024-04-28,Townsville Blackhawks,28,Redcliffe Dolphins,20
+qld,2024,Round 8,2024-05-04,Mackay Cutters,12,Brisbane Tigers,24
+qld,2024,Round 8,2024-05-04,Western Clydesdales,32,Redcliffe Dolphins,30
+qld,2024,Round 8,2024-05-04,Burleigh Bears,17,Sunshine Coast Falcons,10
+qld,2024,Round 8,2024-05-04,CQ Capras,10,Souths Logan Magpies,22
+qld,2024,Round 8,2024-05-05,Ipswich Jets,12,Northern Pride,56
+qld,2024,Round 8,2024-05-05,Tweed Seagulls,16,Wynnum Manly Seagulls,40
+qld,2024,Round 8,2024-05-05,Townsville Blackhawks,16,PNG Hunters,52
+qld,2024,Round 9,2024-05-11,PNG Hunters,30,Northern Pride,12
+qld,2024,Round 9,2024-05-11,Tweed Seagulls,20,Townsville Blackhawks,21
+qld,2024,Round 9,2024-05-11,Wynnum Manly Seagulls,40,Ipswich Jets,8
+qld,2024,Round 9,2024-05-11,Mackay Cutters,12,Burleigh Bears,28
+qld,2024,Round 9,2024-05-11,Redcliffe Dolphins,6,CQ Capras,20
+qld,2024,Round 9,2024-05-11,Souths Logan Magpies,24,Western Clydesdales,18
+qld,2024,Round 9,2024-05-12,Norths Devils,62,Brisbane Tigers,16
+qld,2024,Round 10,2024-05-18,PNG Hunters,36,Ipswich Jets,18
+qld,2024,Round 10,2024-05-18,Norths Devils,26,Townsville Blackhawks,16
+qld,2024,Round 10,2024-05-18,Mackay Cutters,6,Northern Pride,52
+qld,2024,Round 10,2024-05-19,Brisbane Tigers,40,Souths Logan Magpies,34
+qld,2024,Round 10,2024-05-19,Wynnum Manly Seagulls,30,Sunshine Coast Falcons,22
+qld,2024,Round 11,2024-05-24,Northern Pride,40,Souths Logan Magpies,22
+qld,2024,Round 11,2024-05-25,Townsville Blackhawks,34,CQ Capras,18
+qld,2024,Round 11,2024-05-25,Redcliffe Dolphins,13,Burleigh Bears,4
+qld,2024,Round 11,2024-05-25,Sunshine Coast Falcons,16,Tweed Seagulls,22
+qld,2024,Round 11,2024-05-26,Ipswich Jets,16,Norths Devils,50
+qld,2024,Round 11,2024-05-26,Mackay Cutters,40,PNG Hunters,26
+qld,2024,Round 11,2024-05-26,Western Clydesdales,32,Wynnum Manly Seagulls,38
+qld,2024,Round 12,2024-06-01,PNG Hunters,36,Souths Logan Magpies,48
+qld,2024,Round 12,2024-06-01,Tweed Seagulls,28,Western Clydesdales,18
+qld,2024,Round 12,2024-06-01,CQ Capras,24,Ipswich Jets,14
+qld,2024,Round 12,2024-06-01,Sunshine Coast Falcons,28,Redcliffe Dolphins,20
+qld,2024,Round 12,2024-06-01,Townsville Blackhawks,20,Brisbane Tigers,10
+qld,2024,Round 12,2024-06-02,Wynnum Manly Seagulls,14,Burleigh Bears,28
+qld,2024,Round 13,2024-06-08,Mackay Cutters,6,Redcliffe Dolphins,42
+qld,2024,Round 13,2024-06-08,Brisbane Tigers,16,Wynnum Manly Seagulls,18
+qld,2024,Round 13,2024-06-08,Northern Pride,24,Burleigh Bears,16
+qld,2024,Round 13,2024-06-08,CQ Capras,22,Tweed Seagulls,18
+qld,2024,Round 13,2024-06-09,Western Clydesdales,22,PNG Hunters,28
+qld,2024,Round 14,2024-06-15,Burleigh Bears,20,Brisbane Tigers,24
+qld,2024,Round 14,2024-06-15,Mackay Cutters,30,Ipswich Jets,16
+qld,2024,Round 14,2024-06-16,Norths Devils,42,Tweed Seagulls,10
+qld,2024,Round 14,2024-06-16,Souths Logan Magpies,14,Townsville Blackhawks,26
+qld,2024,Round 14,2024-06-16,Western Clydesdales,22,Northern Pride,42
+qld,2024,Round 14,2024-06-16,Wynnum Manly Seagulls,28,CQ Capras,28
+qld,2024,Round 15,2024-06-22,Northern Pride,48,Townsville Blackhawks,0
+qld,2024,Round 15,2024-06-22,CQ Capras,30,Mackay Cutters,18
+qld,2024,Round 15,2024-06-22,Redcliffe Dolphins,38,Wynnum Manly Seagulls,8
+qld,2024,Round 15,2024-06-22,Sunshine Coast Falcons,52,Western Clydesdales,22
+qld,2024,Round 15,2024-06-23,Burleigh Bears,56,Tweed Seagulls,14
+qld,2024,Round 15,2024-06-23,Souths Logan Magpies,10,Norths Devils,38
+qld,2024,Round 16,2024-06-29,Northern Pride,20,Mackay Cutters,12
+qld,2024,Round 16,2024-06-29,Wynnum Manly Seagulls,10,Sunshine Coast Falcons,14
+qld,2024,Round 16,2024-06-29,Townsville Blackhawks,10,Norths Devils,36
+qld,2024,Round 16,2024-06-29,Western Clydesdales,18,Burleigh Bears,56
+qld,2024,Round 16,2024-06-30,Redcliffe Dolphins,58,Tweed Seagulls,12
+qld,2024,Round 16,2024-06-30,Souths Logan Magpies,27,Brisbane Tigers,26
+qld,2024,Round 16,2024-06-30,Ipswich Jets,22,PNG Hunters,28
+qld,2024,Round 17,2024-07-06,Northern Pride,34,CQ Capras,6
+qld,2024,Round 17,2024-07-06,Tweed Seagulls,14,Mackay Cutters,20
+qld,2024,Round 17,2024-07-06,Western Clydesdales,12,Townsville Blackhawks,44
+qld,2024,Round 17,2024-07-07,Norths Devils,18,PNG Hunters,20
+qld,2024,Round 17,2024-07-07,Souths Logan Magpies,40,Wynnum Manly Seagulls,10
+qld,2024,Round 17,2024-07-07,Sunshine Coast Falcons,10,Ipswich Jets,12
+qld,2024,Round 17,2024-07-07,Brisbane Tigers,26,Redcliffe Dolphins,40
+qld,2024,Round 18,2024-07-13,Tweed Seagulls,50,Souths Logan Magpies,10
+qld,2024,Round 18,2024-07-13,Townsville Blackhawks,18,Burleigh Bears,18
+qld,2024,Round 18,2024-07-14,Brisbane Tigers,16,Northern Pride,24
+qld,2024,Round 18,2024-07-14,Mackay Cutters,20,Sunshine Coast Falcons,38
+qld,2024,Round 18,2024-07-14,Norths Devils,40,Redcliffe Dolphins,36
+qld,2024,Round 18,2024-07-14,PNG Hunters,42,CQ Capras,28
+qld,2024,Round 18,2024-07-14,Ipswich Jets,48,Western Clydesdales,12
+qld,2024,Round 14,2024-07-21,Sunshine Coast Falcons,66,PNG Hunters,8
+qld,2024,Round 19,2024-07-27,Sunshine Coast Falcons,32,Ipswich Jets,16
+qld,2024,Round 19,2024-07-27,Souths Logan Magpies,32,Burleigh Bears,18
+qld,2024,Round 19,2024-07-27,Brisbane Tigers,18,Townsville Blackhawks,30
+qld,2024,Round 19,2024-07-27,Mackay Cutters,18,Norths Devils,32
+qld,2024,Round 19,2024-07-27,Northern Pride,32,Wynnum Manly Seagulls,12
+qld,2024,Round 19,2024-07-27,CQ Capras,38,Redcliffe Dolphins,10
+qld,2024,Round 19,2024-07-28,Western Clydesdales,20,Tweed Seagulls,34
+qld,2024,Round 20,2024-08-03,Northern Pride,46,Western Clydesdales,0
+qld,2024,Round 20,2024-08-03,Tweed Seagulls,26,Norths Devils,22
+qld,2024,Round 20,2024-08-03,CQ Capras,48,Wynnum Manly Seagulls,12
+qld,2024,Round 20,2024-08-03,Redcliffe Dolphins,46,PNG Hunters,14
+qld,2024,Round 20,2024-08-03,Townsville Blackhawks,40,Souths Logan Magpies,22
+qld,2024,Round 20,2024-08-04,Brisbane Tigers,24,Burleigh Bears,23
+qld,2024,Round 20,2024-08-04,Ipswich Jets,30,Mackay Cutters,12
+qld,2024,Round 21,2024-08-10,Northern Pride,38,Sunshine Coast Falcons,18
+qld,2024,Round 21,2024-08-10,Redcliffe Dolphins,46,Ipswich Jets,6
+qld,2024,Round 21,2024-08-11,Norths Devils,16,Wynnum Manly Seagulls,34
+qld,2024,Round 21,2024-08-11,PNG Hunters,42,Tweed Seagulls,30
+qld,2024,Round 21,2024-08-11,Western Clydesdales,10,Brisbane Tigers,26
+qld,2024,Round 22,2024-08-17,Burleigh Bears,20,Ipswich Jets,32
+qld,2024,Round 22,2024-08-17,Wynnum Manly Seagulls,36,Townsville Blackhawks,12
+qld,2024,Round 22,2024-08-17,CQ Capras,22,Norths Devils,40
+qld,2024,Round 22,2024-08-17,Mackay Cutters,54,Western Clydesdales,18
+qld,2024,Round 22,2024-08-18,Souths Logan Magpies,30,Sunshine Coast Falcons,18
+qld,2024,Round 22,2024-08-18,PNG Hunters,46,Brisbane Tigers,24
+qld,2024,Round 23,2024-08-24,Burleigh Bears,24,Northern Pride,34
+qld,2024,Round 23,2024-08-24,PNG Hunters,46,Western Clydesdales,12
+qld,2024,Round 23,2024-08-24,Norths Devils,16,Sunshine Coast Falcons,42
+qld,2024,Round 23,2024-08-24,Redcliffe Dolphins,46,Mackay Cutters,28
+qld,2024,Round 23,2024-08-24,Tweed Seagulls,24,CQ Capras,36
+qld,2024,Round 23,2024-08-25,Souths Logan Magpies,16,Ipswich Jets,24
+qld,2024,Round 23,2024-08-25,Wynnum Manly Seagulls,28,Brisbane Tigers,32
+qld,2024,Qualifying final,2024-08-31,Northern Pride,38,Sunshine Coast Falcons,0
+qld,2024,Elimination final,2024-08-31,PNG Hunters,23,Wynnum Manly Seagulls,8
+qld,2024,Elimination final,2024-08-31,CQ Capras,32,Burleigh Bears,24
+qld,2024,Qualifying final,2024-09-01,Norths Devils,46,Redcliffe Dolphins,18
+qld,2024,Semi-final,2024-09-07,Redcliffe Dolphins,36,CQ Capras,18
+qld,2024,Semi-final,2024-09-08,Sunshine Coast Falcons,10,PNG Hunters,24
+qld,2024,Preliminary final,2024-09-14,Northern Pride,16,Redcliffe Dolphins,17
+qld,2024,Preliminary final,2024-09-15,Norths Devils,46,PNG Hunters,30
+qld,2024,Grand final,2024-09-22,Norths Devils,34,Redcliffe Dolphins,20
+qld,2025,Round 2,2025-03-15,Western Clydesdales,8,Norths Devils,44
+qld,2025,Round 2,2025-03-15,Northern Pride,16,Tweed Seagulls,20
+qld,2025,Round 2,2025-03-15,Sunshine Coast Falcons,28,PNG Hunters,6
+qld,2025,Round 2,2025-03-16,Brisbane Tigers,26,CQ Capras,26
+qld,2025,Round 2,2025-03-16,Souths Logan Magpies,22,Redcliffe Dolphins,36
+qld,2025,Round 2,2025-03-16,Wynnum Manly Seagulls,36,Burleigh Bears,24
+qld,2025,Round 2,2025-03-16,Townsville Blackhawks,27,Mackay Cutters,20
+qld,2025,Round 3,2025-03-22,Redcliffe Dolphins,36,Wynnum Manly Seagulls,16
+qld,2025,Round 3,2025-03-22,Townsville Blackhawks,28,Northern Pride,14
+qld,2025,Round 3,2025-03-22,Western Clydesdales,24,Sunshine Coast Falcons,14
+qld,2025,Round 3,2025-03-22,CQ Capras,36,Mackay Cutters,16
+qld,2025,Round 3,2025-03-22,Souths Logan Magpies,22,Norths Devils,30
+qld,2025,Round 3,2025-03-23,Burleigh Bears,30,Tweed Seagulls,28
+qld,2025,Round 3,2025-03-23,Brisbane Tigers,20,Ipswich Jets,34
+qld,2025,Round 4,2025-03-29,Burleigh Bears,30,Western Clydesdales,16
+qld,2025,Round 4,2025-03-29,Norths Devils,32,Northern Pride,14
+qld,2025,Round 4,2025-03-30,Souths Logan Magpies,42,Sunshine Coast Falcons,18
+qld,2025,Round 4,2025-03-30,PNG Hunters,40,Brisbane Tigers,6
+qld,2025,Round 4,2025-03-30,Ipswich Jets,28,Tweed Seagulls,24
+qld,2025,Round 5,2025-04-05,Tweed Seagulls,20,PNG Hunters,26
+qld,2025,Round 5,2025-04-05,Ipswich Jets,16,Burleigh Bears,36
+qld,2025,Round 5,2025-04-05,Redcliffe Dolphins,34,Western Clydesdales,10
+qld,2025,Round 5,2025-04-05,Mackay Cutters,16,Northern Pride,12
+qld,2025,Round 5,2025-04-05,Townsville Blackhawks,20,CQ Capras,18
+qld,2025,Round 5,2025-04-06,Brisbane Tigers,26,Sunshine Coast Falcons,18
+qld,2025,Round 5,2025-04-06,Wynnum Manly Seagulls,54,Souths Logan Magpies,20
+qld,2025,Round 6,2025-04-12,Brisbane Tigers,26,Souths Logan Magpies,14
+qld,2025,Round 6,2025-04-12,Western Clydesdales,20,Mackay Cutters,16
+qld,2025,Round 6,2025-04-12,Sunshine Coast Falcons,16,Norths Devils,26
+qld,2025,Round 6,2025-04-12,Townsville Blackhawks,40,Redcliffe Dolphins,18
+qld,2025,Round 6,2025-04-12,CQ Capras,16,Burleigh Bears,24
+qld,2025,Round 6,2025-04-13,Northern Pride,26,Wynnum Manly Seagulls,28
+qld,2025,Round 6,2025-04-13,Ipswich Jets,22,PNG Hunters,20
+qld,2025,Round 1,2025-04-19,Tweed Seagulls,28,Wynnum Manly Seagulls,38
+qld,2025,Round 1,2025-04-19,Mackay Cutters,26,PNG Hunters,20
+qld,2025,Round 1,2025-04-19,Norths Devils,26,Redcliffe Dolphins,6
+qld,2025,Round 7,2025-04-25,Norths Devils,34,Western Clydesdales,12
+qld,2025,Round 7,2025-04-26,Brisbane Tigers,18,Townsville Blackhawks,22
+qld,2025,Round 7,2025-04-26,Mackay Cutters,26,Tweed Seagulls,22
+qld,2025,Round 7,2025-04-26,PNG Hunters,22,Burleigh Bears,14
+qld,2025,Round 7,2025-04-26,Wynnum Manly Seagulls,6,Ipswich Jets,22
+qld,2025,Round 7,2025-04-26,Redcliffe Dolphins,20,Sunshine Coast Falcons,28
+qld,2025,Round 7,2025-04-27,Souths Logan Magpies,32,CQ Capras,12
+qld,2025,Round 8,2025-05-03,Burleigh Bears,30,Mackay Cutters,26
+qld,2025,Round 8,2025-05-03,Townsville Blackhawks,30,Sunshine Coast Falcons,36
+qld,2025,Round 8,2025-05-03,CQ Capras,34,Brisbane Tigers,20
+qld,2025,Round 8,2025-05-04,Ipswich Jets,0,Northern Pride,32
+qld,2025,Round 8,2025-05-04,Tweed Seagulls,36,Western Clydesdales,12
+qld,2025,Round 8,2025-05-04,PNG Hunters,30,Wynnum Manly Seagulls,12
+qld,2025,Round 1,2025-05-10,Northern Pride,10,Brisbane Tigers,18
+qld,2025,Round 8,2025-05-10,Redcliffe Dolphins,10,Norths Devils,14
+qld,2025,Round 1,2025-05-11,Ipswich Jets,20,Townsville Blackhawks,21
+qld,2025,Round 1,2025-05-11,Souths Logan Magpies,66,Western Clydesdales,10
+qld,2025,Round 9,2025-05-17,Wynnum Manly Seagulls,34,Mackay Cutters,14
+qld,2025,Round 9,2025-05-17,Brisbane Tigers,24,Redcliffe Dolphins,28
+qld,2025,Round 9,2025-05-17,Northern Pride,16,Burleigh Bears,18
+qld,2025,Round 9,2025-05-17,Sunshine Coast Falcons,14,Tweed Seagulls,24
+qld,2025,Round 9,2025-05-17,CQ Capras,20,Ipswich Jets,40
+qld,2025,Round 9,2025-05-18,Norths Devils,18,PNG Hunters,24
+qld,2025,Round 9,2025-05-18,Souths Logan Magpies,26,Townsville Blackhawks,28
+qld,2025,Round 10,2025-05-23,Townsville Blackhawks,36,PNG Hunters,26
+qld,2025,Round 10,2025-05-24,Tweed Seagulls,24,Brisbane Tigers,38
+qld,2025,Round 10,2025-05-24,Mackay Cutters,22,Norths Devils,24
+qld,2025,Round 10,2025-05-24,CQ Capras,14,Northern Pride,32
+qld,2025,Round 10,2025-05-24,Redcliffe Dolphins,20,Ipswich Jets,22
+qld,2025,Round 10,2025-05-25,Western Clydesdales,32,Souths Logan Magpies,52
+qld,2025,Round 11,2025-05-31,Wynnum Manly Seagulls,28,CQ Capras,0
+qld,2025,Round 11,2025-05-31,Burleigh Bears,21,Souths Logan Magpies,8
+qld,2025,Round 11,2025-05-31,Norths Devils,28,Tweed Seagulls,14
+qld,2025,Round 11,2025-05-31,Sunshine Coast Falcons,32,Mackay Cutters,8
+qld,2025,Round 11,2025-06-01,Ipswich Jets,42,Western Clydesdales,12
+qld,2025,Round 11,2025-06-01,PNG Hunters,20,Northern Pride,16
+qld,2025,Round 12,2025-06-07,Mackay Cutters,26,Ipswich Jets,18
+qld,2025,Round 12,2025-06-07,Western Clydesdales,32,Burleigh Bears,32
+qld,2025,Round 12,2025-06-07,Northern Pride,30,Souths Logan Magpies,24
+qld,2025,Round 12,2025-06-07,Sunshine Coast Falcons,24,CQ Capras,10
+qld,2025,Round 12,2025-06-08,Wynnum Manly Seagulls,24,Townsville Blackhawks,34
+qld,2025,Round 12,2025-06-08,Brisbane Tigers,26,Norths Devils,42
+qld,2025,Round 12,2025-06-08,PNG Hunters,16,Redcliffe Dolphins,50
+qld,2025,Round 13,2025-06-14,Brisbane Tigers,38,Northern Pride,10
+qld,2025,Round 13,2025-06-14,Tweed Seagulls,12,Mackay Cutters,26
+qld,2025,Round 13,2025-06-14,CQ Capras,12,Redcliffe Dolphins,56
+qld,2025,Round 13,2025-06-14,Burleigh Bears,26,Townsville Blackhawks,28
+qld,2025,Round 13,2025-06-15,Souths Logan Magpies,20,Wynnum Manly Seagulls,33
+qld,2025,Round 13,2025-06-15,PNG Hunters,16,Sunshine Coast Falcons,18
+qld,2025,Round 14,2025-06-21,Western Clydesdales,14,Northern Pride,40
+qld,2025,Round 14,2025-06-21,Burleigh Bears,30,Ipswich Jets,18
+qld,2025,Round 14,2025-06-21,Redcliffe Dolphins,24,Tweed Seagulls,16
+qld,2025,Round 14,2025-06-21,Sunshine Coast Falcons,18,Wynnum Manly Seagulls,46
+qld,2025,Round 14,2025-06-21,Townsville Blackhawks,24,Norths Devils,16
+qld,2025,Round 14,2025-06-22,Brisbane Tigers,36,PNG Hunters,16
+qld,2025,Round 15,2025-06-28,Tweed Seagulls,30,Burleigh Bears,46
+qld,2025,Round 15,2025-06-28,Mackay Cutters,32,CQ Capras,12
+qld,2025,Round 15,2025-06-28,Northern Pride,28,Townsville Blackhawks,14
+qld,2025,Round 15,2025-06-29,Ipswich Jets,28,Brisbane Tigers,16
+qld,2025,Round 15,2025-06-29,Norths Devils,12,Souths Logan Magpies,24
+qld,2025,Round 15,2025-06-29,Sunshine Coast Falcons,48,Western Clydesdales,16
+qld,2025,Round 15,2025-06-29,Wynnum Manly Seagulls,18,Redcliffe Dolphins,10
+qld,2025,Round 16,2025-07-05,Burleigh Bears,22,Norths Devils,18
+qld,2025,Round 16,2025-07-05,Mackay Cutters,54,Sunshine Coast Falcons,14
+qld,2025,Round 16,2025-07-06,Ipswich Jets,34,CQ Capras,12
+qld,2025,Round 16,2025-07-06,Souths Logan Magpies,30,Brisbane Tigers,34
+qld,2025,Round 16,2025-07-06,PNG Hunters,34,Townsville Blackhawks,16
+qld,2025,Round 16,2025-07-06,Western Clydesdales,12,Tweed Seagulls,42
+qld,2025,Round 17,2025-07-12,CQ Capras,46,PNG Hunters,30
+qld,2025,Round 17,2025-07-12,Townsville Blackhawks,24,Western Clydesdales,4
+qld,2025,Round 17,2025-07-12,Mackay Cutters,14,Wynnum Manly Seagulls,30
+qld,2025,Round 17,2025-07-12,Northern Pride,16,Redcliffe Dolphins,20
+qld,2025,Round 17,2025-07-13,Ipswich Jets,22,Norths Devils,30
+qld,2025,Round 17,2025-07-13,Tweed Seagulls,36,Souths Logan Magpies,32
+qld,2025,Round 18,2025-07-19,Burleigh Bears,48,Brisbane Tigers,6
+qld,2025,Round 18,2025-07-19,CQ Capras,28,Tweed Seagulls,24
+qld,2025,Round 18,2025-07-19,Norths Devils,24,Mackay Cutters,20
+qld,2025,Round 18,2025-07-19,Redcliffe Dolphins,24,Souths Logan Magpies,30
+qld,2025,Round 18,2025-07-19,Sunshine Coast Falcons,42,Northern Pride,4
+qld,2025,Round 18,2025-07-20,Wynnum Manly Seagulls,36,Western Clydesdales,10
+qld,2025,Round 18,2025-07-20,PNG Hunters,28,Ipswich Jets,22
+qld,2025,Round 19,2025-07-26,Norths Devils,16,Wynnum Manly Seagulls,8
+qld,2025,Round 19,2025-07-26,Western Clydesdales,20,CQ Capras,20
+qld,2025,Round 19,2025-07-26,Townsville Blackhawks,20,Souths Logan Magpies,38
+qld,2025,Round 19,2025-07-26,Burleigh Bears,28,Northern Pride,22
+qld,2025,Round 19,2025-07-26,Tweed Seagulls,12,Sunshine Coast Falcons,24
+qld,2025,Round 19,2025-07-26,Mackay Cutters,12,Brisbane Tigers,26
+qld,2025,Round 19,2025-07-27,Ipswich Jets,16,Redcliffe Dolphins,26
+qld,2025,Round 1,2025-08-02,Burleigh Bears,24,CQ Capras,34
+qld,2025,Round 20,2025-08-09,Burleigh Bears,30,Redcliffe Dolphins,12
+qld,2025,Round 20,2025-08-09,CQ Capras,8,Sunshine Coast Falcons,12
+qld,2025,Round 20,2025-08-09,Northern Pride,30,Norths Devils,31
+qld,2025,Round 20,2025-08-09,Townsville Blackhawks,34,Wynnum Manly Seagulls,12
+qld,2025,Round 20,2025-08-10,Brisbane Tigers,29,Tweed Seagulls,34
+qld,2025,Round 20,2025-08-10,PNG Hunters,48,Western Clydesdales,12
+qld,2025,Round 20,2025-08-10,Souths Logan Magpies,56,Mackay Cutters,8
+qld,2025,Round 21,2025-08-16,Western Clydesdales,12,Ipswich Jets,32
+qld,2025,Round 21,2025-08-16,Mackay Cutters,14,Townsville Blackhawks,18
+qld,2025,Round 21,2025-08-16,Sunshine Coast Falcons,32,Redcliffe Dolphins,0
+qld,2025,Round 21,2025-08-16,CQ Capras,24,Wynnum Manly Seagulls,14
+qld,2025,Round 21,2025-08-17,PNG Hunters,52,Souths Logan Magpies,32
+qld,2025,Round 22,2025-08-23,Western Clydesdales,20,Brisbane Tigers,40
+qld,2025,Round 22,2025-08-23,Ipswich Jets,12,Sunshine Coast Falcons,30
+qld,2025,Round 22,2025-08-23,Norths Devils,22,Burleigh Bears,30
+qld,2025,Round 22,2025-08-23,Wynnum Manly Seagulls,32,PNG Hunters,10
+qld,2025,Round 22,2025-08-24,Redcliffe Dolphins,36,Townsville Blackhawks,10
+qld,2025,Round 22,2025-08-24,Tweed Seagulls,32,Northern Pride,39
+qld,2025,Round 23,2025-08-30,Northern Pride,10,PNG Hunters,40
+qld,2025,Round 23,2025-08-30,Norths Devils,36,CQ Capras,16
+qld,2025,Round 23,2025-08-30,Redcliffe Dolphins,34,Mackay Cutters,16
+qld,2025,Round 23,2025-08-30,Tweed Seagulls,26,Townsville Blackhawks,14
+qld,2025,Round 23,2025-08-31,Souths Logan Magpies,34,Ipswich Jets,16
+qld,2025,Round 23,2025-08-31,Sunshine Coast Falcons,14,Burleigh Bears,38
+qld,2025,Round 23,2025-08-31,Wynnum Manly Seagulls,22,Brisbane Tigers,14
+qld,2025,Qualifying final,2025-09-06,Burleigh Bears,22,Wynnum Manly Seagulls,14
+qld,2025,Qualifying final,2025-09-06,Norths Devils,24,Townsville Blackhawks,12
+qld,2025,Elimination final,2025-09-06,Redcliffe Dolphins,32,PNG Hunters,12
+qld,2025,Elimination final,2025-09-07,Sunshine Coast Falcons,24,Ipswich Jets,25
+qld,2025,Semi-final,2025-09-13,Townsville Blackhawks,16,Redcliffe Dolphins,22
+qld,2025,Semi-final,2025-09-14,Wynnum Manly Seagulls,34,Ipswich Jets,12
+qld,2025,Preliminary final,2025-09-20,Burleigh Bears,18,Redcliffe Dolphins,16
+qld,2025,Preliminary final,2025-09-21,Norths Devils,18,Wynnum Manly Seagulls,16
+qld,2025,Grand final,2025-09-27,Burleigh Bears,22,Norths Devils,8
+qld,2026,Round 1,2026-03-07,Wynnum Manly Seagulls,16,Souths Logan Magpies,24
+qld,2026,Round 1,2026-03-07,Tweed Seagulls,34,Sunshine Coast Falcons,28
+qld,2026,Round 1,2026-03-07,Norths Devils,18,Mackay Cutters,32
+qld,2026,Round 1,2026-03-08,Redcliffe Dolphins,12,Burleigh Bears,22
+qld,2026,Round 1,2026-03-08,Western Clydesdales,12,Brisbane Tigers,22
+qld,2026,Round 1,2026-03-08,Ipswich Jets,30,Townsville Blackhawks,0
+qld,2026,Round 1,2026-03-08,PNG Hunters,16,CQ Capras,24
+qld,2026,Round 2,2026-03-14,Ipswich Jets,12,Sunshine Coast Falcons,24
+qld,2026,Round 2,2026-03-14,Brisbane Tigers,36,CQ Capras,22
+qld,2026,Round 2,2026-03-14,Redcliffe Dolphins,28,Townsville Blackhawks,14
+qld,2026,Round 2,2026-03-14,Northern Pride,30,Tweed Seagulls,24
+qld,2026,Round 2,2026-03-15,Western Clydesdales,10,Norths Devils,42
+qld,2026,Round 2,2026-03-15,PNG Hunters,20,Wynnum Manly Seagulls,28
+qld,2026,Round 2,2026-03-15,Souths Logan Magpies,28,Burleigh Bears,28
+qld,2026,Round 3,2026-03-21,Tweed Seagulls,28,Burleigh Bears,28
+qld,2026,Round 3,2026-03-21,Mackay Cutters,24,CQ Capras,10
+qld,2026,Round 3,2026-03-21,Townsville Blackhawks,8,Northern Pride,20
+qld,2026,Round 3,2026-03-22,Norths Devils,24,Souths Logan Magpies,24
+qld,2026,Round 3,2026-03-22,Ipswich Jets,48,Brisbane Tigers,6
+qld,2026,Round 3,2026-03-22,Wynnum Manly Seagulls,16,Redcliffe Dolphins,36
+qld,2026,Round 3,2026-03-22,Western Clydesdales,14,PNG Hunters,38
+qld,2026,Round 4,2026-03-28,Brisbane Tigers,22,Norths Devils,12
+qld,2026,Round 4,2026-03-28,Burleigh Bears,26,Northern Pride,18
+qld,2026,Round 4,2026-03-28,Sunshine Coast Falcons,20,Western Clydesdales,18
+qld,2026,Round 4,2026-03-28,Redcliffe Dolphins,33,PNG Hunters,4
+qld,2026,Round 4,2026-03-29,Townsville Blackhawks,34,Tweed Seagulls,6
+qld,2026,Round 4,2026-03-29,Souths Logan Magpies,30,Ipswich Jets,32
+qld,2026,Round 4,2026-03-29,Wynnum Manly Seagulls,26,Mackay Cutters,26
+qld,2026,Round 5,2026-04-11,Ipswich Jets,18,Burleigh Bears,16
+qld,2026,Round 5,2026-04-11,Northern Pride,18,Mackay Cutters,18
+qld,2026,Round 5,2026-04-11,Tweed Seagulls,36,Souths Logan Magpies,12
+qld,2026,Round 5,2026-04-11,Norths Devils,18,CQ Capras,26
+qld,2026,Round 5,2026-04-11,Sunshine Coast Falcons,18,Redcliffe Dolphins,12
+qld,2026,Round 5,2026-04-11,Townsville Blackhawks,26,Wynnum Manly Seagulls,12
+qld,2026,Round 5,2026-04-12,Brisbane Tigers,34,PNG Hunters,18
+qld,2026,Round 6,2026-04-18,Northern Pride,24,Sunshine Coast Falcons,26
+qld,2026,Round 6,2026-04-18,PNG Hunters,26,Ipswich Jets,24
+qld,2026,Round 6,2026-04-18,Brisbane Tigers,4,Wynnum Manly Seagulls,24
+qld,2026,Round 6,2026-04-18,Townsville Blackhawks,6,CQ Capras,12
+qld,2026,Round 6,2026-04-18,Mackay Cutters,46,Tweed Seagulls,18
+qld,2026,Round 6,2026-04-19,Burleigh Bears,38,Norths Devils,22
+qld,2026,Round 6,2026-04-19,Western Clydesdales,24,Souths Logan Magpies,34
+qld,2026,Round 7,2026-04-25,Burleigh Bears,42,PNG Hunters,4
+qld,2026,Round 7,2026-04-25,Tweed Seagulls,24,CQ Capras,26
+qld,2026,Round 7,2026-04-25,Norths Devils,10,Redcliffe Dolphins,22
+qld,2026,Round 7,2026-04-25,Townsville Blackhawks,18,Brisbane Tigers,28
+qld,2026,Round 7,2026-04-26,Souths Logan Magpies,32,Sunshine Coast Falcons,38
+qld,2026,Round 7,2026-04-26,Mackay Cutters,18,Ipswich Jets,28
+qld,2026,Round 7,2026-04-26,Wynnum Manly Seagulls,40,Western Clydesdales,16
+qld,2026,Round 8,2026-05-02,PNG Hunters,8,Sunshine Coast Falcons,28
+qld,2026,Round 8,2026-05-02,CQ Capras,24,Burleigh Bears,18
+qld,2026,Round 8,2026-05-03,Souths Logan Magpies,28,Mackay Cutters,14
+qld,2026,Round 8,2026-05-03,Western Clydesdales,24,Townsville Blackhawks,38
+qld,2026,Round 8,2026-05-03,Redcliffe Dolphins,20,Northern Pride,20
+qld,2026,Round 9,2026-05-09,Wynnum Manly Seagulls,16,Norths Devils,14
+qld,2026,Round 9,2026-05-09,Sunshine Coast Falcons,14,Brisbane Tigers,12
+qld,2026,Round 9,2026-05-09,Townsville Blackhawks,10,Redcliffe Dolphins,32
+qld,2026,Round 9,2026-05-09,CQ Capras,28,Ipswich Jets,28
+qld,2026,Round 9,2026-05-10,Mackay Cutters,26,PNG Hunters,24
+qld,2026,Round 9,2026-05-10,Tweed Seagulls,24,Western Clydesdales,28
+qld,2026,Round 9,2026-05-10,Souths Logan Magpies,36,Northern Pride,36
+qld,2026,Round 10,2026-05-16,Northern Pride,40,Western Clydesdales,12
+qld,2026,Round 10,2026-05-16,Mackay Cutters,13,Burleigh Bears,14
+qld,2026,Round 10,2026-05-17,PNG Hunters,20,Souths Logan Magpies,30
+qld,2026,Round 10,2026-05-23,CQ Capras,16,Redcliffe Dolphins,36
+qld,2026,Round 10,2026-05-23,Sunshine Coast Falcons,38,Wynnum Manly Seagulls,30
+qld,2026,Round 10,2026-05-24,Ipswich Jets,22,Tweed Seagulls,20
+qld,2026,Round 10,2026-05-24,Norths Devils,16,Brisbane Tigers,24
+qld,2026,Round 11,2026-05-30,Brisbane Tigers,22,Redcliffe Dolphins,40
+qld,2026,Round 11,2026-05-30,Burleigh Bears,22,Souths Logan Magpies,31
+qld,2026,Round 11,2026-05-30,Tweed Seagulls,22,Northern Pride,22
+qld,2026,Round 11,2026-05-30,Wynnum Manly Seagulls,36,CQ Capras,10
+qld,2026,Round 11,2026-05-30,Norths Devils,12,Sunshine Coast Falcons,32
+qld,2026,Round 11,2026-05-30,Townsville Blackhawks,22,Mackay Cutters,24
+qld,2026,Round 11,2026-05-31,Ipswich Jets,24,Western Clydesdales,38
+qld,2026,Round 12,2026-06-06,Tweed Seagulls,34,PNG Hunters,18
+qld,2026,Round 12,2026-06-06,Western Clydesdales,20,Redcliffe Dolphins,52
+qld,2026,Round 12,2026-06-06,Brisbane Tigers,16,Townsville Blackhawks,44
+qld,2026,Round 12,2026-06-06,Northern Pride,22,Wynnum Manly Seagulls,30
+qld,2026,Round 12,2026-06-07,Burleigh Bears,22,Sunshine Coast Falcons,29
+qld,2026,Round 13,2026-06-13,CQ Capras,10,Western Clydesdales,34
+qld,2026,Round 13,2026-06-13,Townsville Blackhawks,34,Ipswich Jets,10
+qld,2026,Round 13,2026-06-13,Mackay Cutters,27,Souths Logan Magpies,26
+qld,2026,Round 13,2026-06-14,Norths Devils,26,Tweed Seagulls,16
+qld,2026,Round 13,2026-06-14,PNG Hunters,12,Burleigh Bears,22
+qld,2026,Round 14,2026-06-20,CQ Capras,14,Souths Logan Magpies,12
+qld,2026,Round 14,2026-06-20,Mackay Cutters,18,Brisbane Tigers,26
+qld,2026,Round 14,2026-06-21,Norths Devils,36,Wynnum Manly Seagulls,16
+qld,2026,Round 14,2026-06-21,Redcliffe Dolphins,18,Ipswich Jets,28
+qld,2026,Round 14,2026-06-21,Sunshine Coast Falcons,0,Townsville Blackhawks,24
+qld,2026,Round 14,2026-06-21,PNG Hunters,16,Northern Pride,32
+qld,2026,Round 15,2026-06-27,Burleigh Bears,12,Tweed Seagulls,26
+qld,2026,Round 15,2026-06-27,Northern Pride,16,Townsville Blackhawks,16
+qld,2026,Round 15,2026-06-27,Brisbane Tigers,18,Ipswich Jets,28
+qld,2026,Round 15,2026-06-28,CQ Capras,51,Mackay Cutters,12
+qld,2026,Round 15,2026-06-28,Redcliffe Dolphins,34,Wynnum Manly Seagulls,10
+qld,2026,Round 15,2026-06-28,Western Clydesdales,8,Sunshine Coast Falcons,42
+qld,2026,Round 15,2026-06-28,Souths Logan Magpies,20,Norths Devils,14
+qld,2026,Round 16,2026-07-04,Northern Pride,34,Ipswich Jets,12
+qld,2026,Round 16,2026-07-04,Tweed Seagulls,22,Brisbane Tigers,26
+qld,2026,Round 16,2026-07-04,Sunshine Coast Falcons,20,CQ Capras,30
+qld,2026,Round 16,2026-07-05,Mackay Cutters,42,Norths Devils,22
+qld,2026,Round 16,2026-07-05,Souths Logan Magpies,32,Redcliffe Dolphins,10
+qld,2026,Round 16,2026-07-05,Western Clydesdales,18,Burleigh Bears,26
+qld,2026,Round 16,2026-07-05,Wynnum Manly Seagulls,54,PNG Hunters,0
+qld,2026,Round 17,2026-07-11,Tweed Seagulls,22,Townsville Blackhawks,34
+qld,2026,Round 17,2026-07-11,Burleigh Bears,24,Mackay Cutters,16
+qld,2026,Round 17,2026-07-12,Ipswich Jets,28,CQ Capras,10
+qld,2026,Round 17,2026-07-12,Brisbane Tigers,30,Souths Logan Magpies,16
+qld,2026,Round 17,2026-07-12,Western Clydesdales,12,Northern Pride,32
+qld,2026,Round 17,2026-07-12,PNG Hunters,24,Norths Devils,30
+qld,2026,Round 18,2026-07-18,Norths Devils,20,Northern Pride,14
+qld,2026,Round 18,2026-07-18,Redcliffe Dolphins,28,Sunshine Coast Falcons,14
+qld,2026,Round 18,2026-07-18,CQ Capras,54,Tweed Seagulls,24
+qld,2026,Round 18,2026-07-19,Ipswich Jets,22,Wynnum Manly Seagulls,52
+qld,2026,Round 18,2026-07-19,Townsville Blackhawks,64,PNG Hunters,16
+qld,2026,Round 19,2026-07-25,CQ Capras,24,Brisbane Tigers,20
+qld,2026,Round 19,2026-07-25,Northern Pride,26,Souths Logan Magpies,28
+qld,2026,Round 19,2026-07-25,Sunshine Coast Falcons,32,Norths Devils,14
+qld,2026,Round 19,2026-07-25,Western Clydesdales,27,Ipswich Jets,26
+qld,2026,Round 19,2026-07-25,Mackay Cutters,34,Redcliffe Dolphins,12
+qld,2026,Round 19,2026-07-25,Townsville Blackhawks,40,Burleigh Bears,16
+qld,2026,Round 19,2026-07-26,Tweed Seagulls,8,Wynnum Manly Seagulls,58
+qld,2026,Round 20,2026-08-08,Burleigh Bears,24,Wynnum Manly Seagulls,20
+qld,2026,Round 20,2026-08-08,Northern Pride,12,Brisbane Tigers,42
+qld,2026,Round 20,2026-08-08,PNG Hunters,0,Redcliffe Dolphins,32
+qld,2026,Round 20,2026-08-08,CQ Capras,44,Norths Devils,18
+qld,2026,Round 20,2026-08-08,Sunshine Coast Falcons,36,Mackay Cutters,12
+qld,2026,Round 20,2026-08-09,Souths Logan Magpies,6,Townsville Blackhawks,66
+qld,2026,Round 20,2026-08-09,Western Clydesdales,42,Tweed Seagulls,32
+qld,2026,Round 21,2026-08-15,Northern Pride,16,Burleigh Bears,32
+qld,2026,Round 21,2026-08-15,PNG Hunters,18,Western Clydesdales,12
+qld,2026,Round 21,2026-08-15,Mackay Cutters,32,Townsville Blackhawks,14
+qld,2026,Round 21,2026-08-16,Ipswich Jets,19,Souths Logan Magpies,16
+qld,2026,Round 21,2026-08-16,Redcliffe Dolphins,46,Brisbane Tigers,16
+qld,2026,Round 21,2026-08-16,Wynnum Manly Seagulls,20,Sunshine Coast Falcons,36
+qld,2026,Round 22,2026-08-22,Brisbane Tigers,12,Burleigh Bears,18
+qld,2026,Round 22,2026-08-22,Redcliffe Dolphins,30,Tweed Seagulls,12
+qld,2026,Round 22,2026-08-22,CQ Capras,24,Northern Pride,14
+qld,2026,Round 22,2026-08-22,Norths Devils,12,Ipswich Jets,34
+qld,2026,Round 22,2026-08-22,Sunshine Coast Falcons,48,PNG Hunters,4
+qld,2026,Round 22,2026-08-22,Mackay Cutters,38,Western Clydesdales,14
+qld,2026,Round 22,2026-08-23,Souths Logan Magpies,18,Wynnum Manly Seagulls,42
+qld,2026,Round 23,2026-08-29,Burleigh Bears,6,CQ Capras,42
+qld,2026,Round 23,2026-08-29,Northern Pride,50,PNG Hunters,26
+qld,2026,Round 23,2026-08-29,Tweed Seagulls,37,Mackay Cutters,28
+qld,2026,Round 23,2026-08-29,Townsville Blackhawks,24,Norths Devils,22
+qld,2026,Round 23,2026-08-30,Redcliffe Dolphins,44,Western Clydesdales,26
+qld,2026,Round 23,2026-08-30,Sunshine Coast Falcons,34,Ipswich Jets,16
+qld,2026,Round 23,2026-08-30,Wynnum Manly Seagulls,24,Brisbane Tigers,28
+qld,2026,Elimination final,2026-09-05,Townsville Blackhawks,58,Brisbane Tigers,34
+qld,2026,Qualifying final,2026-09-05,Sunshine Coast Falcons,20,Burleigh Bears,14
+qld,2026,Qualifying final,2026-09-06,Redcliffe Dolphins,20,CQ Capras,16
+qld,2026,Elimination final,2026-09-06,Ipswich Jets,32,Mackay Cutters,18
+qld,2026,Semi-final,2026-09-12,Burleigh Bears,12,Townsville Blackhawks,10
+qld,2026,Semi-final,2026-09-13,CQ Capras,28,Ipswich Jets,24
+qld,2026,Preliminary final,2026-09-19,Sunshine Coast Falcons,32,CQ Capras,16
+qld,2026,Preliminary final,2026-09-20,Redcliffe Dolphins,40,Burleigh Bears,22
+qld,2026,Grand final,2026-09-26,Sunshine Coast Falcons,18,Redcliffe Dolphins,28
+sl,2024,Round 1,2024-02-15,Hull FC,0,Hull KR,22
+sl,2024,Round 1,2024-02-16,Leeds Rhinos,22,Salford Red Devils,16
+sl,2024,Round 1,2024-02-16,Leigh Leopards,8,Huddersfield Giants,16
+sl,2024,Round 1,2024-02-16,St Helens,40,London Broncos,4
+sl,2024,Round 1,2024-02-17,Castleford Tigers,4,Wigan Warriors,32
+sl,2024,Round 1,2024-02-17,Catalans Dragons,16,Warrington Wolves,10
+sl,2024,Round 2,2024-02-22,Hull KR,22,Leeds Rhinos,12
+sl,2024,Round 2,2024-02-23,London Broncos,0,Catalans Dragons,34
+sl,2024,Round 2,2024-02-23,Warrington Wolves,36,Hull FC,10
+sl,2024,Round 2,2024-02-24,Huddersfield Giants,0,St Helens,28
+sl,2024,Round 2,2024-02-25,Salford Red Devils,26,Castleford Tigers,22
+sl,2024,Round 3,2024-03-01,St Helens,12,Leigh Leopards,4
+sl,2024,Round 3,2024-03-01,Warrington Wolves,30,Castleford Tigers,8
+sl,2024,Round 3,2024-03-01,Wigan Warriors,30,Huddersfield Giants,16
+sl,2024,Round 3,2024-03-02,Leeds Rhinos,18,Catalans Dragons,10
+sl,2024,Round 3,2024-03-02,Salford Red Devils,17,Hull KR,10
+sl,2024,Round 3,2024-03-03,Hull FC,28,London Broncos,24
+sl,2024,Round 4,2024-03-07,Hull KR,20,Warrington Wolves,22
+sl,2024,Round 4,2024-03-08,Castleford Tigers,8,Huddersfield Giants,50
+sl,2024,Round 4,2024-03-08,Leigh Leopards,16,Leeds Rhinos,22
+sl,2024,Round 4,2024-03-08,St Helens,20,Salford Red Devils,24
+sl,2024,Round 4,2024-03-09,London Broncos,22,Wigan Warriors,60
+sl,2024,Round 4,2024-03-09,Catalans Dragons,26,Hull FC,12
+sl,2024,Round 5,2024-03-14,Salford Red Devils,12,Wigan Warriors,22
+sl,2024,Round 5,2024-03-15,Leeds Rhinos,8,St Helens,18
+sl,2024,Round 5,2024-03-16,Huddersfield Giants,12,Hull KR,24
+sl,2024,Round 5,2024-03-16,Hull FC,4,Leigh Leopards,54
+sl,2024,Round 5,2024-03-16,Catalans Dragons,40,Castleford Tigers,14
+sl,2024,Round 5,2024-03-17,London Broncos,4,Warrington Wolves,58
+sl,2024,Round 6,2024-03-28,Castleford Tigers,6,Leeds Rhinos,26
+sl,2024,Round 6,2024-03-29,Hull KR,34,Hull FC,10
+sl,2024,Round 6,2024-03-29,St Helens,12,Wigan Warriors,4
+sl,2024,Round 6,2024-03-30,Warrington Wolves,24,Catalans Dragons,32
+sl,2024,Round 6,2024-03-30,Salford Red Devils,32,Leigh Leopards,22
+sl,2024,Round 6,2024-03-31,London Broncos,6,Huddersfield Giants,26
+sl,2024,Round 7,2024-04-04,Leigh Leopards,12,Wigan Warriors,40
+sl,2024,Round 7,2024-04-05,Castleford Tigers,36,Salford Red Devils,24
+sl,2024,Round 7,2024-04-05,Hull KR,50,London Broncos,10
+sl,2024,Round 7,2024-04-05,Leeds Rhinos,8,Warrington Wolves,34
+sl,2024,Round 7,2024-04-06,Hull FC,22,Huddersfield Giants,56
+sl,2024,Round 7,2024-04-06,Catalans Dragons,14,St Helens,8
+sl,2024,Round 8,2024-04-19,Leeds Rhinos,24,Huddersfield Giants,30
+sl,2024,Round 8,2024-04-19,St Helens,58,Hull FC,0
+sl,2024,Round 8,2024-04-19,Wigan Warriors,36,Castleford Tigers,14
+sl,2024,Round 8,2024-04-20,London Broncos,4,Salford Red Devils,12
+sl,2024,Round 8,2024-04-20,Warrington Wolves,16,Leigh Leopards,14
+sl,2024,Round 8,2024-04-20,Catalans Dragons,36,Hull KR,6
+sl,2024,Round 9,2024-04-25,St Helens,13,Huddersfield Giants,12
+sl,2024,Round 9,2024-04-26,Castleford Tigers,40,London Broncos,0
+sl,2024,Round 9,2024-04-26,Hull KR,26,Wigan Warriors,10
+sl,2024,Round 9,2024-04-26,Leigh Leopards,30,Catalans Dragons,2
+sl,2024,Round 9,2024-04-27,Salford Red Devils,17,Warrington Wolves,12
+sl,2024,Round 9,2024-04-28,Hull FC,12,Leeds Rhinos,18
+sl,2024,Round 10,2024-05-02,Wigan Warriors,30,Catalans Dragons,8
+sl,2024,Round 10,2024-05-03,Huddersfield Giants,16,Salford Red Devils,18
+sl,2024,Round 10,2024-05-03,Leeds Rhinos,46,London Broncos,8
+sl,2024,Round 10,2024-05-03,Warrington Wolves,24,Hull FC,6
+sl,2024,Round 10,2024-05-04,Hull KR,40,St Helens,20
+sl,2024,Round 10,2024-05-04,Leigh Leopards,28,Castleford Tigers,28
+sl,2024,Round 11,2024-05-09,Warrington Wolves,20,Hull KR,8
+sl,2024,Round 11,2024-05-10,Castleford Tigers,4,St Helens,60
+sl,2024,Round 11,2024-05-10,Leigh Leopards,40,Salford Red Devils,12
+sl,2024,Round 11,2024-05-11,Huddersfield Giants,6,Wigan Warriors,48
+sl,2024,Round 11,2024-05-11,Catalans Dragons,26,Leeds Rhinos,0
+sl,2024,Round 11,2024-05-12,London Broncos,34,Hull FC,18
+sl,2024,Round 12,2024-05-24,Castleford Tigers,30,Hull FC,22
+sl,2024,Round 12,2024-05-24,Huddersfield Giants,10,Leigh Leopards,16
+sl,2024,Round 12,2024-05-24,St Helens,40,Leeds Rhinos,10
+sl,2024,Round 12,2024-05-25,Catalans Dragons,8,Warrington Wolves,16
+sl,2024,Round 12,2024-05-26,London Broncos,14,Hull KR,64
+sl,2024,Round 12,2024-05-26,Salford Red Devils,6,Wigan Warriors,26
+sl,2024,Round 13,2024-05-31,Huddersfield Giants,24,Hull FC,18
+sl,2024,Round 13,2024-05-31,St Helens,24,Catalans Dragons,12
+sl,2024,Rescheduled,2024-06-01,Warrington Wolves,18,Wigan Warriors,19
+sl,2024,Rescheduled,2024-06-01,Hull KR,12,Leigh Leopards,0
+sl,2024,Rescheduled,2024-06-01,Leeds Rhinos,32,Castleford Tigers,4
+sl,2024,Rescheduled,2024-06-02,Salford Red Devils,34,London Broncos,4
+sl,2024,Round 14,2024-06-14,Castleford Tigers,8,Wigan Warriors,10
+sl,2024,Round 14,2024-06-14,Hull KR,32,Huddersfield Giants,6
+sl,2024,Round 14,2024-06-14,Warrington Wolves,14,Salford Red Devils,25
+sl,2024,Round 14,2024-06-15,Hull FC,18,Leeds Rhinos,10
+sl,2024,Round 14,2024-06-15,Catalans Dragons,2,Leigh Leopards,10
+sl,2024,Round 14,2024-06-16,London Broncos,6,St Helens,52
+sl,2024,Round 15,2024-06-20,Castleford Tigers,12,Hull KR,13
+sl,2024,Round 15,2024-06-21,Leeds Rhinos,18,Leigh Leopards,10
+sl,2024,Round 15,2024-06-21,Wigan Warriors,36,London Broncos,0
+sl,2024,Round 15,2024-06-22,Hull FC,18,Warrington Wolves,24
+sl,2024,Round 15,2024-06-22,Catalans Dragons,22,Huddersfield Giants,18
+sl,2024,Round 15,2024-06-23,Salford Red Devils,20,St Helens,18
+sl,2024,Round 16,2024-07-05,St Helens,6,Castleford Tigers,8
+sl,2024,Round 16,2024-07-05,Warrington Wolves,48,Huddersfield Giants,0
+sl,2024,Round 16,2024-07-05,Wigan Warriors,24,Leigh Leopards,6
+sl,2024,Round 16,2024-07-06,Leeds Rhinos,17,London Broncos,16
+sl,2024,Round 16,2024-07-06,Hull KR,14,Catalans Dragons,15
+sl,2024,Round 16,2024-07-07,Salford Red Devils,22,Hull FC,20
+sl,2024,Round 17,2024-07-11,Warrington Wolves,30,Leeds Rhinos,18
+sl,2024,Round 17,2024-07-12,London Broncos,20,Castleford Tigers,34
+sl,2024,Round 17,2024-07-12,Wigan Warriors,16,St Helens,12
+sl,2024,Round 17,2024-07-13,Hull FC,10,Hull KR,24
+sl,2024,Round 17,2024-07-13,Leigh Leopards,20,Huddersfield Giants,16
+sl,2024,Round 17,2024-07-13,Catalans Dragons,20,Salford Red Devils,0
+sl,2024,Round 18,2024-07-19,Huddersfield Giants,16,Salford Red Devils,8
+sl,2024,Round 18,2024-07-19,Leigh Leopards,36,London Broncos,6
+sl,2024,Round 18,2024-07-19,St Helens,10,Warrington Wolves,24
+sl,2024,Round 18,2024-07-20,Hull FC,24,Wigan Warriors,22
+sl,2024,Round 18,2024-07-20,Leeds Rhinos,12,Hull KR,20
+sl,2024,Round 18,2024-07-21,Castleford Tigers,24,Catalans Dragons,18
+sl,2024,Round 19,2024-07-25,Huddersfield Giants,6,Leeds Rhinos,34
+sl,2024,Round 19,2024-07-26,Hull KR,40,London Broncos,16
+sl,2024,Round 19,2024-07-26,Leigh Leopards,46,St Helens,4
+sl,2024,Round 19,2024-07-26,Wigan Warriors,4,Warrington Wolves,40
+sl,2024,Round 19,2024-07-27,Salford Red Devils,30,Castleford Tigers,22
+sl,2024,Round 19,2024-07-27,Catalans Dragons,24,Hull FC,16
+sl,2024,Round 20,2024-08-01,Castleford Tigers,10,Leigh Leopards,20
+sl,2024,Round 20,2024-08-01,Wigan Warriors,28,Huddersfield Giants,14
+sl,2024,Round 20,2024-08-02,Warrington Wolves,4,Hull KR,22
+sl,2024,Round 20,2024-08-03,Hull FC,6,St Helens,46
+sl,2024,Round 20,2024-08-03,Salford Red Devils,22,Leeds Rhinos,16
+sl,2024,Round 20,2024-08-04,London Broncos,12,Catalans Dragons,10
+sl,2024,Round 2,2024-08-06,Wigan Warriors,28,Leigh Leopards,6
+sl,2024,Round 21,2024-08-08,St Helens,17,Salford Red Devils,16
+sl,2024,Round 21,2024-08-09,Huddersfield Giants,22,Catalans Dragons,23
+sl,2024,Round 21,2024-08-09,Hull KR,36,Castleford Tigers,6
+sl,2024,Round 21,2024-08-10,Leeds Rhinos,30,Wigan Warriors,4
+sl,2024,Round 21,2024-08-11,Leigh Leopards,42,Hull FC,12
+sl,2024,Round 21,2024-08-11,London Broncos,22,Warrington Wolves,36
+sl,2024,Round 22,2024-08-17,Hull FC,4,London Broncos,29
+sl,2024,Round 22,2024-08-17,Wigan Warriors,20,St Helens,0
+sl,2024,Round 22,2024-08-17,Warrington Wolves,24,Leeds Rhinos,6
+sl,2024,Round 22,2024-08-18,Leigh Leopards,26,Salford Red Devils,0
+sl,2024,Round 22,2024-08-18,Catalans Dragons,4,Hull KR,36
+sl,2024,Round 22,2024-08-18,Huddersfield Giants,20,Castleford Tigers,12
+sl,2024,Round 23,2024-08-23,Castleford Tigers,6,Warrington Wolves,28
+sl,2024,Round 23,2024-08-23,Leeds Rhinos,18,Catalans Dragons,6
+sl,2024,Round 23,2024-08-24,St Helens,6,Hull KR,42
+sl,2024,Round 23,2024-08-24,Salford Red Devils,60,Huddersfield Giants,10
+sl,2024,Round 23,2024-08-25,London Broncos,12,Leigh Leopards,32
+sl,2024,Round 23,2024-08-25,Wigan Warriors,22,Hull FC,4
+sl,2024,Round 24,2024-08-30,Hull KR,32,Salford Red Devils,12
+sl,2024,Round 24,2024-08-30,Leigh Leopards,16,Warrington Wolves,12
+sl,2024,Round 24,2024-08-31,Hull FC,20,Castleford Tigers,39
+sl,2024,Round 24,2024-08-31,Catalans Dragons,18,Wigan Warriors,26
+sl,2024,Rescheduled,2024-09-01,Huddersfield Giants,10,St Helens,18
+sl,2024,Rescheduled,2024-09-01,London Broncos,20,Leeds Rhinos,21
+sl,2024,Round 25,2024-09-06,Castleford Tigers,12,Leigh Leopards,34
+sl,2024,Round 25,2024-09-06,Leeds Rhinos,68,Hull FC,6
+sl,2024,Round 25,2024-09-06,Wigan Warriors,24,Hull KR,20
+sl,2024,Round 25,2024-09-07,Warrington Wolves,16,St Helens,2
+sl,2024,Round 25,2024-09-07,Salford Red Devils,27,Catalans Dragons,12
+sl,2024,Round 25,2024-09-08,Huddersfield Giants,22,London Broncos,16
+sl,2024,Round 26,2024-09-13,Leigh Leopards,0,Hull KR,24
+sl,2024,Round 26,2024-09-13,St Helens,40,Castleford Tigers,4
+sl,2024,Round 26,2024-09-13,Wigan Warriors,38,Leeds Rhinos,0
+sl,2024,Round 26,2024-09-14,Hull FC,4,Salford Red Devils,58
+sl,2024,Round 26,2024-09-14,Huddersfield Giants,0,Warrington Wolves,66
+sl,2024,Round 26,2024-09-14,Catalans Dragons,12,London Broncos,8
+sl,2024,Round 27,2024-09-19,Huddersfield Giants,34,Castleford Tigers,10
+sl,2024,Round 27,2024-09-19,Wigan Warriors,64,Salford Red Devils,0
+sl,2024,Round 27,2024-09-20,Hull KR,26,Leeds Rhinos,16
+sl,2024,Round 27,2024-09-20,Leigh Leopards,18,St Helens,12
+sl,2024,Round 27,2024-09-20,Warrington Wolves,54,London Broncos,0
+sl,2024,Round 27,2024-09-21,Hull FC,4,Catalans Dragons,24
+sl,2024,Elimination final,2024-09-27,Salford Red Devils,6,Leigh Leopards,14
+sl,2024,Elimination final,2024-09-28,Warrington Wolves,23,St Helens,22
+sl,2024,Semi-final,2024-10-04,Hull KR,10,Warrington Wolves,8
+sl,2024,Semi-final,2024-10-05,Wigan Warriors,38,Leigh Leopards,0
+sl,2024,Grand final,2024-10-12,Wigan Warriors,9,Hull KR,2
+sl,2025,Round 1,2025-02-13,Wigan Warriors,0,Leigh Leopards,1
+sl,2025,Round 1,2025-02-14,Catalans Dragons,4,Hull FC,24
+sl,2025,Round 1,2025-02-14,Hull KR,19,Castleford Tigers,18
+sl,2025,Round 1,2025-02-15,Leeds Rhinos,12,Wakefield Trinity,14
+sl,2025,Round 1,2025-02-15,St Helens,82,Salford Red Devils,0
+sl,2025,Round 1,2025-02-16,Huddersfield Giants,12,Warrington Wolves,20
+sl,2025,Round 2,2025-02-20,Wakefield Trinity,12,Hull KR,14
+sl,2025,Round 2,2025-02-21,Hull FC,4,Wigan Warriors,46
+sl,2025,Round 2,2025-02-21,Warrington Wolves,18,Catalans Dragons,12
+sl,2025,Round 2,2025-02-22,Salford Red Devils,6,Leeds Rhinos,32
+sl,2025,Round 2,2025-02-22,Castleford Tigers,6,St Helens,46
+sl,2025,Round 2,2025-02-23,Leigh Leopards,24,Huddersfield Giants,10
+sl,2025,Round 3,2025-02-27,Hull KR,42,Salford Red Devils,0
+sl,2025,Round 3,2025-02-28,Huddersfield Giants,10,Hull FC,11
+sl,2025,Round 3,2025-02-28,Leigh Leopards,34,Catalans Dragons,6
+sl,2025,Rescheduled,2025-03-01,Wakefield Trinity,6,St Helens,26
+sl,2025,Rescheduled,2025-03-01,Wigan Warriors,48,Warrington Wolves,24
+sl,2025,Rescheduled,2025-03-02,Leeds Rhinos,38,Castleford Tigers,24
+sl,2025,Round 4,2025-03-06,Hull FC,22,Leigh Leopards,22
+sl,2025,Round 4,2025-03-07,Castleford Tigers,22,Salford Red Devils,14
+sl,2025,Round 4,2025-03-07,St Helens,10,Hull KR,20
+sl,2025,Round 4,2025-03-08,Catalans Dragons,11,Leeds Rhinos,0
+sl,2025,Round 4,2025-03-09,Warrington Wolves,16,Wakefield Trinity,30
+sl,2025,Round 4,2025-03-09,Wigan Warriors,44,Huddersfield Giants,18
+sl,2025,Round 5,2025-03-20,Salford Red Devils,23,Huddersfield Giants,10
+sl,2025,Round 5,2025-03-21,St Helens,12,Warrington Wolves,14
+sl,2025,Round 5,2025-03-21,Wakefield Trinity,12,Hull FC,16
+sl,2025,Round 5,2025-03-22,Castleford Tigers,4,Catalans Dragons,26
+sl,2025,Round 5,2025-03-22,Leeds Rhinos,12,Wigan Warriors,10
+sl,2025,Round 5,2025-03-23,Hull KR,30,Leigh Leopards,0
+sl,2025,Round 6,2025-03-27,Castleford Tigers,14,Hull FC,24
+sl,2025,Round 6,2025-03-28,Leigh Leopards,14,Wakefield Trinity,40
+sl,2025,Round 6,2025-03-28,Warrington Wolves,16,Leeds Rhinos,14
+sl,2025,Round 6,2025-03-29,Catalans Dragons,13,St Helens,14
+sl,2025,Round 6,2025-03-30,Huddersfield Giants,4,Hull KR,50
+sl,2025,Round 6,2025-03-30,Wigan Warriors,54,Salford Red Devils,0
+sl,2025,Round 7,2025-04-10,Salford Red Devils,0,Leeds Rhinos,28
+sl,2025,Round 7,2025-04-11,Hull KR,12,Wigan Warriors,28
+sl,2025,Round 7,2025-04-11,St Helens,26,Wakefield Trinity,14
+sl,2025,Round 7,2025-04-12,Warrington Wolves,16,Hull FC,28
+sl,2025,Round 7,2025-04-12,Castleford Tigers,6,Leigh Leopards,20
+sl,2025,Round 7,2025-04-13,Huddersfield Giants,18,Catalans Dragons,38
+sl,2025,Round 8,2025-04-17,Wakefield Trinity,13,Castleford Tigers,12
+sl,2025,Round 8,2025-04-18,Hull FC,14,Hull KR,28
+sl,2025,Round 8,2025-04-18,Wigan Warriors,24,St Helens,14
+sl,2025,Round 8,2025-04-18,Leeds Rhinos,28,Huddersfield Giants,6
+sl,2025,Round 8,2025-04-19,Leigh Leopards,18,Warrington Wolves,14
+sl,2025,Round 8,2025-04-19,Catalans Dragons,38,Salford Red Devils,10
+sl,2025,Round 9,2025-04-24,Warrington Wolves,32,St Helens,18
+sl,2025,Round 9,2025-04-25,Leeds Rhinos,14,Hull KR,20
+sl,2025,Round 9,2025-04-26,Huddersfield Giants,12,Castleford Tigers,30
+sl,2025,Round 9,2025-04-26,Catalans Dragons,24,Wakefield Trinity,20
+sl,2025,Round 9,2025-04-26,Salford Red Devils,6,Leigh Leopards,28
+sl,2025,Round 9,2025-04-27,Hull FC,12,Wigan Warriors,36
+sl,2025,Round 10,2025-05-03,Leigh Leopards,26,Catalans Dragons,24
+sl,2025,Round 10,2025-05-03,Hull KR,54,Salford Red Devils,0
+sl,2025,Round 10,2025-05-03,St Helens,4,Leeds Rhinos,17
+sl,2025,Round 10,2025-05-04,Huddersfield Giants,12,Hull FC,10
+sl,2025,Round 10,2025-05-04,Wigan Warriors,22,Warrington Wolves,20
+sl,2025,Round 10,2025-05-04,Castleford Tigers,8,Wakefield Trinity,32
+sl,2025,Round 11,2025-05-15,St Helens,40,Catalans Dragons,0
+sl,2025,Round 11,2025-05-16,Leeds Rhinos,18,Hull FC,16
+sl,2025,Round 11,2025-05-16,Wigan Warriors,36,Leigh Leopards,28
+sl,2025,Round 11,2025-05-17,Hull KR,34,Huddersfield Giants,0
+sl,2025,Round 11,2025-05-18,Wakefield Trinity,40,Warrington Wolves,10
+sl,2025,Round 11,2025-05-18,Castleford Tigers,48,Salford Red Devils,16
+sl,2025,Round 12,2025-05-22,Leigh Leopards,12,Hull FC,26
+sl,2025,Round 12,2025-05-23,Huddersfield Giants,4,St Helens,46
+sl,2025,Round 12,2025-05-23,Warrington Wolves,12,Hull KR,31
+sl,2025,Round 12,2025-05-24,Castleford Tigers,6,Leeds Rhinos,29
+sl,2025,Round 12,2025-05-24,Catalans Dragons,0,Wigan Warriors,48
+sl,2025,Round 12,2025-05-25,Wakefield Trinity,72,Salford Red Devils,10
+sl,2025,Round 13,2025-05-29,Huddersfield Giants,24,Leigh Leopards,28
+sl,2025,Round 13,2025-05-30,Hull KR,34,St Helens,4
+sl,2025,Round 13,2025-05-30,Salford Red Devils,6,Wigan Warriors,46
+sl,2025,Round 13,2025-05-30,Warrington Wolves,34,Castleford Tigers,24
+sl,2025,Round 13,2025-05-31,Leeds Rhinos,22,Wakefield Trinity,18
+sl,2025,Round 13,2025-05-31,Catalans Dragons,0,Hull FC,34
+sl,2025,Round 14,2025-06-13,Hull FC,14,Castleford Tigers,22
+sl,2025,Round 14,2025-06-13,Hull KR,68,Catalans Dragons,6
+sl,2025,Round 14,2025-06-14,Huddersfield Giants,18,Wigan Warriors,22
+sl,2025,Round 14,2025-06-14,Leeds Rhinos,36,Warrington Wolves,12
+sl,2025,Round 14,2025-06-15,Wakefield Trinity,20,Leigh Leopards,24
+sl,2025,Round 14,2025-06-15,Salford Red Devils,4,St Helens,46
+sl,2025,Round 15,2025-06-19,Castleford Tigers,0,Hull KR,48
+sl,2025,Round 15,2025-06-20,St Helens,18,Leeds Rhinos,4
+sl,2025,Round 15,2025-06-20,Wakefield Trinity,16,Wigan Warriors,10
+sl,2025,Round 15,2025-06-21,Warrington Wolves,16,Huddersfield Giants,24
+sl,2025,Round 15,2025-06-21,Catalans Dragons,12,Leigh Leopards,26
+sl,2025,Round 15,2025-06-22,Salford Red Devils,6,Hull FC,38
+sl,2025,Round 16,2025-06-27,Hull KR,34,Wakefield Trinity,10
+sl,2025,Round 16,2025-06-27,Leeds Rhinos,48,Leigh Leopards,30
+sl,2025,Round 16,2025-06-28,Catalans Dragons,32,Huddersfield Giants,0
+sl,2025,Round 16,2025-06-28,Warrington Wolves,24,Hull FC,10
+sl,2025,Round 16,2025-06-28,Castleford Tigers,20,Wigan Warriors,26
+sl,2025,Round 16,2025-06-29,St Helens,58,Salford Red Devils,0
+sl,2025,Round 17,2025-07-03,Castleford Tigers,12,Huddersfield Giants,30
+sl,2025,Round 17,2025-07-04,Leigh Leopards,18,Wigan Warriors,8
+sl,2025,Round 17,2025-07-04,Salford Red Devils,12,Warrington Wolves,24
+sl,2025,Round 17,2025-07-05,Hull FC,6,St Helens,13
+sl,2025,Round 17,2025-07-05,Wakefield Trinity,44,Catalans Dragons,6
+sl,2025,Round 17,2025-07-06,Hull KR,8,Leeds Rhinos,14
+sl,2025,Round 18,2025-07-10,Hull FC,16,Wakefield Trinity,10
+sl,2025,Round 18,2025-07-11,Leeds Rhinos,0,St Helens,6
+sl,2025,Round 18,2025-07-11,Wigan Warriors,30,Huddersfield Giants,10
+sl,2025,Round 18,2025-07-12,Leigh Leopards,28,Hull KR,10
+sl,2025,Round 18,2025-07-12,Catalans Dragons,20,Warrington Wolves,24
+sl,2025,Round 18,2025-07-13,Salford Red Devils,26,Castleford Tigers,22
+sl,2025,Round 19,2025-07-17,St Helens,4,Leigh Leopards,16
+sl,2025,Round 19,2025-07-18,Huddersfield Giants,10,Wakefield Trinity,46
+sl,2025,Round 19,2025-07-18,Leeds Rhinos,42,Salford Red Devils,6
+sl,2025,Round 19,2025-07-19,Wigan Warriors,12,Hull FC,32
+sl,2025,Round 19,2025-07-19,Catalans Dragons,6,Hull KR,34
+sl,2025,Round 19,2025-07-20,Castleford Tigers,20,Warrington Wolves,14
+sl,2025,Round 20,2025-07-24,Wakefield Trinity,15,Leeds Rhinos,14
+sl,2025,Round 20,2025-07-25,Wigan Warriors,28,Catalans Dragons,18
+sl,2025,Round 20,2025-07-26,Hull FC,14,Huddersfield Giants,30
+sl,2025,Round 20,2025-07-31,Salford Red Devils,12,Hull KR,74
+sl,2025,Rescheduled,2025-08-01,Leigh Leopards,20,Warrington Wolves,16
+sl,2025,Rescheduled,2025-08-01,St Helens,40,Castleford Tigers,0
+sl,2025,Round 21,2025-08-07,Leigh Leopards,14,Leeds Rhinos,22
+sl,2025,Round 21,2025-08-08,Wakefield Trinity,4,St Helens,34
+sl,2025,Round 21,2025-08-08,Warrington Wolves,18,Wigan Warriors,24
+sl,2025,Round 21,2025-08-09,Hull KR,36,Castleford Tigers,6
+sl,2025,Round 21,2025-08-09,Huddersfield Giants,18,Catalans Dragons,6
+sl,2025,Round 21,2025-08-10,Hull FC,80,Salford Red Devils,6
+sl,2025,Round 22,2025-08-14,Warrington Wolves,30,Catalans Dragons,22
+sl,2025,Round 22,2025-08-15,Wigan Warriors,6,Hull KR,10
+sl,2025,Round 22,2025-08-16,Castleford Tigers,6,Leeds Rhinos,64
+sl,2025,Round 22,2025-08-16,Hull FC,18,Leigh Leopards,12
+sl,2025,Round 22,2025-08-17,St Helens,52,Huddersfield Giants,4
+sl,2025,Round 23,2025-08-21,Leeds Rhinos,28,Hull KR,6
+sl,2025,Round 23,2025-08-22,Leigh Leopards,38,Salford Red Devils,6
+sl,2025,Round 23,2025-08-22,St Helens,16,Hull FC,10
+sl,2025,Round 23,2025-08-23,Catalans Dragons,38,Castleford Tigers,4
+sl,2025,Round 23,2025-08-24,Huddersfield Giants,23,Warrington Wolves,10
+sl,2025,Round 23,2025-08-24,Wigan Warriors,44,Wakefield Trinity,2
+sl,2025,Round 24,2025-08-28,Leigh Leopards,46,Castleford Tigers,6
+sl,2025,Round 24,2025-08-29,Hull KR,12,St Helens,8
+sl,2025,Round 24,2025-08-29,Warrington Wolves,12,Salford Red Devils,25
+sl,2025,Round 24,2025-08-30,Hull FC,0,Leeds Rhinos,34
+sl,2025,Round 24,2025-08-30,Wakefield Trinity,48,Huddersfield Giants,2
+sl,2025,Round 24,2025-08-30,Catalans Dragons,4,Wigan Warriors,40
+sl,2025,Round 25,2025-09-04,Huddersfield Giants,0,Leeds Rhinos,26
+sl,2025,Round 25,2025-09-04,Salford Red Devils,16,Catalans Dragons,17
+sl,2025,Round 25,2025-09-05,Castleford Tigers,26,Wakefield Trinity,22
+sl,2025,Round 25,2025-09-05,St Helens,4,Wigan Warriors,18
+sl,2025,Round 25,2025-09-06,Warrington Wolves,12,Leigh Leopards,34
+sl,2025,Round 25,2025-09-07,Hull KR,18,Hull FC,4
+sl,2025,Round 26,2025-09-11,Leeds Rhinos,8,Catalans Dragons,16
+sl,2025,Round 26,2025-09-12,Leigh Leopards,28,St Helens,10
+sl,2025,Round 26,2025-09-12,Wigan Warriors,62,Castleford Tigers,6
+sl,2025,Round 26,2025-09-13,Hull FC,34,Warrington Wolves,2
+sl,2025,Round 26,2025-09-13,Wakefield Trinity,28,Hull KR,12
+sl,2025,Round 26,2025-09-14,Huddersfield Giants,22,Salford Red Devils,8
+sl,2025,Round 27,2025-09-18,Hull FC,22,Catalans Dragons,26
+sl,2025,Round 27,2025-09-18,Hull KR,28,Warrington Wolves,20
+sl,2025,Round 27,2025-09-19,Leigh Leopards,30,Huddersfield Giants,16
+sl,2025,Round 27,2025-09-19,St Helens,26,Castleford Tigers,24
+sl,2025,Round 27,2025-09-19,Salford Red Devils,16,Wakefield Trinity,52
+sl,2025,Round 27,2025-09-19,Wigan Warriors,22,Leeds Rhinos,6
+sl,2025,Elimination final,2025-09-26,Leigh Leopards,26,Wakefield Trinity,10
+sl,2025,Elimination final,2025-09-27,Leeds Rhinos,14,St Helens,16
+sl,2025,Semi-final,2025-10-03,Wigan Warriors,18,Leigh Leopards,6
+sl,2025,Semi-final,2025-10-04,Hull KR,20,St Helens,12
+sl,2025,Grand final,2025-10-11,Hull KR,24,Wigan Warriors,6
+sl,2026,Round 1,2026-02-12,York Knights,19,Hull KR,18
+sl,2026,Round 1,2026-02-13,Catalans Dragons,26,Huddersfield Giants,10
+sl,2026,Round 1,2026-02-13,Leigh Leopards,26,Leeds Rhinos,14
+sl,2026,Round 1,2026-02-13,Warrington Wolves,24,St Helens,14
+sl,2026,Round 1,2026-02-14,Hull FC,27,Bradford Bulls,20
+sl,2026,Round 1,2026-02-14,Wakefield Trinity,16,Toulouse Olympique,18
+sl,2026,Round 1,2026-02-15,Castleford Tigers,16,Wigan Warriors,26
+sl,2026,Round 2,2026-02-20,Bradford Bulls,28,Catalans Dragons,10
+sl,2026,Round 2,2026-02-20,Leeds Rhinos,46,York Knights,14
+sl,2026,Round 2,2026-02-20,St Helens,20,Leigh Leopards,18
+sl,2026,Round 2,2026-02-21,Toulouse Olympique,24,Castleford Tigers,12
+sl,2026,Round 2,2026-02-21,Wigan Warriors,34,Hull FC,6
+sl,2026,Round 2,2026-02-22,Huddersfield Giants,16,Wakefield Trinity,18
+sl,2026,Round 3,2026-02-26,Wigan Warriors,54,Leigh Leopards,0
+sl,2026,Round 3,2026-02-27,Castleford Tigers,34,Huddersfield Giants,8
+sl,2026,Round 3,2026-02-27,Hull FC,16,York Knights,17
+sl,2026,Round 3,2026-02-28,Warrington Wolves,27,Wakefield Trinity,16
+sl,2026,Round 3,2026-02-28,Catalans Dragons,4,St Helens,36
+sl,2026,Round 3,2026-02-28,Hull KR,6,Leeds Rhinos,58
+sl,2026,Rescheduled,2026-03-01,Bradford Bulls,18,Toulouse Olympique,6
+sl,2026,Round 4,2026-03-05,Wakefield Trinity,14,Hull FC,10
+sl,2026,Round 4,2026-03-06,Leigh Leopards,16,Catalans Dragons,22
+sl,2026,Round 4,2026-03-06,York Knights,30,Warrington Wolves,38
+sl,2026,Round 4,2026-03-07,St Helens,26,Bradford Bulls,22
+sl,2026,Round 4,2026-03-07,Toulouse Olympique,16,Wigan Warriors,36
+sl,2026,Round 4,2026-03-08,Huddersfield Giants,6,Hull KR,32
+sl,2026,Round 4,2026-03-08,Leeds Rhinos,22,Castleford Tigers,4
+sl,2026,Round 5,2026-03-19,Wigan Warriors,23,York Knights,22
+sl,2026,Round 5,2026-03-20,Toulouse Olympique,16,St Helens,30
+sl,2026,Round 5,2026-03-20,Bradford Bulls,26,Huddersfield Giants,14
+sl,2026,Round 5,2026-03-20,Wakefield Trinity,18,Leigh Leopards,14
+sl,2026,Round 5,2026-03-21,Warrington Wolves,72,Castleford Tigers,6
+sl,2026,Round 5,2026-03-21,Catalans Dragons,26,Hull KR,20
+sl,2026,Round 5,2026-03-22,Hull FC,24,Leeds Rhinos,16
+sl,2026,Round 6,2026-03-26,Castleford Tigers,40,Bradford Bulls,28
+sl,2026,Round 6,2026-03-27,Hull KR,52,St Helens,10
+sl,2026,Round 6,2026-03-27,York Knights,14,Wakefield Trinity,26
+sl,2026,Round 6,2026-03-28,Wigan Warriors,16,Huddersfield Giants,34
+sl,2026,Round 6,2026-03-28,Leigh Leopards,21,Toulouse Olympique,20
+sl,2026,Round 6,2026-03-29,Hull FC,24,Catalans Dragons,20
+sl,2026,Round 6,2026-03-29,Leeds Rhinos,26,Warrington Wolves,22
+sl,2026,Round 7,2026-04-03,Hull KR,24,Hull FC,6
+sl,2026,Round 7,2026-04-03,St Helens,34,Wigan Warriors,24
+sl,2026,Round 7,2026-04-03,Bradford Bulls,12,Leeds Rhinos,24
+sl,2026,Round 7,2026-04-04,Huddersfield Giants,34,York Knights,14
+sl,2026,Round 7,2026-04-04,Warrington Wolves,42,Leigh Leopards,6
+sl,2026,Round 7,2026-04-04,Catalans Dragons,33,Toulouse Olympique,26
+sl,2026,Round 7,2026-04-05,Castleford Tigers,0,Wakefield Trinity,34
+sl,2026,Round 8,2026-04-16,Hull FC,14,St Helens,24
+sl,2026,Round 8,2026-04-17,Toulouse Olympique,0,Hull KR,46
+sl,2026,Round 8,2026-04-17,Huddersfield Giants,22,Leeds Rhinos,56
+sl,2026,Round 8,2026-04-17,York Knights,6,Leigh Leopards,18
+sl,2026,Round 8,2026-04-18,Wakefield Trinity,52,Bradford Bulls,12
+sl,2026,Round 8,2026-04-18,Catalans Dragons,38,Warrington Wolves,22
+sl,2026,Round 8,2026-04-19,Wigan Warriors,14,Castleford Tigers,24
+sl,2026,Round 9,2026-04-23,Leigh Leopards,30,Huddersfield Giants,16
+sl,2026,Round 9,2026-04-23,York Knights,38,Toulouse Olympique,14
+sl,2026,Round 9,2026-04-24,Castleford Tigers,10,Hull FC,50
+sl,2026,Round 9,2026-04-24,Leeds Rhinos,46,Catalans Dragons,4
+sl,2026,Round 9,2026-04-24,Warrington Wolves,23,Wigan Warriors,6
+sl,2026,Round 9,2026-04-25,Bradford Bulls,12,Hull KR,48
+sl,2026,Round 9,2026-04-25,St Helens,18,Wakefield Trinity,12
+sl,2026,Round 10,2026-04-30,Hull KR,50,Castleford Tigers,6
+sl,2026,Rescheduled,2026-05-01,Leeds Rhinos,40,Wakefield Trinity,22
+sl,2026,Rescheduled,2026-05-01,St Helens,40,York Knights,16
+sl,2026,Rescheduled,2026-05-02,Wigan Warriors,38,Bradford Bulls,14
+sl,2026,Rescheduled,2026-05-02,Catalans Dragons,18,Leigh Leopards,33
+sl,2026,Rescheduled,2026-05-02,Huddersfield Giants,4,Warrington Wolves,34
+sl,2026,Rescheduled,2026-05-03,Hull FC,4,Toulouse Olympique,12
+sl,2026,Round 11,2026-05-14,Huddersfield Giants,18,St Helens,26
+sl,2026,Round 11,2026-05-15,Wakefield Trinity,58,Catalans Dragons,10
+sl,2026,Round 11,2026-05-15,Wigan Warriors,24,Leeds Rhinos,4
+sl,2026,Round 11,2026-05-16,York Knights,18,Castleford Tigers,24
+sl,2026,Round 11,2026-05-16,Leigh Leopards,16,Hull KR,20
+sl,2026,Round 11,2026-05-16,Toulouse Olympique,16,Warrington Wolves,24
+sl,2026,Round 11,2026-05-17,Bradford Bulls,16,Hull FC,14
+sl,2026,Round 12,2026-05-21,Hull KR,62,Wigan Warriors,4
+sl,2026,Round 12,2026-05-22,Leeds Rhinos,52,Huddersfield Giants,0
+sl,2026,Round 12,2026-05-22,Leigh Leopards,42,Hull FC,6
+sl,2026,Round 12,2026-05-23,Castleford Tigers,30,St Helens,10
+sl,2026,Round 12,2026-05-23,Toulouse Olympique,18,Wakefield Trinity,22
+sl,2026,Round 12,2026-05-23,York Knights,22,Catalans Dragons,36
+sl,2026,Round 12,2026-05-24,Warrington Wolves,26,Bradford Bulls,12
+sl,2026,Round 13,2026-06-04,Leeds Rhinos,24,St Helens,16
+sl,2026,Round 13,2026-06-05,Bradford Bulls,30,York Knights,20
+sl,2026,Round 13,2026-06-05,Castleford Tigers,14,Leigh Leopards,24
+sl,2026,Round 13,2026-06-05,Warrington Wolves,12,Hull FC,4
+sl,2026,Round 13,2026-06-06,Huddersfield Giants,16,Toulouse Olympique,36
+sl,2026,Round 13,2026-06-06,Wakefield Trinity,26,Hull KR,24
+sl,2026,Round 13,2026-06-06,Catalans Dragons,16,Wigan Warriors,40
+sl,2026,Round 14,2026-06-11,St Helens,6,Warrington Wolves,18
+sl,2026,Round 14,2026-06-12,Toulouse Olympique,24,Leeds Rhinos,48
+sl,2026,Round 14,2026-06-12,Hull KR,38,York Knights,6
+sl,2026,Round 14,2026-06-12,Wakefield Trinity,10,Wigan Warriors,48
+sl,2026,Round 14,2026-06-13,Hull FC,36,Huddersfield Giants,12
+sl,2026,Round 14,2026-06-13,Catalans Dragons,34,Castleford Tigers,28
+sl,2026,Round 14,2026-06-14,Bradford Bulls,12,Leigh Leopards,38
+sl,2026,Round 15,2026-06-18,Warrington Wolves,6,Leeds Rhinos,34
+sl,2026,Round 15,2026-06-19,Hull FC,10,Wakefield Trinity,36
+sl,2026,Round 15,2026-06-19,Hull KR,22,Leigh Leopards,8
+sl,2026,Round 15,2026-06-20,York Knights,20,Wigan Warriors,72
+sl,2026,Round 15,2026-06-20,Catalans Dragons,34,Bradford Bulls,24
+sl,2026,Round 15,2026-06-20,Castleford Tigers,36,Toulouse Olympique,18
+sl,2026,Round 15,2026-06-21,St Helens,38,Huddersfield Giants,6
+sl,2026,Round 16,2026-06-25,Warrington Wolves,18,Catalans Dragons,16
+sl,2026,Round 16,2026-06-26,Castleford Tigers,14,York Knights,20
+sl,2026,Round 16,2026-06-26,Leeds Rhinos,34,Hull KR,8
+sl,2026,Round 16,2026-06-27,Hull FC,16,Wigan Warriors,20
+sl,2026,Round 16,2026-06-27,Toulouse Olympique,16,Leigh Leopards,40
+sl,2026,Round 16,2026-06-27,Bradford Bulls,10,St Helens,40
+sl,2026,Round 16,2026-06-28,Wakefield Trinity,29,Huddersfield Giants,23
+sl,2026,Round 17,2026-07-04,Huddersfield Giants,24,York Knights,36
+sl,2026,Round 17,2026-07-04,Hull KR,26,Hull FC,12
+sl,2026,Round 17,2026-07-04,Leigh Leopards,24,Warrington Wolves,6
+sl,2026,Round 17,2026-07-04,Catalans Dragons,18,Toulouse Olympique,60
+sl,2026,Round 17,2026-07-05,Wakefield Trinity,48,Castleford Tigers,6
+sl,2026,Round 17,2026-07-05,Leeds Rhinos,50,Bradford Bulls,16
+sl,2026,Round 17,2026-07-05,Wigan Warriors,16,St Helens,14
+sl,2026,Round 18,2026-07-09,York Knights,20,Hull FC,16
+sl,2026,Round 18,2026-07-10,Huddersfield Giants,14,Bradford Bulls,30
+sl,2026,Round 18,2026-07-10,Wigan Warriors,30,Warrington Wolves,18
+sl,2026,Round 18,2026-07-11,Leigh Leopards,24,Castleford Tigers,18
+sl,2026,Round 18,2026-07-11,Hull KR,6,Wakefield Trinity,20
+sl,2026,Round 18,2026-07-11,Catalans Dragons,6,Leeds Rhinos,28
+sl,2026,Round 18,2026-07-12,St Helens,0,Toulouse Olympique,46
+sl,2026,Round 19,2026-07-16,Bradford Bulls,12,Wakefield Trinity,26
+sl,2026,Round 19,2026-07-17,Huddersfield Giants,10,Wigan Warriors,24
+sl,2026,Round 19,2026-07-17,St Helens,34,Catalans Dragons,18
+sl,2026,Round 19,2026-07-18,Warrington Wolves,34,Hull KR,12
+sl,2026,Round 19,2026-07-18,Hull FC,22,Leigh Leopards,32
+sl,2026,Round 19,2026-07-18,Toulouse Olympique,30,York Knights,22
+sl,2026,Round 19,2026-07-19,Castleford Tigers,36,Leeds Rhinos,34
+sl,2026,Round 20,2026-07-23,Hull FC,20,Hull KR,34
+sl,2026,Round 20,2026-07-24,Wakefield Trinity,52,Castleford Tigers,14
+sl,2026,Round 20,2026-07-24,Wigan Warriors,38,St Helens,16
+sl,2026,Round 20,2026-07-25,York Knights,22,Huddersfield Giants,24
+sl,2026,Round 20,2026-07-25,Leigh Leopards,28,Warrington Wolves,12
+sl,2026,Round 20,2026-07-25,Toulouse Olympique,16,Catalans Dragons,18
+sl,2026,Round 20,2026-07-26,Leeds Rhinos,42,Bradford Bulls,12
+sl,2026,Round 21,2026-07-30,Huddersfield Giants,22,Hull FC,16
+sl,2026,Round 21,2026-07-31,Hull KR,40,Bradford Bulls,16
+sl,2026,Round 21,2026-07-31,Leeds Rhinos,46,Toulouse Olympique,0
+sl,2026,Round 21,2026-07-31,Leigh Leopards,8,Wigan Warriors,20
+sl,2026,Rescheduled,2026-08-01,Castleford Tigers,18,Warrington Wolves,48
+sl,2026,Rescheduled,2026-08-01,York Knights,34,St Helens,32
+sl,2026,Rescheduled,2026-08-01,Catalans Dragons,12,Wakefield Trinity,32
+sl,2026,Round 22,2026-08-06,St Helens,18,Hull FC,32
+sl,2026,Round 22,2026-08-07,Castleford Tigers,0,Hull KR,44
+sl,2026,Round 22,2026-08-07,Leigh Leopards,22,York Knights,14
+sl,2026,Round 22,2026-08-07,Wakefield Trinity,22,Leeds Rhinos,24
+sl,2026,Round 22,2026-08-08,Huddersfield Giants,42,Catalans Dragons,20
+sl,2026,Round 22,2026-08-08,Wigan Warriors,48,Toulouse Olympique,18
+sl,2026,Round 22,2026-08-08,Bradford Bulls,4,Warrington Wolves,42
+sl,2026,Round 23,2026-08-13,Hull KR,28,Catalans Dragons,10
+sl,2026,Round 23,2026-08-13,Leeds Rhinos,16,Leigh Leopards,20
+sl,2026,Round 23,2026-08-13,Warrington Wolves,30,York Knights,10
+sl,2026,Round 23,2026-08-14,Hull FC,14,Castleford Tigers,18
+sl,2026,Round 23,2026-08-15,Wakefield Trinity,16,St Helens,46
+sl,2026,Round 23,2026-08-15,Bradford Bulls,6,Wigan Warriors,34
+sl,2026,Round 23,2026-08-15,Toulouse Olympique,10,Huddersfield Giants,26
+sl,2026,Round 2,2026-08-18,Hull KR,28,Warrington Wolves,34
+sl,2026,Round 24,2026-08-21,Leigh Leopards,62,Bradford Bulls,10
+sl,2026,Round 24,2026-08-21,Wigan Warriors,26,Wakefield Trinity,12
+sl,2026,Round 24,2026-08-22,St Helens,36,Castleford Tigers,12
+sl,2026,Round 24,2026-08-22,Hull KR,12,Toulouse Olympique,32
+sl,2026,Round 24,2026-08-22,Catalans Dragons,26,Hull FC,27
+sl,2026,Round 24,2026-08-23,Warrington Wolves,34,Huddersfield Giants,24
+sl,2026,Round 24,2026-08-23,York Knights,16,Leeds Rhinos,66
+sl,2026,Round 25,2026-08-27,Wigan Warriors,46,Hull KR,0
+sl,2026,Round 25,2026-08-28,Castleford Tigers,6,Catalans Dragons,34
+sl,2026,Round 25,2026-08-28,Huddersfield Giants,30,Leigh Leopards,18
+sl,2026,Round 25,2026-08-28,St Helens,6,Leeds Rhinos,34
+sl,2026,Round 25,2026-08-29,Hull FC,14,Warrington Wolves,16
+sl,2026,Round 25,2026-08-29,Wakefield Trinity,28,York Knights,12
+sl,2026,Round 25,2026-08-29,Toulouse Olympique,28,Bradford Bulls,18
+sl,2026,Round 26,2026-09-03,Bradford Bulls,32,Castleford Tigers,22
+sl,2026,Round 26,2026-09-04,Toulouse Olympique,44,Hull FC,30
+sl,2026,Round 26,2026-09-04,Hull KR,36,Huddersfield Giants,6
+sl,2026,Round 26,2026-09-04,Leigh Leopards,48,St Helens,10
+sl,2026,Round 26,2026-09-05,Wakefield Trinity,25,Warrington Wolves,18
+sl,2026,Round 26,2026-09-05,Catalans Dragons,16,York Knights,28
+sl,2026,Round 26,2026-09-05,Leeds Rhinos,8,Wigan Warriors,40
+sl,2026,Round 27,2026-09-10,York Knights,35,Bradford Bulls,16
+sl,2026,Round 27,2026-09-11,Leeds Rhinos,12,Hull FC,18
+sl,2026,Round 27,2026-09-11,Leigh Leopards,8,Wakefield Trinity,19
+sl,2026,Round 27,2026-09-11,St Helens,36,Hull KR,12
+sl,2026,Round 27,2026-09-11,Warrington Wolves,26,Toulouse Olympique,14
+sl,2026,Round 27,2026-09-11,Wigan Warriors,50,Catalans Dragons,12
+sl,2026,Round 27,2026-09-12,Huddersfield Giants,48,Castleford Tigers,16
+sl,2026,Elimination final,2026-09-18,Wakefield Trinity,26,Leigh Leopards,16
+sl,2026,Elimination final,2026-09-19,Warrington Wolves,35,Hull KR,12
+sl,2026,Semi-final,2026-09-25,Leeds Rhinos,12,Warrington Wolves,14
+sl,2026,Semi-final,2026-09-26,Wigan Warriors,6,Wakefield Trinity,33
+sl,2026,Grand final,2026-10-03,Warrington Wolves,10,Wakefield Trinity,23

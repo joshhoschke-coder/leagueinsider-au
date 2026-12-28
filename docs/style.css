@@ -1608,3 +1608,5 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   #home > .home-col-b { grid-column: 2; grid-row: 1; }
   #home .home-col > section { margin: 0; }
 }
+.cup-game { align-content: start; }
+.cup-game .s26-h2h { margin-top: 2px; }

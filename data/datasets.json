@@ -259,20 +259,30 @@
     "at": "2026-12-28T09:10:00Z",
     "by": "Claude"
    }
+  },
+  "cup_history": {
+   "file": "cup_history.csv",
+   "format": "csv",
+   "blob": "e504fc51fb5406062fbbde940a500dd7",
+   "title": "NSW Cup, Queensland Cup and Super League results 2024–2026",
+   "updated": {
+    "at": "2026-12-28T09:40:00Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
   "app.js": "01bdafaef590aece",
   "contracts.js": "f5487ecec91cf66c",
-  "cups.js": "f2b0ef62e05da2eb",
+  "cups.js": "a9db641b298ba69c",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "763522e1d22bfed2",
+  "index.html": "3fbf25c8d9a9c146",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "ffd42eb15527610d",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "c78315f9ef7fe3ba"
+  "style.css": "a18437fa22371639"
  },
  "params": {
   "season": "2026",

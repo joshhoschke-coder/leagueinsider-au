@@ -132,7 +132,54 @@
     t.append(side(g.home, done ? g.hs : null, done && g.hs > g.as), mk2('span', 'cup-v', 'v'), side(g.away, done ? g.as : null, done && g.as > g.hs));
     li.append(t);
     li.append(mk2('div', 'cup-venue', g.venue || 'Venue to be confirmed'));
+    const hb = h2hBlock(g); if (hb) li.append(hb);
     return li;
+  }
+  // ----- head to head and recent form: results since 2024 (cup_history) plus this year's results -----
+  function played(c) {
+    const H = dash.data('cup_history'), out = [];
+    if (H && H.status === 'ok') H.data.forEach(r => { if (r.comp === c && r.home_score !== '' && r.away_score !== '') out.push({ season: +r.season, stage: r.stage, date: r.date, home: r.home, away: r.away, hs: +r.home_score, as: +r.away_score }); });
+    (rows(c) || []).forEach(g => { if (!g.bye && g.hs != null && g.as != null) out.push({ season: 2027, stage: 'Round ' + g.round, date: g.date || '', home: g.home, away: g.away, hs: g.hs, as: g.as }); });
+    return out.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  }
+  const shortStage = s => /^Round /.test(s) ? 'Rd ' + s.slice(6) : s === 'Grand final' ? 'GF' : s;
+  function h2hBlock(g) {
+    const H = dash.data('cup_history'); if (!H || H.status !== 'ok' || !g.date) return null;
+    const all = played(comp).filter(r => r.date < g.date);
+    const met = all.filter(r => (r.home === g.home && r.away === g.away) || (r.home === g.away && r.away === g.home)).slice(-5).reverse();
+    const det = mk2('details', 's26-h2h'); det.dataset.source = 'cup_history';
+    const sum = mk2('summary'); sum.append(mk2('b', null, 'Head to head & form'));
+    const verdict = mk2('span', 's26-h2h-verdict');
+    if (!met.length) verdict.textContent = 'No meetings since 2024';
+    else {
+      const w = t => met.filter(r => (r.home === t && r.hs > r.as) || (r.away === t && r.as > r.hs)).length;
+      verdict.append(mk2('b', null, String(w(g.home))), '–', mk2('b', null, String(w(g.away))), ' in last ' + met.length);
+    }
+    sum.append(verdict); det.append(sum);
+    const body = mk2('div', 's26-h2h-body');
+    if (met.length) {
+      const ol = mk2('ol', 's26-h2h-list');
+      met.forEach(r => {
+        const li = mk2('li');
+        li.append(mk2('span', 's26-h2h-when', r.season + ' ' + shortStage(r.stage)));
+        const res = mk2('span', 's26-h2h-res');
+        res.append(mk2('span', r.hs > r.as ? 'is-win' : '', r.home), ' ', mk2('b', null, String(r.hs)), '–', mk2('b', null, String(r.as)), ' ', mk2('span', r.as > r.hs ? 'is-win' : '', r.away));
+        li.append(res); ol.append(li);
+      });
+      body.append(ol);
+    }
+    [g.home, g.away].forEach(t => {
+      const last = all.filter(r => r.home === t || r.away === t).slice(-5);
+      const row = mk2('div', 's26-form');
+      const name = mk2('span', 's26-form-team'); name.append(dot(t), mk2('span', null, t)); row.append(name);
+      if (!last.length) { row.append(mk2('span', 's26-form-line', 'No games since 2024')); body.append(row); return; }
+      const form = last.map(r => { const f = r.home === t ? r.hs : r.as, a = r.home === t ? r.as : r.hs; return f > a ? 'W' : f < a ? 'L' : 'D'; });
+      const pills = mk2('span', 's26-form-pills'); pills.setAttribute('aria-label', 'Last ' + form.length + ', oldest first: ' + form.join(' '));
+      form.forEach(c => pills.append(mk2('i', 's26-pill is-' + c.toLowerCase(), c)));
+      row.append(pills); body.append(row);
+    });
+    det.append(body);
+    return det;
   }
   dash.draw('cupd-games', ul => {
     ul.replaceChildren(); if (!isCup()) return;
