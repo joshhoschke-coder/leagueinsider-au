@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=15b2573957">
+<link rel="stylesheet" href="style.css?v=3fdd1ef775">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -95,6 +95,11 @@
       <ul class="nrl-news" data-draw="home-news" data-source="news"></ul>
       <button type="button" class="nrl-more" id="home-news-all">See all news</button>
     </div>
+    <div id="latest-signings">
+      <h3 class="nrl-mt-h" data-draw="mt-moves-h"></h3>
+      <ul class="hm-moves" data-draw="latest-moves" data-source="signings"></ul>
+      <button type="button" class="nrl-more" id="latest-all">See every signing</button>
+    </div>
     </div>
     </details>
   </section>
@@ -113,12 +118,6 @@
         <tbody data-draw="r1-rows"></tbody>
       </table>
     </div>
-  </section>
-  <section id="home-signings">
-    <h2 class="hm-sg-h" data-draw="mt-moves-h"></h2>
-    <p class="sub">The three most recent signings and re-signings.</p>
-    <ul class="hm-moves" data-draw="latest-moves" data-source="signings"></ul>
-    <button type="button" class="nrl-more" id="latest-all">See every signing</button>
   </section>
   </div>
   </div>
