@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=87614a05ce">
+<link rel="stylesheet" href="style.css?v=3f8044259a">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -38,6 +38,9 @@
     <div class="nrl-brand">
       <h1><a class="nrl-homelink" href="#home" title="Go to Home">League<span>Insider</span><span class="nrl-au">.au</span></a></h1>
       <div class="nrl-tag">NRL <span>stats · previews · form</span></div>
+    </div>
+    <div class="nrl-search" id="nrl-search" role="search">
+      <label class="srch-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="srch-sr">Search</span><input type="search" id="srch-q" placeholder="Search players, teams, news" autocomplete="off" spellcheck="false" aria-controls="srch-panel" aria-expanded="false"></label>
     </div>
     <div class="nrl-updated" id="last-updated">
       <div class="nrl-updated-row"><span class="lbl">Last updated</span> <b data-draw="last-updated">—</b></div>
@@ -62,10 +65,7 @@
 <option value="el">Ελληνικά</option>
 </select></div><div id="google_translate_element" hidden></div>
   </header>
-  <div class="nrl-search" id="nrl-search" role="search">
-    <label class="srch-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="srch-sr">Search</span><input type="search" id="srch-q" placeholder="Search players, teams or news" autocomplete="off" spellcheck="false" aria-controls="srch-panel" aria-expanded="false"></label>
-    <div class="srch-panel" id="srch-panel" data-draw="search-results" data-source="squads player_stats news" aria-live="polite"></div>
-  </div>
+  <div class="srch-panel" id="srch-panel" data-draw="search-results" data-source="squads player_stats news" aria-live="polite"></div>
 
   <div class="nrl-pane" id="home" role="tabpanel" aria-labelledby="nav-home">
   <section class="nrl-next" id="next-game">
@@ -91,7 +91,7 @@
     <h3 class="nrl-rh">Round 1, 2027<span class="tl-count"> · <span data-draw="r1-named-h" data-source="r1_lists" data-field="named" data-row="0">—</span> of <span data-draw="r1-games-h" data-source="r1_lists" data-field="games" data-row="0">—</span> games named</span></h3>
     <div class="nrl-wrap">
       <table data-source="draw_2027" data-row-key="id">
-        <thead><tr><th data-field="kickoff_utc">Date</th><th data-field="home">Home</th><th data-field="away">Away</th><th>Team lists</th></tr></thead>
+        <thead><tr><th data-field="kickoff_utc">Date</th><th data-field="home">Home</th><th data-field="away">Away</th></tr></thead>
         <tbody data-draw="r1-rows"></tbody>
       </table>
     </div>
@@ -743,8 +743,8 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=cb7852d381"></script>
-<script src="market.js?v=0733d4e7a8"></script>
+<script src="app.js?v=79171401ce"></script>
+<script src="market.js?v=9ab35de89e"></script>
 <script src="contracts.js?v=8a93fc7600"></script>
 <script src="season26.js?v=75f69746a2"></script>
 <script src="cups.js?v=a6eb25827f"></script>

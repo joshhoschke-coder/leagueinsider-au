@@ -129,12 +129,12 @@
   dash.draw('r1-rows', tb => {
     tb.replaceChildren();
     const draw = rowsOf('draw_2027'), lists = rowsOf('team_lists');
-    if (!draw || !lists) { const td = tb.insertRow().insertCell(); td.colSpan = 4; td.className = 'muted'; td.textContent = fail('draw_2027', 'the draw'); return; }
+    if (!draw || !lists) { const td = tb.insertRow().insertCell(); td.colSpan = 3; td.className = 'muted'; td.textContent = fail('draw_2027', 'the draw'); return; }
     const named = new Set(lists.filter(r => r.match === 'Round 1').map(r => r.team));
     draw.filter(g => +g.round === 1).sort((a, b) => (a.kickoff_utc || '').localeCompare(b.kickoff_utc || '')).forEach(g => {
       const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(g.id);
       const t = Date.parse(g.kickoff_utc);
-      [[isNaN(t) ? 'TBC' : fmtDay.format(new Date(t)), 'muted'], [g.home, 'win'], [g.away, ''], [named.has(g.home) ? 'Named' : 'Not named yet', named.has(g.home) ? 'pos' : 'muted']]
+      [[isNaN(t) ? 'TBC' : fmtDay.format(new Date(t)), 'muted'], [g.home, 'win'], [g.away, '']]
         .forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; });
       [[1, g.home], [2, g.away]].forEach(([i, c]) => { if (CLUB[c]) { const d = dot(c); d.className = 'nrl-cdot'; tr.cells[i].prepend(d); } });
     });

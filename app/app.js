@@ -1760,25 +1760,29 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
 
 /* ---------- Search: players, teams and words in news headlines ---------- */
 (function () {
-  const wrap = document.getElementById('nrl-search'), q = document.getElementById('srch-q');
-  if (!wrap || !q) return;
+  const wrap = document.getElementById('nrl-search'), q = document.getElementById('srch-q'), panel = document.getElementById('srch-panel');
+  if (!wrap || !q || !panel) return;
+  // the results sit outside the header (its sticky bar clips anything below it), lined up under the box
+  const place = () => { const r = wrap.getBoundingClientRect(); panel.style.top = Math.round(r.bottom + 6) + 'px'; panel.style.left = Math.round(r.left) + 'px'; panel.style.width = Math.round(r.width) + 'px'; };
   const rows = id => { const d = dash.data(id); return d.status === 'ok' && d.data ? d.data : null; };
   const norm = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const TEAM_ALIAS = { Broncos: 'Brisbane', Raiders: 'Canberra', Bulldogs: 'Canterbury Bankstown', Sharks: 'Cronulla Sutherland', Dolphins: 'Redcliffe', Titans: 'Gold Coast', 'Sea Eagles': 'Manly Warringah', Storm: 'Melbourne', Knights: 'Newcastle', Cowboys: 'North Queensland', Eels: 'Parramatta', Panthers: 'Penrith', Rabbitohs: 'South Sydney Souths', Dragons: 'St George Illawarra Saints', Roosters: 'Sydney Easts Eastern Suburbs', Warriors: 'New Zealand Auckland', 'Wests Tigers': 'Wests Balmain', Bears: 'Perth North Sydney' };
   let term = '';
-  const open = on => { wrap.classList.toggle('is-open', on); q.setAttribute('aria-expanded', String(on)); };
+  const open = on => { wrap.classList.toggle('is-open', on); panel.classList.toggle('is-open', on); q.setAttribute('aria-expanded', String(on)); if (on) place(); };
+  ['scroll', 'resize'].forEach(ev => window.addEventListener(ev, () => { if (panel.classList.contains('is-open')) place(); }, { passive: true }));
   q.addEventListener('input', () => { term = q.value; open(!!norm(term)); dash.draw('search-results'); });
   q.addEventListener('focus', () => { if (norm(q.value)) open(true); });
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { if (q.value) { q.value = ''; term = ''; dash.draw('search-results'); } open(false); } });
-  document.addEventListener('click', e => { if (!wrap.contains(e.target)) open(false); });
-  wrap.addEventListener('keydown', e => {
+  document.addEventListener('click', e => { if (!wrap.contains(e.target) && !panel.contains(e.target)) open(false); });
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); q.focus(); } });
+  [wrap, panel].forEach(el => el.addEventListener('keydown', e => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const items = [...wrap.querySelectorAll('.srch-item')]; if (!items.length) return;
+    const items = [...panel.querySelectorAll('.srch-item')]; if (!items.length) return;
     e.preventDefault();
     const i = items.indexOf(document.activeElement);
     const n = e.key === 'ArrowDown' ? (i < 0 ? 0 : Math.min(items.length - 1, i + 1)) : (i <= 0 ? -1 : i - 1);
     (n < 0 ? q : items[n]).focus();
-  });
+  }));
   const done = () => { open(false); q.blur(); };
   // every typed word must start a word of the name, the team or the story's headline, summary or clubs
   const wordsHit = (toks, text) => { const w = text.split(' '); return toks.every(t => w.some(x => x.startsWith(t))); };
