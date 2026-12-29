@@ -1722,3 +1722,8 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .gl-list > div:first-child { border-top: 0; }
 .gl-list dt { font-weight: 800; } .gl-list dd { margin: 0; color: var(--nrl-muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Home: Daily game link */
+.hm-game { width: 100%; margin-top: 12px; align-items: flex-start; }
+.hm-game .ml-txt { display: flex; flex-direction: column; gap: 6px; }
+.hm-game .hm-game-st { font-weight: 800; color: var(--nrl-accent); }

@@ -1982,11 +1982,16 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
       else st.stats.streak = 0;
       st.stats.last = gameNo(st.day);
     }
-    save(); q.value = ''; dash.draw('gp-board');
+    save(); q.value = ''; dash.draw('gp-board'); dash.draw('hm-game-status');
   }
   go.addEventListener('click', guess);
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guess(); } });
   q.addEventListener('input', () => { err.textContent = ''; });
+  dash.draw('hm-game-status', el => {
+    fresh();
+    const n = (st.guesses || []).length;
+    el.textContent = st.done === 'won' ? 'Solved today in ' + n + (n === 1 ? ' guess' : ' guesses') + (st.stats.streak > 1 ? ' · ' + st.stats.streak + '-day streak' : '') + '. Back tomorrow!' : st.done ? 'Today’s player beat you. A new one at midnight.' : n ? 'Keep going: ' + (MAX - n) + ' guesses left today ›' : 'Play today’s game ›';
+  });
   dash.draw('gp-names', el => {
     el.replaceChildren(); const P = pool(); if (!P) return;
     P.all.forEach(p => { const o = document.createElement('option'); o.value = p.name; o.label = p.club; el.append(o); });
