@@ -1987,6 +1987,63 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
   go.addEventListener('click', guess);
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guess(); } });
   q.addEventListener('input', () => { err.textContent = ''; });
+  // a 1080×1920 story image of the result: coloured squares only, so it never gives away the answer
+  function storyImage(rows, note) {
+    const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily || 'sans-serif';
+    const won = st.done === 'won', n = rows.length;
+    x.fillStyle = '#0A1A2F'; x.fillRect(0, 0, W, H);
+    let g = x.createRadialGradient(W, 160, 0, W, 160, 900); g.addColorStop(0, 'rgba(18,128,74,.34)'); g.addColorStop(1, 'rgba(18,128,74,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createLinearGradient(0, H - 700, 0, H); g.addColorStop(0, 'rgba(12,54,54,0)'); g.addColorStop(1, '#0C3636'); x.fillStyle = g; x.fillRect(0, H - 700, W, 700);
+    [['#F5B800', 783, 385], ['#12804A', 839, 302], ['#F5B800', 895, 219]].forEach(([c, x0, y1]) => { x.fillStyle = c; x.globalAlpha = .92; x.beginPath(); x.moveTo(x0, 0); x.lineTo(x0 + 37, 0); x.lineTo(W, y1); x.lineTo(W, y1 + 55); x.closePath(); x.fill(); });
+    x.globalAlpha = 1;
+    // logo shield and wordmark
+    x.save(); x.translate(88, 110); x.scale(106 / 132, 125 / 156);
+    x.fillStyle = '#12804A'; x.strokeStyle = '#F5B800'; x.lineWidth = 7; const sh = new Path2D('M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z'); x.fill(sh); x.stroke(sh);
+    x.fillStyle = '#F5B800'; x.fillRect(36, 88, 14, 30); x.fillRect(82, 46, 14, 72); x.fillStyle = '#FFFFFF'; x.fillRect(59, 68, 14, 50);
+    x.strokeStyle = '#FFFFFF'; x.lineWidth = 4; x.beginPath(); x.ellipse(66, 34, 20, 11, 0, 0, Math.PI * 2); x.stroke(); x.restore();
+    x.font = '800 58px ' + F; x.fillStyle = '#F4F6F8'; x.fillText('League', 224, 182); let w = x.measureText('League').width;
+    x.fillStyle = '#F5B800'; x.fillText('Insider', 224 + w, 182); w += x.measureText('Insider').width;
+    x.fillStyle = '#12804A'; x.beginPath(); x.roundRect(224 + w + 14, 146, 64, 44, 10); x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 30px ' + F; x.fillText('.au', 224 + w + 26, 178);
+    x.fillStyle = '#DCE4EE'; x.font = '600 24px ' + F; x.fillText('NRL  ·  DAILY GAME', 226, 220);
+    // title and score
+    x.fillStyle = '#F5B800'; x.beginPath(); x.roundRect(88, 330, 330, 58, 29); x.fill();
+    x.fillStyle = '#0A1A2F'; x.font = '800 30px ' + F; x.fillText('GUESS THE PLAYER', 110, 370);
+    x.fillStyle = '#A9B8CC'; x.font = '700 32px ' + F; x.fillText('#' + gameNo(st.day) + '  ·  ' + new Date(st.day + 'T00:00:00').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }), 444, 370);
+    x.fillStyle = won ? '#F5B800' : '#F4F6F8'; x.font = 'italic 900 170px ' + F; x.fillText((won ? n : 'X') + '/' + MAX, 80, 560);
+    x.fillStyle = '#F4F6F8'; x.font = 'italic 900 56px ' + F;
+    x.fillText(won ? (n <= 2 ? 'Genius!' : n <= 4 ? 'Got him!' : n <= 6 ? 'Nice work!' : 'Phew, just!') : 'Stumped me today', 88 + (won ? 0 : 0), 640);
+    // the grid
+    const sz = 92, gap = 12, cols = 5, gw = cols * sz + (cols - 1) * gap, gx = (W - gw) / 2, gy = 724;
+    x.font = '800 16px ' + F; x.fillStyle = '#A9B8CC'; x.textAlign = 'center';
+    ['CLUB', 'POSITION', 'DEBUT', 'GAMES', 'CONTRACT'].forEach((h, i) => x.fillText(h, gx + i * (sz + gap) + sz / 2, gy - 18));
+    for (let r = 0; r < MAX; r++) for (let c = 0; c < cols; c++) {
+      const v = rows[r] ? rows[r][c][0] : '', px = gx + c * (sz + gap), py = gy + r * (sz + gap);
+      x.beginPath(); x.roundRect(px, py, sz, sz, 16);
+      if (v) { x.fillStyle = v === 'g' ? '#12804A' : v === 'y' ? '#F5B800' : '#1B3355'; x.fill(); if (v === 'n') { x.strokeStyle = '#2C4A75'; x.lineWidth = 2; x.stroke(); } }
+      else { x.strokeStyle = 'rgba(169,184,204,.22)'; x.lineWidth = 2; x.setLineDash([8, 8]); x.stroke(); x.setLineDash([]); }
+      if (v && rows[r][c][1]) { x.fillStyle = v === 'y' ? '#3A2A00' : '#FFFFFF'; x.font = '900 42px ' + F; x.fillText(rows[r][c][1], px + sz / 2, py + sz / 2 + 15); }
+      if (v === 'g') { x.strokeStyle = '#FFFFFF'; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(px + 28, py + 48); x.lineTo(px + 41, py + 61); x.lineTo(px + 66, py + 35); x.stroke(); }
+    }
+    x.textAlign = 'left';
+    // stats and call to action
+    const by = gy + MAX * (sz + gap) + 24;
+    [['PLAYED', st.stats.played], ['WON', st.stats.won], ['STREAK', st.stats.streak], ['BEST', st.stats.best]].forEach(([k, v], i) => {
+      const bx = 88 + i * 232; x.fillStyle = '#10243F'; x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.roundRect(bx, by, 212, 104, 20); x.fill(); x.stroke();
+      x.fillStyle = '#F5B800'; x.font = 'italic 900 54px ' + F; x.fillText(String(v), bx + 24, by + 58); x.fillStyle = '#A9B8CC'; x.font = '800 20px ' + F; x.fillText(k, bx + 24, by + 88);
+    });
+    x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(88, by + 136); x.lineTo(W - 88, by + 136); x.stroke();
+    x.fillStyle = '#F4F6F8'; x.font = '800 36px ' + F; x.fillText('Can you beat me? Play at leagueinsider.au', 88, by + 196);
+    x.fillStyle = '#F5B800'; x.font = '800 30px ' + F; x.fillText('@leagueinsider.au', 88, by + 242);
+    cv.toBlob(b => {
+      if (!b) { note.textContent = 'Could not make the image here.'; return; }
+      const file = new File([b], 'guess-the-player-' + gameNo(st.day) + '.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+      const ln = document.createElement('a'); ln.href = URL.createObjectURL(b); ln.download = file.name; document.body.append(ln); ln.click(); ln.remove();
+      setTimeout(() => URL.revokeObjectURL(ln.href), 4000);
+      note.textContent = 'Saved ' + file.name + '. Add it to your story from your photos.';
+    }, 'image/png');
+  }
   dash.draw('hm-game-status', el => {
     fresh();
     const n = (st.guesses || []).length;
@@ -2026,7 +2083,9 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
         if (navigator.share) navigator.share({ text: t }).catch(() => {});
         else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { note.textContent = 'Copied. Paste it anywhere.'; }, () => { note.textContent = 'Could not copy here.'; });
       };
-      const row = mk('div', 'gp-share'); row.append(sh, note); res.append(row);
+      const story = mk('button', 'pk-btn', 'Share to story'); story.type = 'button';
+      story.onclick = () => storyImage(st.guesses.map(g => score(P.byName.get(g.toLowerCase()), a)), note);
+      const row = mk('div', 'gp-share'); row.append(sh, story, note); res.append(row);
       el.append(res);
     }
     if (!n) { el.append(mk('p', 'gp-empty', 'Start typing a name above. Every player in a 2027 NRL squad counts as a guess.')); return; }
