@@ -1633,10 +1633,20 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     menu.className = 'nrl-dd'; menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
     menu.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Options');
     let active = Math.max(0, sel.selectedIndex);
+    let grp = null;
     const items = [...sel.options].map((o, i) => {
+      // a heading for each <optgroup>, and an option's data-tag shown as a small tag after its name
+      const g = o.parentElement && o.parentElement.tagName === 'OPTGROUP' ? o.parentElement : null;
+      if (g && g !== grp) { const h = document.createElement('div'); h.className = 'nrl-dd-grp'; h.setAttribute('role', 'presentation'); h.textContent = g.label; menu.append(h); }
+      grp = g;
       const it = document.createElement('div');
       it.className = 'nrl-dd-opt'; it.setAttribute('role', 'option'); it.id = 'nrl-dd-' + i;
-      it.textContent = o.textContent; it.setAttribute('aria-selected', String(i === sel.selectedIndex));
+      if (o.dataset.tag) {
+        const nm = document.createElement('span'); nm.className = 'nrl-dd-txt'; nm.textContent = o.dataset.label || o.textContent;
+        const tg = document.createElement('span'); tg.className = 'nrl-dd-tag' + (o.dataset.tagKind ? ' is-' + o.dataset.tagKind : ''); tg.textContent = o.dataset.tag;
+        it.append(nm, tg); it.setAttribute('aria-label', o.textContent);
+      } else it.textContent = o.textContent;
+      it.setAttribute('aria-selected', String(i === sel.selectedIndex));
       if (o.disabled) it.setAttribute('aria-disabled', 'true');
       it.addEventListener('click', () => { if (!o.disabled) pick(sel, o.value); });
       it.addEventListener('pointermove', () => setActive(i, false));
@@ -1660,7 +1670,7 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     const natural = Math.min(menu.scrollHeight, 380);
     const down = below >= natural || below >= above;
     const h = Math.max(120, Math.min(natural, down ? below : above));
-    const w = Math.min(vw - 2 * pad, Math.max(r.width, 200));
+    const w = Math.min(vw - 2 * pad, Math.max(r.width, +sel.dataset.ddMin || 200));
     const left = Math.max(pad, Math.min(r.left, vw - pad - w));
     Object.assign(menu.style, { left: left + 'px', width: w + 'px', maxHeight: h + 'px', top: down ? (r.bottom + gap) + 'px' : '', bottom: down ? '' : (vh - r.top + gap) + 'px' });
     menu.style.zIndex = '90';
@@ -2117,6 +2127,9 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
   const LINES = [[1], [2, 3, 4, 5], [6, 7], [8, 9, 10], [11, 13, 12], [14, 15, 16, 17]];
   const PLURAL = { Fullback: 'Fullbacks', Winger: 'Wingers', Centre: 'Centres', 'Five-eighth': 'Five-eighths', Halfback: 'Halfbacks', Hooker: 'Hookers', Prop: 'Props', 'Second-row': 'Second-rowers', Lock: 'Locks', Interchange: 'Forwards and hookers' };
   const BENCH = ['Prop', 'Second-row', 'Lock', 'Hooker'];
+  const BACKS = ['Fullback', 'Winger', 'Centre', 'Five-eighth', 'Halfback'], FWDS = ['Hooker', 'Prop', 'Second-row', 'Lock'];
+  const POS_ORDER = [...BACKS, ...FWDS];
+  const ABBR = { Fullback: 'FB', Winger: 'WG', Centre: 'CE', 'Five-eighth': 'FE', Halfback: 'HB', Hooker: 'HK', Prop: 'PR', 'Second-row': '2R', Lock: 'LK' };
   let st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { st = {}; }
   st.teams = st.teams || {};
@@ -2151,15 +2164,25 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
         const card = mk('label', 'pk-slot' + (cur ? ' is-set' : ''));
         if (cur && CLUB[cur.club]) card.style.setProperty('--team', CLUB[cur.club]);
         const top = mk('span', 'pk-slot-top'); top.append(mk('b', 'pk-no', String(n)), mk('span', 'pk-pos', pos));
-        const s = document.createElement('select'); s.className = 'dash-select pk-sel';
+        const s = document.createElement('select'); s.className = 'dash-select pk-sel'; s.dataset.ddMin = '330';
         s.setAttribute('aria-label', n + ' ' + pos);
         const blank = document.createElement('option'); blank.value = ''; blank.textContent = 'Pick a player'; s.append(blank);
-        const want = pos === 'Interchange' ? BENCH : [pos];
-        const fit = P.filter(p => want.includes(p.pos)), rest = P.filter(p => !want.includes(p.pos));
-        [[PLURAL[pos], fit], ['Other players', rest]].forEach(([lab, list]) => {
+        // backs and forwards in their own groups, the group that suits this spot first; each player tagged with his position
+        const ord = p => p.pos === pos ? -1 : POS_ORDER.indexOf(p.pos) < 0 ? 99 : POS_ORDER.indexOf(p.pos);
+        const sorted = list => list.slice().sort((a, b) => ord(a) - ord(b) || a.name.localeCompare(b.name));
+        const backs = sorted(P.filter(p => BACKS.includes(p.pos))), fwds = sorted(P.filter(p => FWDS.includes(p.pos))), other = sorted(P.filter(p => !BACKS.includes(p.pos) && !FWDS.includes(p.pos)));
+        const groups = BACKS.includes(pos) ? [['Backs', backs], ['Forwards', fwds]] : [['Forwards', fwds], ['Backs', backs]];
+        groups.push(['Position not listed', other]);
+        groups.forEach(([lab, list]) => {
           if (!list.length) return;
           const g = document.createElement('optgroup'); g.label = lab;
-          list.forEach(p => { const o = document.createElement('option'); o.value = p.name; o.textContent = p.name + (all ? ' · ' + p.club : '') + (pos === 'Interchange' && p.pos ? ' · ' + p.pos : ''); g.append(o); });
+          list.forEach(p => {
+            const o = document.createElement('option'); o.value = p.name;
+            o.dataset.label = p.name + (all ? ' · ' + p.club : '');
+            if (p.pos) { o.dataset.tag = ABBR[p.pos] || p.pos; o.dataset.tagKind = BACKS.includes(p.pos) ? 'back' : 'fwd'; }
+            o.textContent = o.dataset.label + (p.pos ? ' · ' + p.pos : '');
+            g.append(o);
+          });
           s.append(g);
         });
         s.value = cur ? cur.name : '';

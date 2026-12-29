@@ -272,7 +272,7 @@
   }
  },
  "files": {
-  "app.js": "b96ed310d3a841f2",
+  "app.js": "bea15c7eb8debc1c",
   "contracts.js": "f5487ecec91cf66c",
   "cups.js": "a9db641b298ba69c",
   "ig.js": "fd3c39a7f1c9ae73",
@@ -282,7 +282,7 @@
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "47280c2cafb0a266"
+  "style.css": "3b6cc5b65ebd1c65"
  },
  "params": {
   "season": "2026",
