@@ -1576,6 +1576,12 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .mt-dd-clear:hover { color: var(--nrl-fg); }
 .mt-rc-top { display: flex; align-items: center; gap: 2px; }
 .nrl-mt-h .nrl-team-tag { font-size: 12px; vertical-align: middle; }
+/* narrow screens: open across the whole My team box, so the list never runs off the right edge */
+@media (max-width: 720px) {
+  .nrl-mt-pick { position: relative; }
+  .nrl-mt-pick .mt-dd { position: static; }
+  .nrl-mt-pick .mt-dd-list { left: 0; right: 0; width: auto; }
+}
 @media (max-width: 560px) {
   .mt-dd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mt-dd-btn { min-width: 180px; }
