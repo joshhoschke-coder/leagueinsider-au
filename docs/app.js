@@ -2462,4 +2462,105 @@ dash.draw('co-grid', el => {
   });
 })();
 
+/* ---------- Share a comparison as a 1080×1350 post, drawn from what the comparison shows ---------- */
+(function () {
+  function draw(out, kind, note) {
+    const heads = [...out.querySelectorAll('.cmp-head')];
+    if (heads.length < 2) { note.textContent = kind === 'teams' ? 'Pick two clubs first.' : 'Pick two players first.'; return; }
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily || 'sans-serif';
+    const col = el => (getComputedStyle(el).getPropertyValue('--team') || '').trim();
+    // dark club colours (Broncos maroon, say) are lifted so they show on navy
+    const lift = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, l = 0.299 * r + 0.587 * g + 0.114 * b; if (l > 110) return hex; const k = Math.min(.6, (110 - l) / 140 + .2); return 'rgb(' + [r, g, b].map(v => Math.round(v + (255 - v) * k)).join(',') + ')'; };
+    const sides = heads.map(h => ({ name: (h.querySelector('.cmp-name') || h).textContent.trim(), sub: [...h.querySelectorAll('.cmp-sub > *')].map(e => e.textContent.trim()).filter(Boolean).join(' · '), c: /^#[0-9a-f]{6}$/i.test(col(h)) ? lift(col(h)) : '#5B7BA6' }));
+    const facts = [...out.querySelectorAll('.cmp-fact')].slice(0, kind === 'teams' ? 5 : 4).map(r => [...r.children].map(e => e.textContent.trim()));
+    const h2h = [...out.querySelectorAll('.tcmp-h2h-n b')].map(b => b.textContent.trim());
+    const h2hMid = out.querySelector('.tcmp-h2h-mid');
+    let stats = [...out.querySelectorAll('.cmp-row')].map(r => {
+      const sd = [...r.querySelectorAll('.cmp-side')];
+      return { l: (r.querySelector('.cmp-l') || {}).textContent || '', v: sd.map(s => (s.querySelector('.cmp-v') || {}).textContent || '–'), w: sd.map(s => parseFloat(s.querySelector('.cmp-bar') ? s.querySelector('.cmp-bar').style.getPropertyValue('--w') : '0') || 0), best: sd.map(s => s.classList.contains('is-best')) };
+    });
+    const top = 400 + facts.length * 46 + (h2h.length === 2 ? 86 : 0) + 60, rh = 60, room = Math.floor((1222 - top) / rh);
+    stats = stats.slice(0, Math.max(0, room));
+    const ink = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.6 ? '#0A1A2F' : '#FFFFFF'; };
+    const rr = (px, py, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(px, py, w, h, r); else x.rect(px, py, w, h); };
+    const fit = (t, max, size, weight) => { let s = size; do { x.font = weight + ' ' + s + 'px ' + F; s -= 2; } while (x.measureText(t).width > max && s > 20); };
+    const paint = logo => {
+      x.fillStyle = '#0A1A2F'; x.fillRect(0, 0, W, H);
+      let g = x.createRadialGradient(W, 130, 0, W, 130, 780); g.addColorStop(0, 'rgba(18,128,74,.31)'); g.addColorStop(1, 'rgba(18,128,74,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      [['#F5B800', 783, 385], ['#12804A', 839, 302], ['#F5B800', 895, 219]].forEach(([c, a, b]) => { x.fillStyle = c; x.globalAlpha = .92; x.beginPath(); x.moveTo(a, 0); x.lineTo(a + 37, 0); x.lineTo(W, b); x.lineTo(W, b + 55); x.closePath(); x.fill(); });
+      x.globalAlpha = 1;
+      if (logo) x.drawImage(logo, 88, 53, 106, 125);
+      x.font = '800 58px ' + F; x.fillStyle = '#F4F6F8'; x.fillText('League', 224, 125); let w = x.measureText('League').width;
+      x.fillStyle = '#F5B800'; x.fillText('Insider', 224 + w, 125); w += x.measureText('Insider').width;
+      x.fillStyle = '#12804A'; rr(224 + w + 14, 89, 64, 44, 10); x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 30px ' + F; x.fillText('.au', 224 + w + 26, 121);
+      x.fillStyle = '#DCE4EE'; x.font = '600 24px ' + F; x.fillText(kind === 'teams' ? 'NRL  ·  TEAM COMPARISON' : 'NRL  ·  PLAYER COMPARISON', 226, 163);
+      // the two sides
+      sides.forEach((sd, i) => {
+        const bx = i ? 552 : 88, bw = 440;
+        x.fillStyle = '#10243F'; rr(bx, 214, bw, 150, 22); x.fill();
+        x.fillStyle = sd.c; rr(bx, 214, bw, 10, 5); x.fill();
+        x.textAlign = i ? 'right' : 'left'; const tx = i ? bx + bw - 24 : bx + 24;
+        fit(sd.name.toUpperCase(), bw - 48, 50, 'italic 900'); x.fillStyle = '#F4F6F8'; x.fillText(sd.name.toUpperCase(), tx, 292);
+        fit(sd.sub, bw - 48, 24, '700'); x.fillStyle = '#A9B8CC'; x.fillText(sd.sub, tx, 334);
+        x.textAlign = 'left';
+      });
+      x.fillStyle = '#F5B800'; x.beginPath(); x.arc(540, 289, 30, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#0A1A2F'; x.font = 'italic 900 26px ' + F; x.textAlign = 'center'; x.fillText('VS', 540, 298);
+      // facts
+      let y = 400;
+      facts.forEach(([a, l, b]) => {
+        x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(88, y); x.lineTo(992, y); x.stroke();
+        x.fillStyle = '#A9B8CC'; x.font = '800 17px ' + F; x.textAlign = 'center'; x.fillText(l.toUpperCase(), 540, y + 29);
+        fit(a, 330, 23, '700'); x.fillStyle = '#F4F6F8'; x.textAlign = 'left'; x.fillText(a, 88, y + 30);
+        fit(b, 330, 23, '700'); x.textAlign = 'right'; x.fillText(b, 992, y + 30);
+        y += 46;
+      });
+      x.textAlign = 'left';
+      if (h2h.length === 2) {
+        y += 14;
+        x.fillStyle = '#10243F'; rr(88, y, 904, 66, 18); x.fill();
+        x.fillStyle = sides[0].c; x.font = 'italic 900 46px ' + F; x.fillText(h2h[0], 112, y + 50);
+        x.fillStyle = sides[1].c; x.textAlign = 'right'; x.fillText(h2h[1], 968, y + 50);
+        x.fillStyle = '#DCE4EE'; x.font = '800 20px ' + F; x.textAlign = 'center'; x.fillText('HEAD TO HEAD SINCE 2022' + (h2hMid ? '  ·  ' + h2hMid.textContent.trim().toUpperCase() : ''), 540, y + 41);
+        x.textAlign = 'left'; y += 72;
+      }
+      // per-game averages
+      y += 40;
+      x.fillStyle = '#F5B800'; x.font = '800 22px ' + F; x.fillText('2026 AVERAGES PER GAME', 88, y); y += 14;
+      stats.forEach(r => {
+        x.fillStyle = '#DCE4EE'; x.font = '800 18px ' + F; x.textAlign = 'center'; x.fillText(r.l.toUpperCase(), 540, y + 24);
+        x.font = '900 28px ' + F; x.textAlign = 'left'; x.fillStyle = r.best[0] ? '#F4F6F8' : '#A9B8CC'; x.fillText(r.v[0], 88, y + 26);
+        x.textAlign = 'right'; x.fillStyle = r.best[1] ? '#F4F6F8' : '#A9B8CC'; x.fillText(r.v[1], 992, y + 26); x.textAlign = 'left';
+        const L = 430, by = y + 36;
+        x.fillStyle = 'rgba(255,255,255,.07)'; rr(88, by, L, 12, 6); x.fill(); rr(992 - L, by, L, 12, 6); x.fill();
+        x.globalAlpha = r.best[0] ? 1 : .45; x.fillStyle = sides[0].c; const wa = L * r.w[0] / 100; if (wa > 0) { rr(88 + L - wa, by, wa, 12, 6); x.fill(); }
+        x.globalAlpha = r.best[1] ? 1 : .45; x.fillStyle = sides[1].c; const wb = L * r.w[1] / 100; if (wb > 0) { rr(992 - L, by, wb, 12, 6); x.fill(); }
+        x.globalAlpha = 1; y += rh;
+      });
+      x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(88, 1250); x.lineTo(992, 1250); x.stroke();
+      x.fillStyle = '#A9B8CC'; x.font = '600 28px ' + F; x.fillText('Compare any two at leagueinsider.au', 88, 1300);
+      x.fillStyle = '#F5B800'; x.font = '800 28px ' + F; x.textAlign = 'right'; x.fillText('@leagueinsider.au', 992, 1300); x.textAlign = 'left';
+      const name = (kind === 'teams' ? 'team' : 'player') + '-comparison-' + sides.map(s => s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')).join('-v-') + '.png';
+      cv.toBlob(b => {
+        if (!b) { note.textContent = 'Could not make the image here.'; return; }
+        const file = new File([b], name, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        note.textContent = 'Saved ' + name + '.';
+      }, 'image/png');
+    };
+    const svg = document.querySelector('.nrl-mark svg');
+    if (!svg) { paint(null); return; }
+    const c = svg.cloneNode(true); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', '132'); c.setAttribute('height', '156');
+    const img = new Image(); img.onload = () => paint(img); img.onerror = () => paint(null);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+  }
+  ['cmp-img', 'tcmp-img'].forEach(id => {
+    const b = document.getElementById(id); if (!b) return;
+    b.addEventListener('click', () => { const sec = b.closest('section'), note = sec.querySelector('.cmp-note'); note.textContent = ''; draw(sec.querySelector('.cmp-out'), b.dataset.kind, note); });
+  });
+})();
+
 })();

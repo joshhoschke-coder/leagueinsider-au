@@ -1754,3 +1754,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .tcmp-games li { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--nrl-line); font-size: 13.5px; }
 .tcmp-when { color: var(--nrl-muted); font-size: 12.5px; } .tcmp-score { font-weight: 700; } .tcmp-win { font-size: 12px; font-weight: 800; color: var(--nrl-accent); text-align: right; }
 @media (max-width: 560px) { .tcmp-games li { grid-template-columns: 1fr auto; } .tcmp-when { grid-column: 1 / -1; } }
+
+/* Share a comparison as an image */
+.cmp-share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.cmp-note { font-size: 13px; color: var(--nrl-muted); }
