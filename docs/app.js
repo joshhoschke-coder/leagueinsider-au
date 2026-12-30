@@ -1708,6 +1708,8 @@ document.querySelectorAll('#home-news-all').forEach(b => b.addEventListener('cli
     return null;
   };
   document.addEventListener('mousedown', e => { const s = target(e); if (s && e.button === 0) { e.preventDefault(); open(s); } }, true);
+  // a click on a <label> around the box would also open the browser's own list: stop it
+  document.addEventListener('click', e => { if (target(e)) e.preventDefault(); }, true);
   let tStart = null;
   document.addEventListener('touchstart', e => { lastTouch = Date.now(); const s = target(e); if (!s) return; e.preventDefault(); const t = e.touches[0]; tStart = { s, x: t.clientX, y: t.clientY }; }, { capture: true, passive: false });
   document.addEventListener('touchend', e => {
@@ -2181,6 +2183,9 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
             const o = document.createElement('option'); o.value = p.name;
             o.dataset.label = p.name + (all ? ' · ' + p.club : '');
             if (p.pos) { o.dataset.tag = ABBR[p.pos] || p.pos; o.dataset.tagKind = BACKS.includes(p.pos) ? 'back' : 'fwd'; }
+            // a player already picked at another number can't be picked again
+            const at = Object.keys(T).find(k => T[k] === p.name && +k !== n);
+            if (at) { o.disabled = true; o.dataset.label += ' · picked at ' + at; }
             o.textContent = o.dataset.label + (p.pos ? ' · ' + p.pos : '');
             g.append(o);
           });
