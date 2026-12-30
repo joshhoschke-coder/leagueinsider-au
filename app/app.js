@@ -2056,7 +2056,7 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
   dash.draw('hm-game-status', el => {
     fresh();
     const n = (st.guesses || []).length;
-    el.textContent = st.done === 'won' ? 'Solved today in ' + n + (n === 1 ? ' guess' : ' guesses') + (st.stats.streak > 1 ? ' · ' + st.stats.streak + '-day streak' : '') + '. Back tomorrow!' : st.done ? 'Today’s player beat you. A new one at midnight.' : n ? 'Keep going: ' + (MAX - n) + ' guesses left today ›' : 'Play today’s game ›';
+    el.textContent = st.done === 'won' ? 'Solved in ' + n + (st.stats.streak > 1 ? ' · ' + st.stats.streak + '-day streak' : '') : st.done ? 'Stumped today · new player at midnight' : n ? (MAX - n) + ' guesses left today' : 'A new mystery player every day';
   });
   dash.draw('gp-names', el => {
     el.replaceChildren(); const P = pool(); if (!P) return;

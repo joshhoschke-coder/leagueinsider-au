@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=3b6cc5b65e">
+<link rel="stylesheet" href="style.css?v=6e50d50a09">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -106,6 +106,14 @@
   </section>
   </div>
   <div class="home-col home-col-b">
+  <section id="home-tools" aria-labelledby="home-tools-h">
+    <h2 id="home-tools-h">Play and explore</h2>
+    <div class="hm-tools">
+      <button type="button" class="nrl-mlink hm-tool" data-tab="guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"></path></svg><span class="ml-txt"><b>Guess the player</b><span class="hm-game-st" data-draw="hm-game-status">Play today's game</span></span><i aria-hidden="true">›</i></button>
+      <button type="button" class="nrl-mlink hm-tool" data-tab="pickteam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span class="ml-txt"><b>Pick your team</b><span>Your 1–17, saved as an image</span></span><i aria-hidden="true">›</i></button>
+      <button type="button" class="nrl-mlink hm-tool" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg><span class="ml-txt"><b>Compare players</b><span>Any two, side by side</span></span><i aria-hidden="true">›</i></button>
+    </div>
+  </section>
   <section id="team-lists">
     <h2>Team lists</h2>
     <p class="sub">From NRL.com. Round 1 sides are named on the Tuesday of Round 1 week.</p>
@@ -119,14 +127,6 @@
         <tbody data-draw="r1-rows"></tbody>
       </table>
     </div>
-  </section>
-  <section id="home-game">
-    <h2>Daily game</h2>
-    <button type="button" class="nrl-mlink hm-game" data-tab="guess">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"></path></svg>
-      <span class="ml-txt"><b>Guess the player</b><span>A new mystery NRL player every day. Type any player in a 2027 squad, and each guess tells you how close you are on club, position, debut year, career games and contract. You get 8 guesses, a clue after guess 5, and a result to share.</span><span class="hm-game-st" data-draw="hm-game-status">Play today's game</span></span>
-      <i aria-hidden="true">›</i>
-    </button>
   </section>
   </div>
   </div>
@@ -920,7 +920,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=843ada678c"></script>
+<script src="app.js?v=142375770f"></script>
 <script src="market.js?v=9ab35de89e"></script>
 <script src="contracts.js?v=799c070a5b"></script>
 <script src="season26.js?v=75f69746a2"></script>
