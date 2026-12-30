@@ -2121,13 +2121,14 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
   });
 })();
 
-/* ---------- Pick your team: a 1–17 from one club's 2027 squad, or from every club ---------- */
+/* ---------- Pick your team: a 1–19 from one club's 2027 squad, or from every club ---------- */
 (function () {
   const sel = document.getElementById('pk-club'), msg = document.getElementById('pk-msg');
   if (!sel) return;
   const KEY = 'leagueinsider-pickteam';
-  const SLOTS = [[1, 'Fullback'], [2, 'Winger'], [3, 'Centre'], [4, 'Centre'], [5, 'Winger'], [6, 'Five-eighth'], [7, 'Halfback'], [8, 'Prop'], [9, 'Hooker'], [10, 'Prop'], [11, 'Second-row'], [12, 'Second-row'], [13, 'Lock'], [14, 'Interchange'], [15, 'Interchange'], [16, 'Interchange'], [17, 'Interchange']];
-  const LINES = [[1], [2, 3, 4, 5], [6, 7], [8, 9, 10], [11, 13, 12], [14, 15, 16, 17]];
+  const SLOTS = [[1, 'Fullback'], [2, 'Winger'], [3, 'Centre'], [4, 'Centre'], [5, 'Winger'], [6, 'Five-eighth'], [7, 'Halfback'], [8, 'Prop'], [9, 'Hooker'], [10, 'Prop'], [11, 'Second-row'], [12, 'Second-row'], [13, 'Lock'], [14, 'Interchange'], [15, 'Interchange'], [16, 'Interchange'], [17, 'Interchange'], [18, 'Reserve'], [19, 'Reserve']];
+  const LINES = [[1], [2, 3, 4, 5], [6, 7], [8, 9, 10], [11, 13, 12], [14, 15, 16, 17], [18, 19]];
+  const LINE_HEAD = { 5: 'Interchange', 6: 'Reserves' };
   const PLURAL = { Fullback: 'Fullbacks', Winger: 'Wingers', Centre: 'Centres', 'Five-eighth': 'Five-eighths', Halfback: 'Halfbacks', Hooker: 'Hookers', Prop: 'Props', 'Second-row': 'Second-rowers', Lock: 'Locks', Interchange: 'Forwards and hookers' };
   const BENCH = ['Prop', 'Second-row', 'Lock', 'Hooker'];
   const BACKS = ['Fullback', 'Winger', 'Centre', 'Five-eighth', 'Halfback'], FWDS = ['Hooker', 'Prop', 'Second-row', 'Lock'];
@@ -2160,8 +2161,8 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
     const T = team(), names = new Map(P.map(p => [p.name, p])), all = club() === ALL;
     Object.keys(T).forEach(k => { if (!names.has(T[k])) delete T[k]; });
     LINES.forEach((line, li) => {
-      const row = mk('div', 'pk-line' + (li === LINES.length - 1 ? ' is-bench' : ''));
-      if (li === LINES.length - 1) el.append(mk('h3', 'pk-bench-h', 'Interchange'));
+      const row = mk('div', 'pk-line' + (LINE_HEAD[li] ? ' is-bench' : ''));
+      if (LINE_HEAD[li]) el.append(mk('h3', 'pk-bench-h', LINE_HEAD[li]));
       line.forEach(n => {
         const pos = SLOTS[n - 1][1], cur = T[n] ? names.get(T[n]) : null;
         const card = mk('label', 'pk-slot' + (cur ? ' is-set' : ''));
@@ -2174,7 +2175,7 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
         const ord = p => p.pos === pos ? -1 : POS_ORDER.indexOf(p.pos) < 0 ? 99 : POS_ORDER.indexOf(p.pos);
         const sorted = list => list.slice().sort((a, b) => ord(a) - ord(b) || a.name.localeCompare(b.name));
         const backs = sorted(P.filter(p => BACKS.includes(p.pos))), fwds = sorted(P.filter(p => FWDS.includes(p.pos))), other = sorted(P.filter(p => !BACKS.includes(p.pos) && !FWDS.includes(p.pos)));
-        const groups = BACKS.includes(pos) ? [['Backs', backs], ['Forwards', fwds]] : [['Forwards', fwds], ['Backs', backs]];
+        const groups = BACKS.includes(pos) || (pos === 'Reserve' && n === 18) ? [['Backs', backs], ['Forwards', fwds]] : [['Forwards', fwds], ['Backs', backs]];
         groups.push(['Position not listed', other]);
         groups.forEach(([lab, list]) => {
           if (!list.length) return;
@@ -2212,7 +2213,7 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
     let filled = 0;
     SLOTS.forEach(([n, pos]) => {
       if (T[n]) return;
-      const p = best(P.filter(x => (pos === 'Interchange' ? BENCH : [pos]).includes(x.pos))) || best(P);
+      const p = best(P.filter(x => (pos === 'Interchange' ? BENCH : pos === 'Reserve' ? (n === 18 ? BACKS : BENCH) : [pos]).includes(x.pos))) || best(P);
       if (p) { T[n] = p.name; used.add(p.name); filled++; }
     });
     save(); msg.textContent = filled ? 'Filled ' + filled + ' spots with the players who played the most games in 2026. Change any of them.' : 'Every spot is already picked.';
@@ -2222,7 +2223,7 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
   document.getElementById('pk-save').addEventListener('click', () => {
     const P = pool(); if (!P) return;
     const T = team(), names = new Map(P.map(p => [p.name, p]));
-    if (Object.keys(T).length < 17) { msg.textContent = 'Pick all 17 players first (' + Object.keys(T).length + ' of 17 so far). "Fill empty spots" can do the rest.'; return; }
+    if (Object.keys(T).length < SLOTS.length) { msg.textContent = 'Pick all ' + SLOTS.length + ' players first (' + Object.keys(T).length + ' of ' + SLOTS.length + ' so far). "Fill empty spots" can do the rest.'; return; }
     const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const x = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily || 'sans-serif';
     x.fillStyle = '#0A1A2F'; x.fillRect(0, 0, W, H);
@@ -2237,9 +2238,13 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
       x.fillStyle = '#F4F6F8'; x.font = '800 32px ' + F; x.fillText(p.name, cx + 70, cy - 4);
       x.fillStyle = '#A9B8CC'; x.font = '600 21px ' + F; x.fillText((n > 13 && p.pos ? p.pos : SLOTS[n - 1][1]) + (all ? ' · ' + p.club : ''), cx + 70, cy + 24);
     };
-    for (let i = 0; i < 9; i++) col(i + 1, 80, 300 + i * 100);
-    for (let i = 9; i < 17; i++) col(i + 1, 560, 300 + (i - 9) * 100 + (i >= 13 ? 100 : 0));
-    x.fillStyle = '#F5B800'; x.font = '800 22px ' + F; x.fillText('INTERCHANGE', 560, 730);
+    // starting 13 down the left (1–10) and top right (11–13), then the four interchange and two reserves
+    for (let i = 0; i < 10; i++) col(i + 1, 80, 290 + i * 94);
+    for (let i = 10; i < 13; i++) col(i + 1, 560, 290 + (i - 10) * 94);
+    x.fillStyle = '#F5B800'; x.font = '800 22px ' + F; x.fillText('INTERCHANGE', 560, 580);
+    for (let i = 13; i < 17; i++) col(i + 1, 560, 630 + (i - 13) * 94);
+    x.fillStyle = '#F5B800'; x.font = '800 22px ' + F; x.fillText('RESERVES', 560, 1012);
+    for (let i = 17; i < 19; i++) col(i + 1, 560, 1062 + (i - 17) * 94);
     x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(80, 1250); x.lineTo(1000, 1250); x.stroke();
     x.fillStyle = '#A9B8CC'; x.font = '600 28px ' + F; x.fillText('Pick yours at leagueinsider.au', 80, 1300);
     x.fillStyle = '#F5B800'; x.font = '800 28px ' + F; x.textAlign = 'right'; x.fillText('@leagueinsider.au', 1000, 1300); x.textAlign = 'left';
