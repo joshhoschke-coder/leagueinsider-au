@@ -272,17 +272,17 @@
   }
  },
  "files": {
-  "app.js": "0c94e55fb417ed27",
+  "app.js": "4596e7a0caa13a84",
   "contracts.js": "f5487ecec91cf66c",
   "cups.js": "a9db641b298ba69c",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "c4c427cf527726e2",
+  "index.html": "0b6142703a61ad46",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "ffd42eb15527610d",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "6e50d50a09af3ec0"
+  "style.css": "d425d914e21eebc7"
  },
  "params": {
   "season": "2026",

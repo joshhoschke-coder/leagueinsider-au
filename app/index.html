@@ -73,6 +73,7 @@
       <button type="button" class="nrl-mlink hm-tool" data-tab="guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"></path></svg><span class="ml-txt"><b>Guess the player</b><span class="hm-game-st" data-draw="hm-game-status">Play today's game</span></span><i aria-hidden="true">›</i></button>
       <button type="button" class="nrl-mlink hm-tool" data-tab="pickteam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span class="ml-txt"><b>Pick your team</b><span>Your 1–17, saved as an image</span></span><i aria-hidden="true">›</i></button>
       <button type="button" class="nrl-mlink hm-tool" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg><span class="ml-txt"><b>Compare players</b><span>Any two, side by side</span></span><i aria-hidden="true">›</i></button>
+      <button type="button" class="nrl-mlink hm-tool" data-tab="tcompare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3 5 3v12M13 21V5l4-2 4 2v16M3 21h18"></path></svg><span class="ml-txt"><b>Compare teams</b><span>Two clubs, side by side</span></span><i aria-hidden="true">›</i></button>
     </div>
   </section>
   <section id="team-lists">
@@ -379,6 +380,20 @@
   </section>
   </div>
 
+  <div class="nrl-pane" id="tcompare" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section id="tcmp">
+    <h2>Compare teams</h2>
+    <p class="sub">Pick two clubs to see their 2026 seasons side by side: results, per-game averages and their head-to-head record.</p>
+    <div class="cmp-pick">
+      <label class="cmp-field is-a"><span>Team 1</span><select class="dash-select" id="tcmp-a" data-draw="tcmp-a" data-source="squads"></select></label>
+      <button type="button" class="cmp-swap" id="tcmp-swap" aria-label="Swap teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"></path></svg></button>
+      <label class="cmp-field is-b"><span>Team 2</span><select class="dash-select" id="tcmp-b" data-draw="tcmp-b" data-source="squads"></select></label>
+    </div>
+    <div class="cmp-out" data-draw="tcmp-out" data-source="results_2026 ladder h2h_history coaches squads" aria-live="polite"></div>
+  </section>
+  </div>
+
   <div class="nrl-pane" id="more" role="tabpanel" aria-labelledby="nav-more" hidden="">
   <section id="more-menu">
     <h2>More</h2>
@@ -391,6 +406,11 @@
       <button type="button" class="nrl-mlink" data-tab="compare">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg>
         <span class="ml-txt"><b>Compare players</b><span>Two players side by side: 2026 averages, contracts and NRL careers.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="tcompare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3 5 3v12M13 21V5l4-2 4 2v16M3 21h18"></path></svg>
+        <span class="ml-txt"><b>Compare teams</b><span>Two clubs side by side: 2026 results, per-game averages and head to head.</span></span>
         <i aria-hidden="true">›</i>
       </button>
       <button type="button" class="nrl-mlink" data-tab="previous">

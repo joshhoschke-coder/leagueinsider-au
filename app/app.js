@@ -1281,11 +1281,11 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (['home', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary'].includes(section)) return section;
+  if (['home', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare'].includes(section)) return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
-const NRL_MORE = ['more', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary'];
+const NRL_MORE = ['more', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
@@ -2334,5 +2334,129 @@ dash.draw('co-grid', el => {
       card.append(s);
       el.append(card);
     });
+  });
+})();
+
+/* ---------- Compare teams: two clubs' 2026 seasons side by side ---------- */
+(function () {
+  const sa = document.getElementById('tcmp-a'), sb = document.getElementById('tcmp-b');
+  if (!sa || !sb) return;
+  const KEY = 'leagueinsider-tcompare';
+  const ordinal = n => { const v = n % 100; return n + (v >= 11 && v <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ a: st.a, b: st.b })); } catch (_) { /* storage blocked */ } };
+  const clubs = () => { const sq = moreSquad27(); return sq ? [...new Set([...sq.values()].map(r => r.club))].sort() : null; };
+  const fill = (el, side) => {
+    const cs = clubs(); el.replaceChildren(); if (!cs) return;
+    if (!st.a) st.a = favTeam() && cs.includes(favTeam()) ? favTeam() : cs[0];
+    if (!st.b) st.b = cs.find(c => c !== st.a);
+    cs.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; el.append(o); });
+    el.value = st[side];
+  };
+  dash.draw('tcmp-a', el => fill(el, 'a'));
+  dash.draw('tcmp-b', el => fill(el, 'b'));
+  sa.addEventListener('change', () => { st.a = sa.value; save(); dash.draw('tcmp-out'); });
+  sb.addEventListener('change', () => { st.b = sb.value; save(); dash.draw('tcmp-out'); });
+  document.getElementById('tcmp-swap').addEventListener('click', () => { [st.a, st.b] = [st.b, st.a]; sa.value = st.a; sb.value = st.b; save(); dash.draw('tcmp-out'); });
+  const pair = v => { const m = /^(\d+)\/(\d+)$/.exec(String(v || '')); return m ? [+m[1], +m[2]] : null; };
+  // [label, how to read one game for this team, decimals, lower is better]
+  const STATS = [
+    ['Points scored', (g, s) => moreNum(g[s + '_score']), 1],
+    ['Points conceded', (g, s, o) => moreNum(g[o + '_score']), 1, true],
+    ['Tries', (g, s) => moreNum(g[s + '_tries']), 1],
+    ['Completion rate', (g, s) => { const p = pair(g[s + '_completions']); return p && p[1] ? p[0] / p[1] * 100 : null; }, 0, false, '%'],
+    ['Possession', (g, s) => moreNum(g[s + '_possession']), 0, false, '%'],
+    ['Run metres', (g, s) => moreNum(g[s + '_run_metres']), 0],
+    ['Line breaks', (g, s) => moreNum(g[s + '_line_breaks']), 1],
+    ['Tackle breaks', (g, s) => moreNum(g[s + '_tackle_breaks']), 1],
+    ['Offloads', (g, s) => moreNum(g[s + '_offloads']), 1],
+    ['Kick metres', (g, s) => moreNum(g[s + '_kick_metres']), 0],
+    ['Missed tackles', (g, s) => moreNum(g[s + '_missed_tackles']), 1, true],
+    ['Errors', (g, s) => moreNum(g[s + '_errors']), 1, true],
+    ['Penalties conceded', (g, s) => moreNum(g[s + '_penalties']), 1, true]
+  ];
+  const fmt = (v, d, u) => v == null ? '–' : v.toFixed(d) + (u || '');
+  const played = g => moreNum(g.home_score) != null && moreNum(g.away_score) != null;
+  dash.draw('tcmp-out', el => {
+    el.replaceChildren();
+    const R = moreRows('results_2026'), L = moreRows('ladder'), Hh = moreRows('h2h_history'), Co = moreRows('coaches');
+    if (!R || !L || !Hh || !Co || !moreSquad27()) { el.append(mk('p', 'sub', moreErr(['results_2026', 'ladder', 'h2h_history', 'coaches', 'squads']) ? 'Could not load the team data.' : 'Loading…')); return; }
+    const A = st.a, B = st.b;
+    if (!A || !B) return;
+    if (A === B) { el.append(mk('p', 'cmp-empty', 'Pick two different clubs to compare.')); return; }
+    const sq = moreSquad27();
+    const info = c => {
+      const games = R.filter(g => played(g) && (g.home === c || g.away === c)).sort((x, y) => String(x.kickoff_utc).localeCompare(String(y.kickoff_utc)));
+      const res = g => { const s = g.home === c ? 'home' : 'away', o = s === 'home' ? 'away' : 'home', d = +g[s + '_score'] - +g[o + '_score']; return d > 0 ? 'W' : d < 0 ? 'L' : 'D'; };
+      const rec = list => { const r = { W: 0, L: 0, D: 0 }; list.forEach(g => r[res(g)]++); return r.W + '–' + r.L + (r.D ? '–' + r.D : ''); };
+      const lad = L.filter(r => r.team === c).sort((x, y) => +y.season - +x.season)[0];
+      const co = Co.find(r => r.club === c && +r.since <= 2027);
+      return { c, games, res, lad, co, home: rec(games.filter(g => g.home === c && !/magic|las vegas/i.test(g.venue + ' ' + g.city))), away: rec(games.filter(g => g.away === c)),
+        form: games.slice(-5).map(res), squad: [...sq.values()].filter(r => r.club === c).length };
+    };
+    const P = [info(A), info(B)];
+    const heads = mk('div', 'cmp-heads');
+    P.forEach((p, i) => {
+      const c = mk('div', 'cmp-head ' + (i ? 'is-b' : 'is-a'));
+      c.style.setProperty('--team', CLUB[p.c] || 'var(--nrl-line)');
+      c.append(mk('div', 'cmp-name', p.c));
+      const sub = mk('div', 'cmp-sub'); sub.append(moreTag(p.c));
+      if (p.lad) sub.append(mk('span', null, ordinal(+p.lad.pos) + ' in 2026'));
+      else sub.append(mk('span', null, 'New for 2027'));
+      c.append(sub); heads.append(c);
+    });
+    el.append(heads);
+    const facts = mk('div', 'cmp-facts');
+    const fact = (label, vals) => { const r = mk('div', 'cmp-fact'); r.append(mk('div', 'cmp-fv is-a', vals[0]), mk('div', 'cmp-fl', label), mk('div', 'cmp-fv is-b', vals[1])); facts.append(r); };
+    fact('2026 finish', P.map(p => p.lad ? ordinal(+p.lad.pos) + (p.lad.finish ? ' · ' + p.lad.finish : '') : '–'));
+    fact('2026 record', P.map(p => p.lad ? p.lad.won + '–' + p.lad.lost + (+p.lad.drawn ? '–' + p.lad.drawn : '') + ' (' + p.lad.pts + ' pts)' : '–'));
+    fact('Points difference', P.map(p => p.lad ? (+p.lad.pd > 0 ? '+' : '') + p.lad.pd : '–'));
+    fact('Home / away', P.map(p => p.games.length ? p.home + ' / ' + p.away : '–'));
+    fact('Last 5 games', P.map(p => p.form.length ? p.form.join(' ') : '–'));
+    fact('Head coach', P.map(p => p.co ? p.co.coach + ' (since ' + p.co.since + ')' : '–'));
+    fact('2027 squad', P.map(p => p.squad + ' players'));
+    el.append(facts);
+    // head to head, 2022 to 2026
+    const hh = [...Hh.map(g => ({ y: +g.season, n: +g.round || 0, round: g.stage || g.round, h: g.home, a: g.away, hs: moreNum(g.home_score), as: moreNum(g.away_score), when: g.date || g.kickoff_utc || '' })),
+      ...R.map(g => ({ y: 2026, n: 0, round: g.stage || g.round, h: g.home, a: g.away, hs: moreNum(g.home_score), as: moreNum(g.away_score), when: g.kickoff_utc || '' }))]
+      .filter(g => g.hs != null && g.as != null && ((g.h === A && g.a === B) || (g.h === B && g.a === A)))
+      .sort((x, y) => x.y - y.y || (x.n && y.n ? x.n - y.n : String(x.when).localeCompare(String(y.when))));
+    const h2 = mk('div', 'cmp-stats');
+    h2.append(mk('h3', null, 'Head to head since 2022'));
+    if (!hh.length) h2.append(mk('p', 'sub', 'They haven’t played each other since 2022.'));
+    else {
+      const wins = [A, B].map(t => hh.filter(g => (g.h === t ? g.hs > g.as : g.as > g.hs)).length), draws = hh.length - wins[0] - wins[1];
+      const sum = mk('div', 'tcmp-h2h');
+      [0, 1].forEach(i => { const b = mk('div', 'tcmp-h2h-n ' + (i ? 'is-b' : 'is-a')); b.style.setProperty('--team', CLUB[[A, B][i]] || 'var(--nrl-line)'); b.append(mk('b', null, String(wins[i])), mk('span', null, (wins[i] === 1 ? 'win' : 'wins') + ' · ' + [A, B][i])); sum.append(b); if (!i) sum.append(mk('div', 'tcmp-h2h-mid', hh.length + (hh.length === 1 ? ' game' : ' games') + (draws ? ' · ' + draws + (draws === 1 ? ' draw' : ' draws') : ''))); });
+      h2.append(sum);
+      const list = mk('ul', 'tcmp-games');
+      hh.slice(-5).reverse().forEach(g => {
+        const li = mk('li');
+        const w = g.hs > g.as ? g.h : g.as > g.hs ? g.a : '';
+        li.append(mk('span', 'tcmp-when', g.y + ' · ' + (/^\d+$/.test(String(g.round)) ? 'Round ' + g.round : (g.round || ''))), mk('span', 'tcmp-score', g.h + ' ' + g.hs + ' – ' + g.as + ' ' + g.a), mk('span', 'tcmp-win', w ? w + ' won' : 'Draw'));
+        list.append(li);
+      });
+      h2.append(mk('p', 'tcmp-lbl', 'Last ' + Math.min(5, hh.length) + ' meetings'), list);
+    }
+    el.append(h2);
+    const sec = mk('div', 'cmp-stats');
+    sec.append(mk('h3', null, '2026 averages per game'));
+    if (!P[0].games.length && !P[1].games.length) { sec.append(mk('p', 'sub', 'Neither club played in 2026.')); el.append(sec); return; }
+    STATS.forEach(([label, get, d, low, u]) => {
+      const v = P.map(p => { const xs = p.games.map(g => { const s = g.home === p.c ? 'home' : 'away'; return get(g, s, s === 'home' ? 'away' : 'home'); }).filter(x => x != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; });
+      if (v[0] == null && v[1] == null) return;
+      const max = Math.max(v[0] || 0, v[1] || 0), r = mk('div', 'cmp-row');
+      const better = v[0] == null || v[1] == null || v[0].toFixed(d) === v[1].toFixed(d) ? -1 : (low ? (v[0] < v[1] ? 0 : 1) : (v[0] > v[1] ? 0 : 1));
+      [0, 1].forEach(i => {
+        const side = mk('div', 'cmp-side ' + (i ? 'is-b' : 'is-a') + (better === i ? ' is-best' : ''));
+        const bar = mk('span', 'cmp-bar'); bar.style.setProperty('--w', max ? Math.round((v[i] || 0) / max * 100) + '%' : '0%');
+        side.append(mk('b', 'cmp-v', fmt(v[i], d, u)), bar); r.append(side);
+        if (!i) r.append(mk('div', 'cmp-l', label));
+      });
+      sec.append(r);
+    });
+    sec.append(mk('p', 'pp-src', '2026 NRL games including finals, from NRL.com match stats. Head to head covers NRL games from 2022 to 2026. Home records leave out Magic Round and Las Vegas. The better average is highlighted; for points conceded, missed tackles, errors and penalties, lower is better.'));
+    el.append(sec);
   });
 })();
