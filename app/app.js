@@ -1295,7 +1295,7 @@ function nrlShow(push) {
   document.querySelectorAll('.nrl-lg').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.league === league)); });
   if (push) dash.setLink(id);
 }
-document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back').forEach(t => t.addEventListener('click', () => {
+document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back, .hm-dg, .hm-tile').forEach(t => t.addEventListener('click', () => {
   window.nrlUI.section = t.dataset.tab;
   nrlShow(true); window.scrollTo({ top: 0 });
 }));
@@ -1993,7 +1993,7 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
       else st.stats.streak = 0;
       st.stats.last = gameNo(st.day);
     }
-    save(); q.value = ''; dash.draw('gp-board'); dash.draw('hm-game-status');
+    save(); q.value = ''; dash.draw('gp-board'); ['dg-guess-dots', 'dg-guess-st', 'dg-guess-play'].forEach(k => dash.draw(k));
   }
   go.addEventListener('click', guess);
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guess(); } });
@@ -2055,11 +2055,19 @@ function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span
       note.textContent = 'Saved ' + file.name + '. Add it to your story from your photos.';
     }, 'image/png');
   }
-  dash.draw('hm-game-status', el => {
+  // the Daily games banner on Home: game number, one dot per guess, and the button
+  const dgDraw = () => {
     fresh();
-    const n = (st.guesses || []).length;
-    el.textContent = st.done === 'won' ? 'Solved in ' + n + (st.stats.streak > 1 ? ' · ' + st.stats.streak + '-day streak' : '') : st.done ? 'Stumped today · new player at midnight' : n ? (MAX - n) + ' guesses left today' : 'A new mystery player every day';
+    const P = pool(), n = (st.guesses || []).length, a = P ? answer(P) : null;
+    return { n, a };
+  };
+  dash.draw('dg-guess-k', el => { fresh(); el.textContent = 'Daily game · #' + gameNo(st.day); });
+  dash.draw('dg-guess-dots', el => {
+    const { a } = dgDraw(); el.replaceChildren();
+    for (let i = 0; i < MAX; i++) { const g = st.guesses[i]; el.append(mk('i', g ? (a && g === a.name ? 'is-ok' : 'is-miss') : '')); }
   });
+  dash.draw('dg-guess-st', el => { const { n } = dgDraw(); el.textContent = st.done === 'won' ? 'Solved in ' + n : st.done ? 'Out of guesses' : n ? (MAX - n) + ' guesses left' : 'Not played yet'; });
+  dash.draw('dg-guess-play', el => { fresh(); el.textContent = st.done ? (st.done === 'won' ? 'Solved ✓' : 'See answer') : (st.guesses || []).length ? 'Continue' : 'Play'; el.classList.toggle('is-done', !!st.done); });
   dash.draw('gp-names', el => {
     el.replaceChildren(); const P = pool(); if (!P) return;
     P.all.forEach(p => { const o = document.createElement('option'); o.value = p.name; o.label = p.club; el.append(o); });
@@ -2627,16 +2635,19 @@ dash.draw('co-grid', el => {
       if (st.done === 'won') { st.stats.won++; st.stats.streak = st.stats.last === gameNo(st.day) - 1 ? st.stats.streak + 1 : 1; st.stats.best = Math.max(st.stats.best, st.stats.streak); } else st.stats.streak = 0;
       st.stats.last = gameNo(st.day);
     }
-    save(); q.value = ''; dash.draw('cp-board'); dash.draw('cp-guesses'); dash.draw('hm-career-status');
+    save(); q.value = ''; dash.draw('cp-board'); dash.draw('cp-guesses'); ['dg-career-dots', 'dg-career-st', 'dg-career-play'].forEach(k => dash.draw(k));
   }
   go.addEventListener('click', guess);
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guess(); } });
   q.addEventListener('input', () => { err.textContent = ''; });
   dash.draw('cp-names', el => { el.replaceChildren(); const D = data(); if (!D) return; D.all.forEach(n => { const o = document.createElement('option'); o.value = n; el.append(o); }); });
-  dash.draw('hm-career-status', el => {
-    fresh(); const n = (st.guesses || []).length;
-    el.textContent = st.done === 'won' ? 'Solved in ' + n + (st.stats.streak > 1 ? ' · ' + st.stats.streak + '-day streak' : '') : st.done ? 'Stumped today · new player at midnight' : n ? (MAX - n) + ' guesses left today' : 'Name him from his clubs';
+  dash.draw('dg-career-k', el => { fresh(); el.textContent = 'Daily game · #' + gameNo(st.day); });
+  dash.draw('dg-career-dots', el => {
+    fresh(); el.replaceChildren(); const D = data(), a = D ? answer(D) : null;
+    for (let i = 0; i < MAX; i++) { const g = st.guesses[i]; el.append(mk('i', g ? (a && g === a.name ? 'is-ok' : 'is-miss') : '')); }
   });
+  dash.draw('dg-career-st', el => { fresh(); const n = st.guesses.length; el.textContent = st.done === 'won' ? 'Solved in ' + n : st.done ? 'Out of guesses' : n ? (MAX - n) + ' guesses left' : 'Not played yet'; });
+  dash.draw('dg-career-play', el => { fresh(); el.textContent = st.done ? (st.done === 'won' ? 'Solved ✓' : 'See answer') : st.guesses.length ? 'Continue' : 'Play'; el.classList.toggle('is-done', !!st.done); });
   dash.draw('cp-board', el => {
     fresh(); el.replaceChildren();
     const D = data();
