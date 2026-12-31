@@ -1295,7 +1295,7 @@ function nrlShow(push) {
   document.querySelectorAll('.nrl-lg').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.league === league)); });
   if (push) dash.setLink(id);
 }
-document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back, .hm-dg, .hm-tile, .hm-chip').forEach(t => t.addEventListener('click', () => {
+document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back, .hm-dg, .hm-tile, .hm-chip, .hm-g').forEach(t => t.addEventListener('click', () => {
   window.nrlUI.section = t.dataset.tab;
   nrlShow(true); window.scrollTo({ top: 0 });
 }));

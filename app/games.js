@@ -202,6 +202,7 @@
         const clubs = NRL_CLUBS.filter(c => top30.filter(([, r]) => r.club === c).length >= 20).sort();
         const club = clubs[hash('li-squad-' + st.day) % clubs.length];
         const names = top30.filter(([, r]) => r.club === club).map(([n]) => n).sort((a, b) => a.split(' ').pop().localeCompare(b.split(' ').pop()) || a.localeCompare(b));
+        if (st.total !== names.length) { st.total = names.length; S.save(); }
         const left = () => Math.max(0, SECS - (Date.now() - st.t0) / 1000);
         if (st.t0 && !st.done && left() <= 0) { st.done = 'time'; S.finish(st.found.length >= names.length / 2); }
         head(el, 'Name the squad #' + gameNo(st.day), st.done ? st.found.length + ' of ' + names.length : st.t0 ? 'Go!' : names.length + ' players to find');
@@ -421,7 +422,8 @@
             const h = document.getElementById('gx-sc-h').value, a = document.getElementById('gx-sc-a').value;
             if (h === '' || a === '') { err.textContent = 'Enter a score for both teams.'; return; }
             st.g = [Math.max(0, Math.round(+h)), Math.max(0, Math.round(+a))]; st.done = 'yes';
-            const right = Math.sign(st.g[0] - st.g[1]) === Math.sign(H - A);
+            const right = Math.sign(st.g[0] - st.g[1]) === Math.sign(H - A), off0 = Math.abs(st.g[0] - H) + Math.abs(st.g[1] - A);
+            st.res = off0 === 0 ? 'Spot on' : (right ? 'Right winner' : 'Wrong winner') + ' · ' + off0 + ' off'; st.won = right;
             S.finish(right); if (st.g[0] === H && st.g[1] === A) st.stats.exact = (st.stats.exact || 0) + 1;
             S.save(); draw();
           };
@@ -719,5 +721,54 @@
       draw();
       return {};
     });
+  })();
+
+  // =====================================================================
+  // Home: how today's go at each daily game went
+  // =====================================================================
+  (function () {
+    const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (_) { return null; } };
+    const guesses = (st, max) => {
+      const n = (st.guesses || []).length;
+      if (st.done === 'won') return ['won', 'Solved in ' + n + (n === 1 ? ' guess' : ' guesses')];
+      if (st.done) return ['lost', 'Out of guesses'];
+      return n ? ['go', (max - n) + ' of ' + max + ' guesses left'] : null;
+    };
+    const GAMES = {
+      guess: ['leagueinsider-guess', st => guesses(st, 8)],
+      career: ['leagueinsider-career', st => guesses(st, 6)],
+      coachgame: ['leagueinsider-coachgame', st => guesses(st, 5)],
+      venueg: ['leagueinsider-venueg', st => guesses(st, 6)],
+      hilo: ['leagueinsider-hilo', st => st.done ? [st.n >= 5 ? 'won' : 'lost', st.n + ' in a row'] : st.n ? ['go', st.n + ' in a row so far'] : null],
+      squadgame: ['leagueinsider-squadgame', st => { const f = (st.found || []).length, t = st.total ? '/' + st.total : ''; return st.done ? [st.total && f >= st.total / 2 ? 'won' : 'lost', 'Named ' + f + t] : st.t0 ? ['go', f + t + ' named'] : null; }],
+      grid: ['leagueinsider-grid', st => { const f = Object.keys(st.cells || {}).length; return st.done ? [f >= 5 ? 'won' : 'lost', f + ' of 9 filled'] : st.used ? ['go', f + ' of 9 · ' + (9 - st.used) + ' guesses left'] : null; }],
+      scoreg: ['leagueinsider-scoreg', st => st.done ? [st.won === false ? 'lost' : 'won', st.res || 'Score locked in'] : null],
+      conn: ['leagueinsider-conn', st => { const k = (st.solved || []).length; return st.done === 'won' ? ['won', 'Solved · ' + st.mistakes + ' mistake' + (st.mistakes === 1 ? '' : 's')] : st.done ? ['lost', k + ' of 4 groups found'] : (k || st.mistakes) ? ['go', k + ' of 4 groups · ' + (4 - st.mistakes) + ' mistakes left'] : null; }]
+    };
+    function paint() {
+      const day = today();
+      let played = 0, total = 0;
+      Object.keys(GAMES).forEach(id => {
+        const card = document.querySelector('.hm-g[data-g="' + id + '"]');
+        if (!card) return;
+        total++;
+        const [key, f] = GAMES[id], st = read(key);
+        const r = st && st.day === day ? f(st) : null;
+        const state = r ? r[0] : 'new';
+        if (r && r[0] !== 'go') played++;
+        card.dataset.state = state;
+        card.querySelector('[data-g-st]').textContent = r ? r[1] : 'Not played yet';
+        card.querySelector('[data-g-play]').textContent = state === 'won' ? 'Done ✓' : state === 'lost' ? 'Done' : state === 'go' ? 'Continue' : 'Play';
+        card.setAttribute('aria-label', card.querySelector('b').textContent + ': ' + (r ? r[1] : 'not played yet'));
+      });
+      const sum = document.getElementById('hm-games-sum');
+      if (sum && total) sum.textContent = played === total ? 'All ' + total + ' done today. New games at midnight.' : played + ' of ' + total + ' done today';
+    }
+    paint();
+    // refresh when coming back to Home, when another tab plays, and at midnight
+    document.addEventListener('click', e => { if (e.target.closest('.nrl-nav, .nrl-back, .nrl-mlink, .hm-g')) setTimeout(paint, 60); });
+    window.addEventListener('storage', paint);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+    setInterval(() => { const h = document.getElementById('home'); if (h && !h.hidden) paint(); }, 5000);
   })();
 })();

@@ -1878,8 +1878,8 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .hm-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--nrl-line); background: var(--nrl-panel); color: var(--nrl-fg); cursor: pointer; white-space: nowrap; }
 .hm-chip svg { width: 17px; height: 17px; fill: none; stroke: var(--nrl-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hm-chip:hover { border-color: var(--nrl-accent); }
-#home > .hm-more-dg { grid-column: 1 / -1; }
-@media (min-width: 1024px) { #home > .hm-more-dg { grid-row: 2; margin-top: -10px; } #home > .home-col-a, #home > .home-col-b { grid-row: 3; } #home > #home-play { grid-row: 4; } }
+#home > .hm-games { grid-column: 1 / -1; }
+@media (min-width: 1024px) { #home > .hm-games { grid-row: 1; } #home > .home-col-a, #home > .home-col-b { grid-row: 2; } #home > #home-play { grid-row: 3; } }
 
 /* ---------- daily games: shared ---------- */
 .gx-box { display: flex; flex-direction: column; gap: 12px; }
@@ -1972,3 +1972,38 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .gx-ld-mv { font: inherit; width: 36px; height: 32px; border-radius: 8px; border: 1px solid var(--nrl-line); background: transparent; color: var(--nrl-fg); cursor: pointer; }
 .gx-ld-mv[disabled] { opacity: 0.3; cursor: default; }
 .gx-box > .pk-btn, .gx-box > .gp-result .pk-btn { align-self: flex-start; }
+
+/* ---------- Home: every daily game in one even grid, with today's result ---------- */
+.hm-games { display: flex; flex-direction: column; gap: 12px; }
+.hm-games-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
+.hm-games-top h2 { margin: 0; }
+.hm-games-sum { font-size: 13px; font-weight: 700; color: var(--nrl-muted); }
+.hm-gg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hm-g { font: inherit; color: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; grid-template-areas: "ic txt play" "ic st play"; align-items: center; gap: 2px 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--nrl-line); border-left: 4px solid var(--nrl-line); background: var(--nrl-panel); min-width: 0; }
+.hm-g:hover { border-color: var(--nrl-accent); }
+.hm-g:focus-visible { outline: 2px solid var(--nrl-accent); outline-offset: 2px; }
+.hm-g-ic { grid-area: ic; width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: var(--nrl-accent); }
+.hm-g-ic svg { width: 24px; height: 24px; fill: none; stroke: #0A1A2F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hm-g-txt { grid-area: txt; display: flex; flex-direction: column; min-width: 0; }
+.hm-g-txt b { font-size: 16px; line-height: 1.2; }
+.hm-g-d { font-size: 12.5px; color: var(--nrl-muted); }
+.hm-g-st { grid-area: st; font-size: 12.5px; font-weight: 700; color: var(--nrl-muted); }
+.hm-g-play { grid-area: play; padding: 7px 13px; border-radius: 999px; background: var(--nrl-accent); color: #0A1A2F; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.hm-g[data-state="go"] { border-left-color: var(--nrl-accent); }
+.hm-g[data-state="go"] .hm-g-st { color: var(--nrl-accent); }
+.hm-g[data-state="won"] { border-left-color: var(--nrl-good); }
+.hm-g[data-state="won"] .hm-g-st { color: var(--nrl-good); }
+.hm-g[data-state="lost"] { border-left-color: var(--nrl-bad); }
+.hm-g[data-state="lost"] .hm-g-st { color: var(--nrl-bad); }
+.hm-g[data-state="won"] .hm-g-play, .hm-g[data-state="lost"] .hm-g-play { background: var(--nrl-panel-2); color: var(--nrl-fg); border: 1px solid var(--nrl-line); }
+.hm-g[data-state="won"] .hm-g-ic { background: var(--nrl-good); }
+@media (max-width: 900px) { .hm-g-d { display: none; } }
+@media (max-width: 700px) {
+  .hm-gg { gap: 8px; }
+  .hm-g { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ic" "txt" "st"; align-content: start; gap: 6px; padding: 12px 10px; }
+  .hm-g-ic { width: 34px; height: 34px; border-radius: 9px; }
+  .hm-g-ic svg { width: 20px; height: 20px; }
+  .hm-g-txt b { font-size: 13.5px; }
+  .hm-g-st { font-size: 11.5px; line-height: 1.3; }
+  .hm-g-play { display: none; }
+}
