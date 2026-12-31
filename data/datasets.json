@@ -136,7 +136,7 @@
    "blob": "f8636d2227949fa71a5f4678890a000b",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2026-12-31T03:15:00Z",
+    "at": "2026-12-31T05:10:25Z",
     "by": "Claude"
    }
   },
@@ -206,7 +206,7 @@
    "blob": "d123098dc110ad16ef1cc0e8303d4db9",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-31T03:15:00Z",
+    "at": "2026-12-31T05:10:25Z",
     "by": "Claude"
    }
   },
@@ -216,7 +216,7 @@
    "blob": "b50d8adb3d524fb956fe1c1ab9fa98f0",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2026-12-31T03:15:00Z",
+    "at": "2026-12-31T05:10:25Z",
     "by": "Claude"
    }
   },
@@ -286,7 +286,8 @@
   "contracts.js": "f5487ecec91cf66c",
   "cups.js": "a9db641b298ba69c",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "46a1b4e97046b6cb",
+  "igposts.js": "655ddc4b5d37f835",
+  "index.html": "f7386658415f6a3f",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "ffd42eb15527610d",
   "refresh.js": "65bcdf374c313179",
