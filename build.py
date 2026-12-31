@@ -38,6 +38,9 @@ def main():
     for n in ('site.css', 'insider-banner.css', 'dash-shim.js', 'd3.min.js', 'd3-LICENSE.txt', 'translate.js'):
         shutil.copy(os.path.join(SHELL, n), os.path.join(OUT, n))
     shutil.copytree(DATA, os.path.join(OUT, 'data'))
+    # images and reels for the Instagram posts gallery on the More page
+    if os.path.isdir(os.path.join(ROOT, 'ig')):
+        shutil.copytree(os.path.join(ROOT, 'ig'), os.path.join(OUT, 'ig'))
     body = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
     body = re.sub(r'<meta name="dash-[^"]*"[^>]*>\s*', '', body)
     # words that describe the Instagram tools, which the public site leaves out
