@@ -123,10 +123,10 @@
   "news": {
    "file": "news.csv",
    "format": "csv",
-   "blob": "68308e4dc14b52aa9a0aadc804f757f1",
+   "blob": "f8636d2227949fa71a5f4678890a000b",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2026-12-30T23:12:12Z",
+    "at": "2026-12-31T00:11:00Z",
     "by": "Claude"
    }
   },
@@ -196,7 +196,7 @@
    "blob": "d123098dc110ad16ef1cc0e8303d4db9",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-30T23:12:12Z",
+    "at": "2026-12-31T00:11:00Z",
     "by": "Claude"
    }
   },
@@ -206,7 +206,7 @@
    "blob": "b50d8adb3d524fb956fe1c1ab9fa98f0",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2026-12-30T23:12:12Z",
+    "at": "2026-12-31T00:11:00Z",
     "by": "Claude"
    }
   },
