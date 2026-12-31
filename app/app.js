@@ -1281,11 +1281,11 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (['home', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare'].includes(section)) return section;
+  if (['home', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
-const NRL_MORE = ['more', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare'];
+const NRL_MORE = ['more', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
@@ -2569,5 +2569,124 @@ dash.draw('co-grid', el => {
   ['cmp-img', 'tcmp-img'].forEach(id => {
     const b = document.getElementById(id); if (!b) return;
     b.addEventListener('click', () => { const sec = b.closest('section'), note = sec.querySelector('.cmp-note'); note.textContent = ''; draw(sec.querySelector('.cmp-out'), b.dataset.kind, note); });
+  });
+})();
+
+/* ---------- Career path: a daily game, name the player from the clubs he's played for ---------- */
+(function () {
+  const q = document.getElementById('cp-q'), go = document.getElementById('cp-go'), err = document.getElementById('cp-err');
+  if (!q || !go) return;
+  const KEY = 'leagueinsider-career', MAX = 6, START = Date.UTC(2026, 11, 31);
+  const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: SYD, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const gameNo = day => Math.round((Date.parse(day + 'T00:00:00Z') - START) / 86400000) + 1;
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { st = {}; }
+  st.stats = st.stats || { played: 0, won: 0, streak: 0, best: 0 };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) { /* storage blocked */ } };
+  const fresh = () => { const d = today(); if (st.day !== d) { st.day = d; st.guesses = []; st.done = ''; save(); } };
+  fresh();
+  const yrs = (a, b) => a === b ? String(a) : a + '–' + String(b).slice(-2);
+  let cache = null, cacheKey = '';
+  function data() {
+    const cc = moreRows('career_clubs'), sq = moreSquad27(), cr = moreRows('careers'), ps = moreRows('player_stats');
+    if (!cc || !sq || !cr || !ps) return null;
+    const key = cc.length + ':' + sq.size + ':' + cr.length;
+    if (cache && cacheKey === key) return cache;
+    const C = new Map(cr.map(r => [r.player, r])), S = moreStatMap();
+    const paths = new Map(cc.map(r => [r.player, String(r.clubs || '').split('|').filter(Boolean).map(x => { const i = x.lastIndexOf(':'), [a, b] = x.slice(i + 1).split('-').map(Number); return { club: x.slice(0, i), a, b }; })]));
+    const all = [...sq.keys()].sort((a, b) => a.localeCompare(b));
+    const answers = [];
+    paths.forEach((p, name) => {
+      const r = sq.get(name), c = C.get(name), s = S.get(name);
+      if (!r || !c || +c.nrl_games < 50 || !p.length) return;
+      const path = p.slice(), last = path[path.length - 1];
+      if (r.club && last && r.club !== last.club && CLUB[r.club]) path.push({ club: r.club, a: 2027, b: 2027, next: true });
+      if (path.length < 2) return;
+      answers.push({ name, path, club27: r.club, pos: morePos(s), debut: c.nrl_debut, games: c.nrl_games, born: s && s.birthplace ? s.birthplace : '', initials: name.split(/\s+/).map(w => w[0]).join('.') + '.' });
+    });
+    answers.sort((a, b) => a.name.localeCompare(b.name));
+    cache = { all, byLow: new Map(all.map(n => [n.toLowerCase(), n])), paths, answers }; cacheKey = key;
+    return cache;
+  }
+  function answer(D) {
+    let h = 2166136261; const s = 'li-career-' + st.day;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return D.answers[h % D.answers.length];
+  }
+  const CLUES = [['Position', a => a.pos || 'Not listed'], ['NRL debut', a => a.debut], ['NRL games', a => a.games + ' (to the end of 2026)'], ['Born in', a => a.born || 'Not listed'], ['Initials', a => a.initials]];
+  function guess() {
+    const D = data(); if (!D || st.done) return;
+    const v = q.value.trim(), name = D.byLow.get(v.toLowerCase());
+    if (!v) { err.textContent = 'Type a player first.'; return; }
+    if (!name) { err.textContent = 'Pick a player from the list: they need to be in a 2027 NRL squad.'; return; }
+    if (st.guesses.includes(name)) { err.textContent = 'You’ve already guessed ' + name + '.'; return; }
+    err.textContent = ''; st.guesses.push(name);
+    const a = answer(D);
+    if (name === a.name || st.guesses.length >= MAX) {
+      st.done = name === a.name ? 'won' : 'lost'; st.stats.played++;
+      if (st.done === 'won') { st.stats.won++; st.stats.streak = st.stats.last === gameNo(st.day) - 1 ? st.stats.streak + 1 : 1; st.stats.best = Math.max(st.stats.best, st.stats.streak); } else st.stats.streak = 0;
+      st.stats.last = gameNo(st.day);
+    }
+    save(); q.value = ''; dash.draw('cp-board'); dash.draw('cp-guesses'); dash.draw('hm-career-status');
+  }
+  go.addEventListener('click', guess);
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guess(); } });
+  q.addEventListener('input', () => { err.textContent = ''; });
+  dash.draw('cp-names', el => { el.replaceChildren(); const D = data(); if (!D) return; D.all.forEach(n => { const o = document.createElement('option'); o.value = n; el.append(o); }); });
+  dash.draw('hm-career-status', el => {
+    fresh(); const n = (st.guesses || []).length;
+    el.textContent = st.done === 'won' ? 'Solved in ' + n + (st.stats.streak > 1 ? ' · ' + st.stats.streak + '-day streak' : '') : st.done ? 'Stumped today · new player at midnight' : n ? (MAX - n) + ' guesses left today' : 'Name him from his clubs';
+  });
+  dash.draw('cp-board', el => {
+    fresh(); el.replaceChildren();
+    const D = data();
+    if (!D) { el.append(mk('p', 'sub', moreErr(['career_clubs', 'squads', 'careers', 'player_stats']) ? 'Could not load the game.' : 'Loading…')); return; }
+    const a = answer(D), n = st.guesses.length, wrong = st.done === 'won' ? n - 1 : n;
+    q.disabled = go.disabled = !!st.done;
+    const head = mk('div', 'cp-head');
+    head.append(mk('span', 'cp-no', 'Career path #' + gameNo(st.day)), mk('b', null, st.done ? (st.done === 'won' ? 'Got it in ' + n : 'Out of guesses') : 'Guess ' + Math.min(n + 1, MAX) + ' of ' + MAX));
+    el.append(head);
+    const path = mk('ol', 'cp-path');
+    a.path.forEach(s => {
+      const li = mk('li', 'cp-step' + (s.next ? ' is-next' : ''));
+      if (CLUB[s.club]) li.style.setProperty('--team', CLUB[s.club]);
+      li.append(CLUB[s.club] ? moreTag(s.club) : mk('span', 'cp-ext', s.club), mk('span', 'cp-yrs', s.next ? 'Signed for 2027' : yrs(s.a, s.b)));
+      path.append(li);
+    });
+    el.append(path);
+    const clues = mk('div', 'cp-clues');
+    CLUES.forEach(([k, f], i) => {
+      const open = st.done || i < wrong, c = mk('div', 'cp-clue' + (open ? ' is-open' : ''));
+      c.append(mk('span', null, k), mk('b', null, open ? String(f(a)) : 'Wrong guess ' + (i + 1) + ' reveals this'));
+      clues.append(c);
+    });
+    el.append(clues);
+    if (st.done) {
+      const res = mk('div', 'gp-result ' + (st.done === 'won' ? 'is-won' : 'is-lost'));
+      res.append(mk('b', null, st.done === 'won' ? 'Nice one! It was ' + a.name + (n === 1 ? ', first guess.' : ', in ' + n + ' guesses.') : 'Unlucky. It was ' + a.name + '.'));
+      res.append(mk('span', null, 'Played ' + st.stats.played + ' · Won ' + st.stats.won + ' · Streak ' + st.stats.streak + ' · Best ' + st.stats.best + '. A new player at midnight, Sydney time.'));
+      const sh = mk('button', 'pk-btn is-main', 'Share result'); sh.type = 'button';
+      const note = mk('span', 'gp-copied'); note.setAttribute('aria-live', 'polite');
+      sh.onclick = () => {
+        const sq = st.guesses.map((g, i) => g === a.name ? '🟩' : '🟥').join('') + '⬜'.repeat(MAX - n);
+        const t = 'LeagueInsider.au Career path #' + gameNo(st.day) + ' ' + (st.done === 'won' ? n : 'X') + '/' + MAX + '\n' + sq + '\n' + a.path.length + ' clubs · leagueinsider.au';
+        if (navigator.share) navigator.share({ text: t }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { note.textContent = 'Copied. Paste it anywhere.'; }, () => { note.textContent = 'Could not copy here.'; });
+      };
+      const row = mk('div', 'gp-share'); row.append(sh, note); res.append(row);
+      el.append(res);
+    }
+  });
+  dash.draw('cp-guesses', el => {
+    el.replaceChildren(); const D = data(); if (!D || !st.guesses.length) return;
+    const a = answer(D), mine = new Set(a.path.map(s => s.club));
+    el.append(mk('h3', 'cp-gh', 'Your guesses'));
+    st.guesses.slice().reverse().forEach(g => {
+      const ok = g === a.name, row = mk('div', 'cp-g' + (ok ? ' is-ok' : ''));
+      row.append(mk('span', 'cp-mark', ok ? '✓' : '✗'), mk('b', null, g));
+      const p = D.paths.get(g);
+      if (!ok && p) { const shared = [...new Set(p.map(s => s.club))].filter(c => mine.has(c)); row.append(mk('span', 'cp-shared', shared.length ? 'Also played for ' + shared.join(', ') : 'No clubs in common')); }
+      el.append(row);
+    });
   });
 })();

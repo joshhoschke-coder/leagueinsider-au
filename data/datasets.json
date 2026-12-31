@@ -269,20 +269,30 @@
     "at": "2026-11-23T21:00:00Z",
     "by": "Claude"
    }
+  },
+  "career_clubs": {
+   "file": "career_clubs.csv",
+   "format": "csv",
+   "blob": "353828089cae461b6d683b32eaf58b7d",
+   "title": "NRL career clubs (2027 squad players with 50+ NRL games)",
+   "updated": {
+    "at": "2026-12-31T02:45:00Z",
+    "by": "Claude"
+   }
   }
  },
  "files": {
-  "app.js": "671afdc2352b4a01",
+  "app.js": "71beb110cb7f2a1c",
   "contracts.js": "f5487ecec91cf66c",
   "cups.js": "a9db641b298ba69c",
   "ig.js": "fd3c39a7f1c9ae73",
-  "index.html": "2539ea8de551b4e6",
+  "index.html": "b7ca199c8d6c222f",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "ffd42eb15527610d",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "8090c5ebe86d70db",
-  "style.css": "9a7669f8274cf70d"
+  "style.css": "e3855483067abd19"
  },
  "params": {
   "season": "2026",

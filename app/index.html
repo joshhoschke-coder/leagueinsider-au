@@ -71,6 +71,7 @@
     <h2 id="home-tools-h">Play and explore</h2>
     <div class="hm-tools">
       <button type="button" class="nrl-mlink hm-tool" data-tab="guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"></path></svg><span class="ml-txt"><b>Guess the player</b><span class="hm-game-st" data-draw="hm-game-status">Play today's game</span></span><i aria-hidden="true">›</i></button>
+      <button type="button" class="nrl-mlink hm-tool" data-tab="career"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="7" cy="19" r="2"></circle><path d="M7 6h6a4 4 0 0 1 0 8H9a2.5 2.5 0 0 0 0 5"></path></svg><span class="ml-txt"><b>Career path</b><span class="hm-game-st" data-draw="hm-career-status">Name him from his clubs</span></span><i aria-hidden="true">›</i></button>
       <button type="button" class="nrl-mlink hm-tool" data-tab="pickteam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"></path><circle cx="12" cy="12" r="2.5"></circle></svg><span class="ml-txt"><b>Pick your team</b><span>Your 1–19, saved as an image</span></span><i aria-hidden="true">›</i></button>
       <button type="button" class="nrl-mlink hm-tool" data-tab="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg><span class="ml-txt"><b>Compare players</b><span>Any two, side by side</span></span><i aria-hidden="true">›</i></button>
       <button type="button" class="nrl-mlink hm-tool" data-tab="tcompare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3 5 3v12M13 21V5l4-2 4 2v16M3 21h18"></path></svg><span class="ml-txt"><b>Compare teams</b><span>Two clubs, side by side</span></span><i aria-hidden="true">›</i></button>
@@ -400,6 +401,11 @@
   <section id="more-menu">
     <h2>More</h2>
     <div class="nrl-mgrid">
+      <button type="button" class="nrl-mlink" data-tab="career">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="7" cy="19" r="2"></circle><path d="M7 6h6a4 4 0 0 1 0 8H9a2.5 2.5 0 0 0 0 5"></path></svg>
+        <span class="ml-txt"><b>Career path</b><span>A daily game: name the player from the clubs he’s played for. Every wrong guess reveals another clue.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
       <button type="button" class="nrl-mlink" data-tab="guess">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"></path></svg>
         <span class="ml-txt"><b>Guess the player</b><span>A new mystery NRL player every day. Eight guesses, with clues as you go.</span></span>
@@ -441,6 +447,23 @@
         <i aria-hidden="true">›</i>
       </button>
     </div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="career" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section id="cp">
+    <h2>Career path</h2>
+    <p class="sub">A new player every day at midnight, Sydney time. Here are the clubs he’s played for. Can you name him? You get 6 guesses, and every wrong guess reveals another clue: position, NRL debut, career games, where he was born, then his initials.</p>
+    <div class="cp-board" data-draw="cp-board" data-source="career_clubs squads careers player_stats" aria-live="polite"></div>
+    <div class="gp-form">
+      <label class="gp-in"><span class="sr-only">Your guess</span><input type="search" id="cp-q" list="cp-names" placeholder="Type a player's name" autocomplete="off" spellcheck="false" aria-describedby="cp-err"></label>
+      <button type="button" class="pk-btn is-main" id="cp-go">Guess</button>
+      <datalist id="cp-names" data-draw="cp-names" data-source="squads"></datalist>
+    </div>
+    <p class="gp-err" id="cp-err" aria-live="polite"></p>
+    <div class="cp-guesses" data-draw="cp-guesses" data-source="career_clubs squads"></div>
+    <p class="pp-src">Club histories from each player’s Wikipedia profile, including Super League clubs and loan spells. Answers are players in a 2027 NRL squad with at least 50 NRL games.</p>
   </section>
   </div>
 
