@@ -10,6 +10,16 @@
     "by": "Claude"
    }
   },
+  "career_clubs": {
+   "file": "career_clubs.csv",
+   "format": "csv",
+   "blob": "353828089cae461b6d683b32eaf58b7d",
+   "title": "NRL career clubs (2027 squad players with 50+ NRL games)",
+   "updated": {
+    "at": "2026-12-31T02:45:00Z",
+    "by": "Claude"
+   }
+  },
   "careers": {
    "file": "careers.csv",
    "format": "csv",
@@ -126,7 +136,7 @@
    "blob": "f8636d2227949fa71a5f4678890a000b",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2026-12-31T00:11:00Z",
+    "at": "2026-12-31T02:15:00Z",
     "by": "Claude"
    }
   },
@@ -196,7 +206,7 @@
    "blob": "d123098dc110ad16ef1cc0e8303d4db9",
    "title": "Signings tracker",
    "updated": {
-    "at": "2026-12-31T00:11:00Z",
+    "at": "2026-12-31T02:15:00Z",
     "by": "Claude"
    }
   },
@@ -206,7 +216,7 @@
    "blob": "b50d8adb3d524fb956fe1c1ab9fa98f0",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2026-12-31T00:11:00Z",
+    "at": "2026-12-31T02:15:00Z",
     "by": "Claude"
    }
   },
@@ -267,16 +277,6 @@
    "title": "Final NRLW ladders 2018–2026",
    "updated": {
     "at": "2026-11-23T21:00:00Z",
-    "by": "Claude"
-   }
-  },
-  "career_clubs": {
-   "file": "career_clubs.csv",
-   "format": "csv",
-   "blob": "353828089cae461b6d683b32eaf58b7d",
-   "title": "NRL career clubs (2027 squad players with 50+ NRL games)",
-   "updated": {
-    "at": "2026-12-31T02:45:00Z",
     "by": "Claude"
    }
   }
