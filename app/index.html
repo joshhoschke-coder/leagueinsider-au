@@ -42,6 +42,7 @@
       <span class="hm-dg-play" data-draw="dg-career-play">Play</span>
     </button>
   </section>
+  <section class="hm-more-dg" aria-label="More daily games"><span class="hm-more-k">More daily games</span><div class="hm-chips"><button type="button" class="hm-chip" data-tab="hilo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"></path><path d="M7 20l5-5 5 5" opacity=".5"></path><path d="M7 8l5-5 5 5" opacity=".5"></path></svg>Higher or lower</button><button type="button" class="hm-chip" data-tab="squadgame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 13V9M12 3v2M9 2h6"></path></svg>Name the squad</button><button type="button" class="hm-chip" data-tab="coachgame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path><circle cx="12" cy="7" r="4"></circle><path d="M9 4h6"></path></svg>Who’s the coach?</button><button type="button" class="hm-chip" data-tab="grid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>The Grid</button><button type="button" class="hm-chip" data-tab="scoreg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M12 6v12M7 10v4M15.5 10h2v4h-2z"></path></svg>Guess the score</button><button type="button" class="hm-chip" data-tab="venueg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Mystery venue</button><button type="button" class="hm-chip" data-tab="conn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>Connections</button></div></section>
   <div class="home-col home-col-a">
   <section class="nrl-next" id="next-game">
     <div class="nrl-cd-top">
@@ -100,6 +101,8 @@
       <button type="button" class="hm-tile" data-tab="pickteam"><span class="hm-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"></path><circle cx="12" cy="12" r="2.5"></circle></svg></span><span>Pick your team</span></button>
       <button type="button" class="hm-tile" data-tab="compare"><span class="hm-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"></path></svg></span><span>Compare players</span></button>
       <button type="button" class="hm-tile" data-tab="tcompare"><span class="hm-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9l5-3 5 3v12M13 21V5l4-2 4 2v16M3 21h18"></path></svg></span><span>Compare teams</span></button>
+      <button type="button" class="hm-tile" data-tab="originpick"><span class="hm-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M12 3v18"></path></svg></span><span>Origin picker</span></button>
+      <button type="button" class="hm-tile" data-tab="ladderpred"><span class="hm-tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h10M5 20h6"></path></svg></span><span>Ladder predictor</span></button>
     </div>
   </section>
   </div>
@@ -482,6 +485,87 @@
   </section>
   </div>
 
+  <div class="nrl-pane" id="hilo" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Higher or lower</h2>
+    <p class="sub">Two players, one stat: career games, 2026 tries, points, tackles, run metres or line breaks. Does the second player have more or fewer? Keep going until you get one wrong. One run a day. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-hilo" data-source="squads careers career_clubs player_stats" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="squadgame" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Name the squad</h2>
+    <p class="sub">A new club every day. You get 60 seconds to name as many of its 2027 top-30 squad as you can. Type a full name or just the surname. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-squad" data-source="squads" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="coachgame" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Who’s the coach?</h2>
+    <p class="sub">Guess the NRL head coach. You start with when he took charge, and every wrong guess reveals another clue. Five guesses. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-coach" data-source="coaches ladder h2h_history" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="grid" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>The Grid</h2>
+    <p class="sub">Each square needs a 2027 NRL player who matches its row and its column: a club he’s played for, a games milestone, an Origin state, a position or a stat. Nine guesses to fill nine squares. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-grid" data-source="squads careers career_clubs player_stats" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="scoreg" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Guess the score</h2>
+    <p class="sub">A real NRL game from 2022 to 2026. Guess the final score. One guess a day: get the winner right to keep your streak. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-score" data-source="h2h_history" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="venueg" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Mystery venue</h2>
+    <p class="sub">A different 2027 NRL ground every day. Each wrong guess reveals another clue, from 2026 crowds to its home teams. Six guesses. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-venue" data-source="results_2027 results_2026" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="conn" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Connections</h2>
+    <p class="sub">Sixteen players, four groups of four: a club, a position, a debut year, a birthplace. Find each group with no more than four mistakes. A new game every day at midnight, Sydney time.</p>
+    <div class="gx-box" data-draw="gx-conn" data-source="squads careers career_clubs player_stats" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="originpick" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Origin picker</h2>
+    <p class="sub">Pick your NSW and Queensland sides for 2027 from the players eligible for each state, then make an image to share.</p>
+    <div class="gx-box" data-draw="gx-origin" data-source="squads careers career_clubs player_stats" aria-live="polite"></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="ladderpred" role="tabpanel" aria-labelledby="nav-more" hidden="">
+  <button type="button" class="nrl-back" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>More</button>
+  <section class="gx-sec">
+    <h2>Ladder predictor</h2>
+    <p class="sub">Predict how the 2027 NRL ladder will finish. It saves on your device, locks at Round 1, and is scored once the season starts.</p>
+    <div class="gx-box" data-draw="gx-ladder" data-source="draw_2027 ladder" aria-live="polite"></div>
+  </section>
+  </div>
+
   <div class="nrl-pane" id="more" role="tabpanel" aria-labelledby="nav-more" hidden="">
   <section id="more-menu">
     <h2>More</h2>
@@ -497,9 +581,54 @@
         <span class="ml-txt"><b>Career path</b><span>A daily game: name the player from the clubs he’s played for. Every wrong guess reveals another clue.</span></span>
         <i aria-hidden="true">›</i>
       </button>
+      <button type="button" class="nrl-mlink" data-tab="hilo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"></path><path d="M7 20l5-5 5 5" opacity=".5"></path><path d="M7 8l5-5 5 5" opacity=".5"></path></svg>
+        <span class="ml-txt"><b>Higher or lower</b><span>Keep a streak going on player stats.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="squadgame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 13V9M12 3v2M9 2h6"></path></svg>
+        <span class="ml-txt"><b>Name the squad</b><span>Name a club’s 2027 squad in 60 seconds.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="coachgame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path><circle cx="12" cy="7" r="4"></circle><path d="M9 4h6"></path></svg>
+        <span class="ml-txt"><b>Who’s the coach?</b><span>Name the NRL coach from the clues.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="grid">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+        <span class="ml-txt"><b>The Grid</b><span>Fill a 3×3 grid with players who fit both.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="scoreg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M12 6v12M7 10v4M15.5 10h2v4h-2z"></path></svg>
+        <span class="ml-txt"><b>Guess the score</b><span>Guess the final score of a real NRL game.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="venueg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+        <span class="ml-txt"><b>Mystery venue</b><span>Name the 2027 NRL ground from the clues.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="conn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span class="ml-txt"><b>Connections</b><span>Sort 16 players into four hidden groups.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
     </div>
     <h3 class="nrl-mhead">Play and explore</h3>
     <div class="nrl-mgrid">
+      <button type="button" class="nrl-mlink" data-tab="originpick">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M12 3v18"></path></svg>
+        <span class="ml-txt"><b>Origin picker</b><span>Pick your Blues and Maroons 1 to 17.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
+      <button type="button" class="nrl-mlink" data-tab="ladderpred">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h10M5 20h6"></path></svg>
+        <span class="ml-txt"><b>Ladder predictor</b><span>Predict the 2027 ladder, 1 to 18.</span></span>
+        <i aria-hidden="true">›</i>
+      </button>
       <button type="button" class="nrl-mlink" data-tab="pickteam">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
         <span class="ml-txt"><b>Pick your team</b><span>Choose a 1–19 (with two reserves) from any club's 2027 squad, or a dream team from every club, and save it as an image.</span></span>
@@ -889,6 +1018,7 @@
 <script src="signings-ig.js"></script>
 <script src="ladder-ig.js"></script>
 <script src="igposts.js"></script>
+<script src="games.js"></script>
 <script>
 /* The logo goes back to Home */
 document.querySelectorAll('.nrl-homelink').forEach(a => a.addEventListener('click', e => {

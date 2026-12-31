@@ -1282,11 +1282,11 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (['home', 'origin', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
+  if (['home', 'origin', 'news-pane', 'teams', 'compare', 'more', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
-const NRL_MORE = ['more', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'];
+const NRL_MORE = ['more', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
@@ -1296,7 +1296,7 @@ function nrlShow(push) {
   document.querySelectorAll('.nrl-lg').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.league === league)); });
   if (push) dash.setLink(id);
 }
-document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back, .hm-dg, .hm-tile').forEach(t => t.addEventListener('click', () => {
+document.querySelectorAll('.nrl-nav, .nrl-mlink, .nrl-back, .hm-dg, .hm-tile, .hm-chip').forEach(t => t.addEventListener('click', () => {
   window.nrlUI.section = t.dataset.tab;
   nrlShow(true); window.scrollTo({ top: 0 });
 }));
@@ -1933,6 +1933,8 @@ function moreSquad27() {
 function morePos(st) { return st ? (st.position || (st.pos_2026 && st.pos_2026 !== 'Interchange' ? st.pos_2026 : '') || '') : ''; }
 function moreStatMap() { const m = new Map(); (moreRows('player_stats') || []).forEach(r => { if (r.player) m.set(r.player, r); }); return m; }
 function moreTag(c) { return window.nrlTeamTag ? window.nrlTeamTag(c) : mk('span', null, c); }
+// shared with games.js, which runs in its own scope on the site
+window.LI = { mk, CLUB, moreRows, moreErr, moreSquad27, moreStatMap, moreTag, morePos };
 
 /* ---------- Guess the player: a daily mystery player from the 2027 squads ---------- */
 (function () {
