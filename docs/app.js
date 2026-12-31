@@ -1282,7 +1282,7 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (['home', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
+  if (['home', 'origin', 'news-pane', 'teams', 'compare', 'more', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
@@ -2700,6 +2700,38 @@ dash.draw('co-grid', el => {
       if (!ok && p) { const shared = [...new Set(p.map(s => s.club))].filter(c => mine.has(c)); row.append(mk('span', 'cp-shared', shared.length ? 'Also played for ' + shared.join(', ') : 'No clubs in common')); }
       el.append(row);
     });
+  });
+})();
+
+
+// ---------- State of Origin tab ----------
+(function () {
+  // days until Game I, 26 May 2027, counted in Sydney dates
+  const days = document.getElementById('so-days'), dl = document.getElementById('so-dl');
+  if (days) {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+    const n = Math.round((Date.UTC(2027, 4, 26) - Date.UTC(parts[0], parts[1] - 1, parts[2])) / 864e5);
+    if (n > 0) { days.textContent = n; dl.textContent = n === 1 ? 'day to Game I' : 'days to Game I'; }
+    else if (n === 0) { days.textContent = 'Today'; dl.textContent = 'Game I'; }
+    else { days.textContent = '2027'; dl.textContent = 'series under way'; }
+  }
+  // the last 10 series, newest first
+  const ten = document.getElementById('so-ten');
+  if (ten) {
+    [['2026', 'NSW'], ['2025', 'QLD'], ['2024', 'NSW'], ['2023', 'QLD'], ['2022', 'QLD'], ['2021', 'NSW'], ['2020', 'QLD'], ['2019', 'NSW'], ['2018', 'NSW'], ['2017', 'QLD']].forEach(([y, w]) => {
+      const c = mk('div', 'so-yr ' + (w === 'NSW' ? 'so-nsw' : 'so-qld'));
+      c.append(mk('b', null, y), mk('span', null, w));
+      ten.append(c);
+    });
+  }
+  // the NRL clubs with a bye in each Origin round, from the 2027 draw
+  dash.draw('so-byes', el => {
+    const d = moreRows('draw_2027');
+    if (!d) { el.textContent = ''; return; }
+    const rd = el.dataset.round, all = new Set(), play = new Set();
+    d.forEach(g => { all.add(g.home); all.add(g.away); if (String(g.round) === rd) { play.add(g.home); play.add(g.away); } });
+    const off = [...all].filter(t => t && !play.has(t)).sort();
+    el.textContent = off.length ? 'NRL Round ' + rd + ' byes (' + off.length + '): ' + off.join(', ') : '';
   });
 })();
 

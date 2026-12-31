@@ -23,11 +23,11 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=fa326951aa">
+<link rel="stylesheet" href="style.css?v=4bdaa72ec4">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
-.nrl-bottomnav{grid-template-columns:repeat(7,1fr)}
+.nrl-bottomnav{grid-template-columns:repeat(8,minmax(0,1fr))}
 .nrl-reset svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .nrl .nrl-homelink{color:inherit;text-decoration:none;cursor:pointer}.nrl-mark .nrl-homelink{display:block}.nrl-homelink:focus-visible{outline:2px solid var(--nrl-accent);outline-offset:4px;border-radius:6px}
 </style>
@@ -443,6 +443,81 @@
     </div>
     <div class="cmp-out" data-draw="tcmp-out" data-source="results_2026 ladder h2h_history coaches squads" aria-live="polite"></div>
     <div class="cmp-share"><button type="button" class="pk-btn is-main" id="tcmp-img" data-kind="teams">Share as image</button><span class="cmp-note" aria-live="polite"></span></div>
+  </section>
+  </div>
+
+  <div class="nrl-pane" id="origin" role="tabpanel" aria-labelledby="nav-origin" hidden="">
+  <section class="so-hero">
+    <p class="so-kick">Ampol State of Origin 2027</p>
+    <h2>Blues v Maroons</h2>
+    <div class="so-face">
+      <div class="so-side so-nsw"><span class="so-st">NSW</span><b>Blues</b><span>Holders · won 2026 2–1</span><span>Coach: Matt King</span></div>
+      <div class="so-mid"><span class="so-days" id="so-days">–</span><span class="so-dl" id="so-dl">days to Game I</span><span class="so-when">Wed 26 May · Suncorp Stadium</span></div>
+      <div class="so-side so-qld"><span class="so-st">QLD</span><b>Maroons</b><span>25 series wins, the most</span><span>Coach: Darius Boyd</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The 2027 series</h2>
+    <p class="sub">Three Wednesday nights. Game II at Eden Park is the first State of Origin match played outside Australia.</p>
+    <div class="so-games">
+      <div class="so-game"><span class="so-gn">Game I</span><b>Wed 26 May</b><span class="so-v">Suncorp Stadium, Brisbane</span><span class="so-note">NSW have won their last three games at Suncorp.</span><span class="so-bye" data-round="12" data-draw="so-byes" data-source="draw_2027"></span></div>
+      <div class="so-game"><span class="so-gn">Game II</span><b>Wed 16 June</b><span class="so-v">Eden Park, Auckland</span><span class="so-note">First Origin in New Zealand.</span><span class="so-bye" data-round="15" data-draw="so-byes" data-source="draw_2027"></span></div>
+      <div class="so-game"><span class="so-gn">Game III</span><b>Wed 7 July</b><span class="so-v">Venue to be confirmed</span><span class="so-note">Due in Sydney, but no venue was listed when the draw came out.</span><span class="so-bye" data-round="18" data-draw="so-byes" data-source="draw_2027"></span></div>
+    </div>
+    <p class="pp-src">Kick-off times are still to be announced. Byes from the 2027 NRL draw.</p>
+  </section>
+
+  <section>
+    <h2>Two new coaches</h2>
+    <p class="sub">2027 is the first series since 2006 where both states start with a new coach.</p>
+    <div class="so-coaches">
+      <div class="so-coach so-nsw"><span class="so-st">NSW</span><b>Matt King</b><span>Promoted from Blues assistant after Laurie Daley stepped down in August. Daley won the 2026 series in his last campaign.</span></div>
+      <div class="so-coach so-qld"><span class="so-st">QLD</span><b>Darius Boyd</b><span>Signed for 2027 and 2028 after Billy Slater stepped aside. Played 28 Origins and coached Queensland's under-19s to wins in 2025 and 2026.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How 2026 played out</h2>
+    <p class="sub">NSW won a decider in Brisbane to take the shield back. Nathan Cleary won the Wally Lewis Medal.</p>
+    <div class="so-res">
+      <div class="so-r"><span class="so-gn">Game I · Wed 27 May</span><span class="so-sc"><b class="w">NSW 22</b> <span>–</span> <b>20 QLD</b></span><span class="so-v">Accor Stadium, Sydney · 79,186</span><span class="so-note">James Tedesco scored the winning try after Kalyn Ponga was sent off.</span></div>
+      <div class="so-r"><span class="so-gn">Game II · Wed 17 June</span><span class="so-sc"><b>NSW 24</b> <span>–</span> <b class="w">44 QLD</b></span><span class="so-v">MCG, Melbourne · 91,671</span><span class="so-note">Record Origin crowd. Selwyn Cobbo scored a second-half hat-trick.</span></div>
+      <div class="so-r"><span class="so-gn">Game III · Wed 8 July</span><span class="so-sc"><b class="w">NSW 30</b> <span>–</span> <b>12 QLD</b></span><span class="so-v">Suncorp Stadium, Brisbane · 52,452</span><span class="so-note">Cleary scored two tries and kicked five goals.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The ledger</h2>
+    <p class="sub">Series wins since three-game series began in 1982.</p>
+    <div class="so-bar" role="img" aria-label="Queensland 25 series wins, NSW 18, 2 drawn">
+      <span class="q" style="width:55.6%">QLD 25</span><span class="d" style="width:4.4%">2</span><span class="n" style="width:40%">NSW 18</span>
+    </div>
+    <p class="so-cap">Drawn series in 1999 and 2002 (Queensland kept the shield both times).</p>
+    <h3 class="so-h3">The last 10 series</h3>
+    <div class="so-ten" id="so-ten"></div>
+  </section>
+
+  <section>
+    <h2>Origin records</h2>
+    <div class="so-recs">
+      <div class="so-rec"><b>42</b><span>Most games</span><em>Cameron Smith, QLD</em></div>
+      <div class="so-rec"><b>18</b><span>Most tries</span><em>Greg Inglis, QLD</em></div>
+      <div class="so-rec"><b>52–6</b><span>Biggest win</span><em>QLD, Game III 2015</em></div>
+      <div class="so-rec"><b>91,671</b><span>Biggest crowd</span><em>MCG, Game II 2026</em></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Women's Origin and Under-21s</h2>
+    <p class="sub">NSW swept the 2026 women's series 3–0, the first clean sweep since it became a three-game series in 2024.</p>
+    <div class="so-games">
+      <div class="so-game"><span class="so-gn">Women's Game I</span><b>Thu 29 April</b><span class="so-v">Helloworld Stadium, Penrith</span><span class="so-note">The new ground's first Origin.</span></div>
+      <div class="so-game"><span class="so-gn">Women's Game II</span><b>Wed 12 May</b><span class="so-v">Queensland Country Bank Stadium, Townsville</span></div>
+      <div class="so-game"><span class="so-gn">Women's Game III</span><b>Thu 27 May</b><span class="so-v">McDonald Jones Stadium, Newcastle</span></div>
+      <div class="so-game"><span class="so-gn">Under-21s, men's and women's</span><b>Thu 17 June</b><span class="so-v">Kayo Stadium, Redcliffe</span><span class="so-note">A new Origin under-21s concept for 2027.</span></div>
+    </div>
+    <p class="pp-src">Sources: NRL.com (2027 draw, coach appointments, 2026 match reports), Eden Park, Wikipedia (series history and records). Correct as of 31 December 2026.</p>
   </section>
   </div>
 
@@ -974,6 +1049,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c.6-.3 1.3-.5 2-.5 2.8 0 4 2.2 4 5"></path></svg>
       <span>Teams</span>
     </button>
+    <button type="button" class="nrl-nav" role="tab" id="nav-origin" data-tab="origin" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M12 3v18"></path></svg>
+      <span>Origin</span>
+    </button>
     <button type="button" class="nrl-nav" role="tab" id="nav-more" data-tab="more" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
       <span>More</span>
@@ -982,7 +1061,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=e80d031425"></script>
+<script src="app.js?v=49e87357a9"></script>
 <script src="market.js?v=9ab35de89e"></script>
 <script src="contracts.js?v=799c070a5b"></script>
 <script src="season26.js?v=75f69746a2"></script>
