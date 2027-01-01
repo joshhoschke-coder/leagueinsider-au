@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=542b02ab03">
+<link rel="stylesheet" href="style.css?v=9f852b67d6">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -127,6 +127,10 @@
         <span class="hm-g-play" data-g-play="venueg">Play</span>
       </button>
     </div>
+  </section>
+  <section class="hm-bday is-none" id="hm-bday" aria-labelledby="hm-bday-h">
+    <h2 id="hm-bday-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.2 1 2.4 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8M12 5.5c.9-.9.9-1.9 0-2.5-.9.6-.9 1.6 0 2.5z"></path></svg>Birthdays today</h2>
+    <ul class="hm-bday-list" data-draw="home-bdays" data-source="squads player_stats coaches"></ul>
   </section>
   <div class="home-col home-col-a">
   <section class="nrl-next" id="next-game">
@@ -1244,7 +1248,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=16c42c8571"></script>
+<script src="app.js?v=d21a25fa3e"></script>
 <script src="market.js?v=9ab35de89e"></script>
 <script src="contracts.js?v=799c070a5b"></script>
 <script src="season26.js?v=75f69746a2"></script>

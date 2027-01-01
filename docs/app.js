@@ -1090,6 +1090,25 @@ dash.draw('team-bdays', ul => {
     ul.append(li);
   });
 });
+// Home: every club's players and head coaches whose birthday is today (Sydney time); the section hides when there are none
+dash.draw('home-bdays', ul => {
+  ul.replaceChildren();
+  const sec = ul.closest('.hm-bday'), home = document.getElementById('home');
+  const show = (on) => { sec.classList.toggle('is-none', !on); if (home) home.classList.toggle('has-bday', on); };
+  const sq = dash.data('squads'), ps = dash.data('player_stats'), co = dash.data('coaches');
+  if ([sq, ps, co].some(d => d.status !== 'ok')) { show(false); return; }
+  const today = sydToday(), dob = new Map(ps.data.map(r => [r.player, r.dob])), list = [];
+  sq.data.filter(r => !r.leaving_to).forEach(r => { const b = nextBirthday(dob.get(r.player), today); if (b && b.days === 0) list.push({ ...b, name: r.player, club: r.club, player: true }); });
+  co.data.forEach(r => { const b = nextBirthday(r.dob, today); if (b && b.days === 0) list.push({ ...b, name: r.coach, club: r.club, role: 'Head coach' }); });
+  if (!list.length) { show(false); return; }
+  list.sort((a, b) => a.club.localeCompare(b.club) || a.name.localeCompare(b.name)).forEach(b => {
+    const li = mk('li'), who = mk('span', 'hb-who');
+    who.append(b.player ? pname(b.name, b.club) : mk('b', null, b.name));
+    const meta = mk('span', 'hb-meta'); meta.append(clubDot(b.club), document.createTextNode(b.club + (b.role ? ' head coach' : '') + ' · turns ' + b.age));
+    li.append(who, meta); ul.append(li);
+  });
+  show(true);
+});
 dash.draw('team-inj-list', ul => {
   ul.replaceChildren();
   const d = dash.data('injuries'), c = squadClub();
