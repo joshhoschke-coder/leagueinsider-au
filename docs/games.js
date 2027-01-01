@@ -83,6 +83,66 @@
     dl.replaceChildren(...names.map(n => { const o = document.createElement('option'); o.value = n; return o; }));
     return id;
   }
+  // ---------- name dropdown ----------
+  // Every game's name box opens a list of every name as soon as it's tapped, narrowing as you type.
+  // Picking a name enters it as your guess. It reads the names from the box's datalist.
+  let ddN = 0;
+  function combo(q) {
+    if (q._combo) return; const listId = q.getAttribute('list'); if (!listId) return;
+    q._combo = true; q.removeAttribute('list');
+    q.setAttribute('role', 'combobox'); q.setAttribute('aria-autocomplete', 'list'); q.setAttribute('aria-expanded', 'false');
+    const box = mk('ul', 'gx-dd'); box.id = 'gx-dd-' + (++ddN); box.setAttribute('role', 'listbox'); box.hidden = true;
+    q.setAttribute('aria-controls', box.id);
+    const lab = q.closest('.gp-in') || q.parentNode; lab.classList.add('has-dd'); lab.append(box);
+    let items = [], act = -1;
+    const sq = () => { try { return moreSquad27(); } catch (_) { return null; } };
+    const open = o => { box.hidden = !o; q.setAttribute('aria-expanded', String(o)); if (!o) { act = -1; q.removeAttribute('aria-activedescendant'); } };
+    const mark = () => { [...box.children].forEach((li, i) => li.classList.toggle('is-act', i === act)); const li = box.children[act]; if (li && li.id) { q.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); } };
+    const choose = n => { q.value = n; open(false); const go = q.closest('.gp-form') && q.closest('.gp-form').querySelector('button'); if (go) go.click(); };
+    const render = () => {
+      if (q.disabled) return;
+      const dl = document.getElementById(listId), all = dl ? [...dl.options].map(o => o.value) : [];
+      const v = norm(q.value), S = sq();
+      if (v) {
+        const rank = n => { const k = norm(n); return k.startsWith(v) ? 0 : k.split(' ').some(w => w.startsWith(v)) ? 1 : 2; };
+        items = all.filter(n => norm(n).includes(v)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+      } else items = all.slice();
+      act = -1;
+      box.replaceChildren(...items.map((n, i) => {
+        const li = mk('li', 'gx-dd-o'); li.id = box.id + '-' + i; li.setAttribute('role', 'option');
+        li.append(mk('b', null, n));
+        const r = S && S.get && S.get(n);
+        if (r && r.club) { const c = mk('span', 'gx-dd-c', r.club); c.style.setProperty('--c', CLUB[r.club] || '#A9B8CC'); li.append(c); }
+        li.addEventListener('pointerdown', e => e.preventDefault());
+        li.addEventListener('mousedown', e => e.preventDefault());
+        li.addEventListener('click', () => choose(n));
+        return li;
+      }));
+      if (!items.length) box.append(mk('li', 'gx-dd-none', all.length ? 'No names match' : 'Loading names…'));
+      open(true);
+    };
+    const reveal = () => setTimeout(() => { const r = lab.getBoundingClientRect(), need = Math.min(340, innerHeight * 0.52) + 16; if (r.bottom + need > innerHeight) scrollBy({ top: r.top - Math.max(96, innerHeight * 0.3), behavior: 'smooth' }); }, 60);
+    q.addEventListener('focus', () => { render(); reveal(); });
+    q.addEventListener('click', () => { if (box.hidden) render(); });
+    q.addEventListener('input', render);
+    q.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== q) open(false); }, 120));
+    q.addEventListener('keydown', e => {
+      if (box.hidden) { if (e.key === 'ArrowDown') { render(); e.preventDefault(); } return; }
+      if (e.key === 'ArrowDown') { act = Math.min(items.length - 1, act + 1); mark(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { act = Math.max(0, act - 1); mark(); e.preventDefault(); }
+      else if (e.key === 'Escape') { open(false); e.preventDefault(); }
+      else if (e.key === 'Enter') {
+        const exact = items.find(n => norm(n) === norm(q.value));
+        const n = act >= 0 ? items[act] : exact || (items.length === 1 ? items[0] : null);
+        if (n) { q.value = n; open(false); } else open(false);
+      }
+    }, true);
+    if (document.activeElement === q) { render(); reveal(); }
+  }
+  document.addEventListener('focusin', e => { const q = e.target; if (q && q.matches && q.matches('.gp-form input[list]')) combo(q); });
+  document.addEventListener('pointerdown', e => { document.querySelectorAll('.gx-dd:not([hidden])').forEach(b => { const lab = b.parentNode; if (!lab.contains(e.target)) { b.hidden = true; const q = lab.querySelector('input'); if (q) q.setAttribute('aria-expanded', 'false'); } }); });
+  L.combo = combo;
+
   function guessInput(listId, placeholder, onGuess) {
     const wrap = mk('div', 'gp-form'), lab = mk('label', 'gp-in'), q = document.createElement('input');
     q.type = 'search'; q.setAttribute('list', listId); q.placeholder = placeholder; q.autocomplete = 'off'; q.spellcheck = false;
@@ -104,15 +164,19 @@
     const key = sq.size + ':' + cr.length + ':' + cc.length + ':' + ps.length;
     if (PL && PLkey === key) return PL;
     const C = new Map(cr.map(r => [r.player, r])), S = moreStatMap();
-    const paths = new Map(cc.map(r => [r.player, String(r.clubs || '').split('|').filter(Boolean).map(x => x.slice(0, x.lastIndexOf(':')))]));
+    const split = r => String(r.clubs || '').split('|').filter(Boolean).map(x => x.slice(0, x.lastIndexOf(':')));
+    // Wikipedia histories (50+ games) drive today's puzzles; season-by-season histories (2022-2026 team lists) widen the answers
+    const paths = new Map(cc.filter(r => r.src !== 'season').map(r => [r.player, split(r)]));
+    const more = new Map(cc.filter(r => r.src === 'season').map(r => [r.player, split(r)]));
     const all = new Map();
     sq.forEach((r, name) => {
       const c = C.get(name), s = S.get(name) || {};
       const clubs = new Set((paths.get(name) || []).filter(x => CLUB[x]));
       if (r.club && CLUB[r.club]) clubs.add(r.club);
+      const clubsAll = new Set([...clubs, ...(more.get(name) || []).filter(x => CLUB[x])]);
       const born = String(s.birthplace || '').split(',').pop().trim();
       all.set(name, {
-        name, club27: r.club, clubs, hasPath: paths.has(name),
+        name, club27: r.club, clubs, clubsAll, hasPath: paths.has(name), hasAny: paths.has(name) || more.has(name),
         games: c ? num(c.nrl_games) : 0, debut: c ? num(c.nrl_debut) : 0,
         pos: morePos(s), elig: String(s.eligibility || ''), gp: num(s.gp),
         t: num(s.t), p: num(s.p), tk: num(s.tk), rm: num(s.arm), lb: num(s.lb),
@@ -324,7 +388,7 @@
       { k: 'pC', l: 'Centre', f: p => p.pos === 'Centre' }, { k: 'pH', l: 'Halfback or five-eighth', f: p => p.pos === 'Halfback' || p.pos === 'Five-eighth' },
       { k: 'pK', l: 'Hooker', f: p => p.pos === 'Hooker' }, { k: 'pP', l: 'Prop', f: p => p.pos === 'Prop' }, { k: 'pS', l: 'Second-row or lock', f: p => p.pos === 'Second-row' || p.pos === 'Lock' }
     ];
-    const clubCond = c => ({ k: 'c' + c, l: c, club: c, f: p => p.clubs.has(c) });
+    const clubCond = c => ({ k: 'c' + c, l: c, club: c, f: p => (p.clubsAll || p.clubs).has(c) });
     function build(pool, day) {
       const r = rng('li-grid-' + day);
       for (let t = 0; t < 800; t++) {
@@ -339,12 +403,14 @@
     }
     mount('gx-grid', PLAYER_IDS, el => {
       const P = players();
-      const pool = [...P.values()].filter(p => p.hasPath && p.games >= 20);
-      const listId = datalist('gx-grid-names', pool.map(p => p.name).sort());
+      // the grid is built from well-known players; any 2027 squad player with an NRL game counts as an answer
+      const core = [...P.values()].filter(p => p.hasPath && p.games >= 20);
+      const pool = [...P.values()].filter(p => p.hasAny && p.games >= 1).sort((a, b) => b.games - a.games);
+      const listId = datalist('gx-grid-names', pool.map(p => p.name).sort((a, b) => a.localeCompare(b)));
       let sel = -1;
       const draw = () => {
         const st = S.fresh(); el.replaceChildren();
-        const g = build(pool, st.day);
+        const g = build(core, st.day);
         if (!g) { el.append(mk('p', 'sub', 'Today’s grid could not be made. Check back tomorrow.')); return; }
         const ok = (i, p) => g.rows[Math.floor(i / 3)].f(p) && g.cols[i % 3].f(p);
         const filled = Object.keys(st.cells).length;

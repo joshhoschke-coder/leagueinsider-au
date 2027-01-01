@@ -2032,3 +2032,14 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .hm-bday-list .hb-meta { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--nrl-muted); }
 .hm-bday-foot { display: flex; gap: 8px; flex-wrap: wrap; }
 .hm-bday-foot:empty { display: none; }
+
+/* name dropdown for every game's guess box */
+.gp-in.has-dd { position: relative; }
+.gx-dd { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; max-height: min(52vh, 340px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin: 0; padding: 6px; list-style: none; background: var(--nrl-panel); border: 1px solid var(--nrl-line); border-radius: 16px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+.gx-dd[hidden] { display: none; }
+.gx-dd-o { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 10px; cursor: pointer; font-size: 15px; color: var(--nrl-fg); }
+.gx-dd-o b { font-weight: 700; min-width: 0; line-height: 1.25; }
+.gx-dd-o:hover, .gx-dd-o.is-act { background: var(--nrl-panel-2); }
+.gx-dd-c { flex: none; font-size: 12px; font-weight: 800; color: var(--nrl-muted); display: inline-flex; align-items: center; gap: 6px; }
+.gx-dd-c::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.gx-dd-none { padding: 11px 12px; color: var(--nrl-muted); font-size: 14px; }

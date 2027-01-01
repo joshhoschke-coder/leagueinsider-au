@@ -2660,7 +2660,8 @@ dash.draw('co-grid', el => {
     const key = cc.length + ':' + sq.size + ':' + cr.length;
     if (cache && cacheKey === key) return cache;
     const C = new Map(cr.map(r => [r.player, r])), S = moreStatMap();
-    const paths = new Map(cc.map(r => [r.player, String(r.clubs || '').split('|').filter(Boolean).map(x => { const i = x.lastIndexOf(':'), [a, b] = x.slice(i + 1).split('-').map(Number); return { club: x.slice(0, i), a, b }; })]));
+    // answers come from the Wikipedia histories only, so the daily answer doesn't move when season-list histories are added
+    const paths = new Map(cc.filter(r => r.src !== 'season').map(r => [r.player, String(r.clubs || '').split('|').filter(Boolean).map(x => { const i = x.lastIndexOf(':'), [a, b] = x.slice(i + 1).split('-').map(Number); return { club: x.slice(0, i), a, b }; })]));
     const all = [...sq.keys()].sort((a, b) => a.localeCompare(b));
     const answers = [];
     paths.forEach((p, name) => {

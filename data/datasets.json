@@ -13,10 +13,10 @@
   "career_clubs": {
    "file": "career_clubs.csv",
    "format": "csv",
-   "blob": "353828089cae461b6d683b32eaf58b7d",
-   "title": "NRL career clubs (2027 squad players with 50+ NRL games)",
+   "blob": "94a48ef882ebc9176af383d057f648af",
+   "title": "NRL career clubs (2027 squad players: Wikipedia histories for 50+ games, 2022–2026 season team lists for the rest)",
    "updated": {
-    "at": "2026-12-31T02:45:00Z",
+    "at": "2027-01-01T09:00:00Z",
     "by": "Claude"
    }
   },
