@@ -2745,7 +2745,13 @@ dash.draw('co-grid', el => {
         if (navigator.share) navigator.share({ text: t }).catch(() => {});
         else if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { note.textContent = 'Copied. Paste it anywhere.'; }, () => { note.textContent = 'Could not copy here.'; });
       };
-      const row = mk('div', 'gp-share'); row.append(sh, note); res.append(row);
+      const story = mk('button', 'pk-btn', 'Share to story'); story.type = 'button';
+      story.onclick = () => {
+        const sq = st.guesses.map(g => g === a.name ? '🟩' : '🟥').join('') + '⬜'.repeat(MAX - n);
+        const t = 'LeagueInsider.au Career path #' + gameNo(st.day) + ' ' + (st.done === 'won' ? n : 'X') + '/' + MAX + '\n' + sq + '\n' + a.path.length + ' clubs';
+        if (window.LI && window.LI.story) window.LI.story(t, st.done === 'won' ? (n <= 2 ? 'Genius! Named him from his clubs.' : 'Got him from his clubs!') : 'Stumped me today', note, st.done === 'won');
+      };
+      const row = mk('div', 'gp-share'); row.append(sh, story, note); res.append(row);
       el.append(res);
     }
   });
