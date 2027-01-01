@@ -1099,8 +1099,12 @@ dash.draw('home-bdays', ul => {
   const today = sydToday(), dob = new Map(ps.data.map(r => [r.player, r.dob])), list = [];
   sq.data.filter(r => !r.leaving_to).forEach(r => { const b = nextBirthday(dob.get(r.player), today); if (b && b.days === 0) list.push({ ...b, name: r.player, club: r.club, player: true }); });
   co.data.forEach(r => { const b = nextBirthday(r.dob, today); if (b && b.days === 0) list.push({ ...b, name: r.coach, club: r.club, role: 'Head coach' }); });
-  if (!list.length) { show(false); return; }
-  list.sort((a, b) => a.club.localeCompare(b.club) || a.name.localeCompare(b.name)).forEach(b => {
+  const foot = document.getElementById('hm-bday-foot'), panel = document.getElementById('hm-bday-panel');
+  if (!list.length) { show(false); if (foot && window.nrlBdayTools) window.nrlBdayTools([], foot, panel); return; }
+  list.sort((a, b) => a.club.localeCompare(b.club) || a.name.localeCompare(b.name));
+  // Story / Post / Caption (the website hides these buttons)
+  if (foot && panel && window.nrlBdayTools) window.nrlBdayTools(list.map(b => ({ name: b.name, club: b.club, age: b.age, role: b.role })), foot, panel);
+  list.forEach(b => {
     const li = mk('li'), who = mk('span', 'hb-who');
     who.append(b.player ? pname(b.name, b.club) : mk('b', null, b.name));
     const meta = mk('span', 'hb-meta'); meta.append(clubDot(b.club), document.createTextNode(b.club + (b.role ? ' head coach' : '') + ' · turns ' + b.age));

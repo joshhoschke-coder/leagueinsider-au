@@ -2030,3 +2030,5 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 .hm-bday-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--nrl-panel-2); border: 1px solid var(--nrl-line); border-left: 1px solid var(--nrl-line); }
 .hm-bday-list .hb-who { font-size: 15px; font-weight: 800; }
 .hm-bday-list .hb-meta { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--nrl-muted); }
+.hm-bday-foot { display: flex; gap: 8px; flex-wrap: wrap; }
+.hm-bday-foot:empty { display: none; }
