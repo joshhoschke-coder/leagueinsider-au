@@ -1343,7 +1343,7 @@ function paneId(section, league) {
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
-const NRL_MORE = ['more', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'];
+const NRL_MORE = ['more', 'origin', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
