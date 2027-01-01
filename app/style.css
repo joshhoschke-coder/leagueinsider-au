@@ -2007,3 +2007,14 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
   .hm-g-st { font-size: 11.5px; line-height: 1.3; }
   .hm-g-play { display: none; }
 }
+
+/* ---------- Teams: birthdays this week ---------- */
+.nrl-bdays { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.nrl-bdays li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 12px; background: var(--nrl-panel-2); border: 1px solid var(--nrl-line); border-radius: 12px; padding: 10px 12px; }
+.nrl-bdays li.is-empty { display: block; color: var(--nrl-muted); }
+.nrl-bdays li.is-today { border-color: var(--nrl-accent); }
+.nrl-bdays .bd-when { font-size: 13px; font-weight: 800; color: var(--nrl-muted); }
+.nrl-bdays li.is-today .bd-when { color: var(--nrl-accent); }
+.nrl-bdays .bd-who { display: flex; justify-content: flex-start; text-align: left; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; font-size: 14px; font-weight: 700; }
+.nrl-bdays .bd-role { padding: 2px 8px; border-radius: 999px; background: var(--nrl-panel); border: 1px solid var(--nrl-line); font-size: 11.5px; font-weight: 700; color: var(--nrl-muted); }
+.nrl-bdays .bd-age { font-size: 13px; font-weight: 700; color: var(--nrl-muted); white-space: nowrap; }

@@ -23,7 +23,7 @@
 </head>
 <body>
 <div id="dash-root">
-<link rel="stylesheet" href="style.css?v=0e020d644b">
+<link rel="stylesheet" href="style.css?v=542b02ab03">
 <style>
 .nrl-reset{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #F5B800;background:transparent;color:#F5B800;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .nrl-reset:hover{background:rgba(245,184,0,.14)}.nrl-reset:focus-visible{outline:2px solid #F5B800;outline-offset:3px}
@@ -923,6 +923,14 @@
     <span class="nrl-fav-note">The Teams tab opens on your team each time you visit, on this device.</span>
   </div>
 
+  <section id="team-bdays">
+    <details class="nrl-fold" open>
+    <summary><h2>Birthdays this week</h2></summary>
+    <p class="sub">Players and the head coach with a birthday today or in the next 6 days, in Sydney time. Only players with a birth date on file are shown.</p>
+    <ul class="nrl-bdays" data-draw="team-bdays" data-source="squads player_stats coaches"></ul>
+    </details>
+  </section>
+
   <section id="team-games">
     <details class="nrl-fold">
     <summary><h2>Next 5 games</h2></summary>
@@ -1236,7 +1244,7 @@
   <dialog id="player-pop" class="pp" aria-labelledby="pp-title"><div class="pp-inner" data-draw="player-pop" data-source="player_stats"></div></dialog>
 </div>
 
-<script src="app.js?v=318cc2d6bc"></script>
+<script src="app.js?v=16c42c8571"></script>
 <script src="market.js?v=9ab35de89e"></script>
 <script src="contracts.js?v=799c070a5b"></script>
 <script src="season26.js?v=75f69746a2"></script>

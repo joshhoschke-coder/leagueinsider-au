@@ -33,10 +33,10 @@
   "coaches": {
    "file": "coaches.csv",
    "format": "csv",
-   "blob": "9deda77808d5bf954aaba81fe86b29e0",
+   "blob": "7ce8bd43e03c49b26ab5752f44e52c13",
    "title": "NRL head coaches and contracts",
    "updated": {
-    "at": "2026-12-20T10:11:17Z",
+    "at": "2027-01-01T04:30:00Z",
     "by": "Claude"
    }
   },

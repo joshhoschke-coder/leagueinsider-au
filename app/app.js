@@ -774,7 +774,7 @@ window.nrlTeam = window.nrlTeam || { news: false, moves: false, squad: false, de
 window.nrlTeamShown = (key, list) => window.nrlTeam[key] ? list : list.slice(0, TEAM_TOP);
 function nrlTeamCollapse() { Object.keys(window.nrlTeam).forEach(k => { window.nrlTeam[k] = false; }); }
 function nrlTeamRedraw() {
-  ['team-list', 'team-banner', 'team-games', 'team-stats-sub', 'team-stats-games', 'team-stats-head', 'team-stats-rows', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows'].forEach(n => dash.draw(n));
+  ['team-list', 'team-banner', 'team-games', 'team-stats-sub', 'team-stats-games', 'team-stats-head', 'team-stats-rows', 'team-ins', 'team-outs', 'team-ins-count', 'team-outs-count', 'squad-count', 'squad-head', 'squad-rows', 'squad-dev-rows', 'squad-dev-count', 'squad-tiles', 'team-news-count', 'team-news-list', 'team-moves-count', 'team-moves-list', 'team-inj-count', 'team-inj-list', 'team-jud-charges', 'team-jud-suspensions', 'team-jud-games', 'team-jud-fines', 'team-jud-rows', 'team-bdays'].forEach(n => dash.draw(n));
   nrlTeamMore(); favButtons();
 }
 function nrlTeamNews() {
@@ -1055,6 +1055,40 @@ dash.draw('team-jud-charges', el => teamFigure(el, 'jud_by_club', 'charges'));
 dash.draw('team-jud-suspensions', el => teamFigure(el, 'jud_by_club', 'suspensions'));
 dash.draw('team-jud-games', el => teamFigure(el, 'jud_by_club', 'games'));
 dash.draw('team-jud-fines', el => teamFigure(el, 'jud_by_club', 'fines', v => '$' + d3.format(',')(+v || 0)));
+// Birthdays in the next 7 days (today included), Sydney time: every squad player with a birth date, and the head coach
+function sydToday() {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+}
+function nextBirthday(dob, today) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob || ''); if (!m) return null;
+  const y = +m[1], mo = +m[2] - 1, d = +m[3];
+  let yr = today.getUTCFullYear();
+  // 29 February birthdays fall on 28 February in other years
+  const on = (Y) => { const leap = (Y % 4 === 0 && Y % 100 !== 0) || Y % 400 === 0; return new Date(Date.UTC(Y, mo, mo === 1 && d === 29 && !leap ? 28 : d)); };
+  let next = on(yr); if (next < today) next = on(++yr);
+  return { date: next, days: Math.round((next - today) / 864e5), age: yr - y };
+}
+dash.draw('team-bdays', ul => {
+  ul.replaceChildren();
+  const sq = dash.data('squads'), ps = dash.data('player_stats'), co = dash.data('coaches'), c = squadClub();
+  if ([sq, ps, co].some(d => d.status === 'error')) { ul.append(mk('li', 'is-empty', 'Could not load the birthdays.')); return; }
+  if ([sq, ps, co].some(d => d.status !== 'ok') || !c) { ul.append(mk('li', 'is-empty', '—')); return; }
+  const today = sydToday(), dob = new Map(ps.data.map(r => [r.player, r.dob])), list = [];
+  sq.data.filter(r => r.club === c && !r.leaving_to).forEach(r => { const b = nextBirthday(dob.get(r.player), today); if (b && b.days < 7) list.push({ ...b, name: r.player, player: true }); });
+  const coach = co.data.find(r => r.club === c);
+  if (coach) { const b = nextBirthday(coach.dob, today); if (b && b.days < 7) list.push({ ...b, name: coach.coach, role: 'Head coach' }); }
+  if (!list.length) { ul.append(mk('li', 'is-empty', 'No ' + c + ' birthdays in the next 7 days.')); return; }
+  const fmt = new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+  list.sort((a, b) => a.days - b.days || a.name.localeCompare(b.name)).forEach(b => {
+    const li = mk('li', b.days === 0 ? 'is-today' : null);
+    const when = mk('span', 'bd-when', b.days === 0 ? 'Today' : b.days === 1 ? 'Tomorrow' : fmt.format(b.date));
+    const who = mk('span', 'bd-who'); who.append(b.player ? pname(b.name, c) : mk('b', null, b.name));
+    if (b.role) who.append(mk('span', 'bd-role', b.role));
+    li.append(when, who, mk('span', 'bd-age', (b.days === 0 ? 'Turns ' : 'Turning ') + b.age));
+    ul.append(li);
+  });
+});
 dash.draw('team-inj-list', ul => {
   ul.replaceChildren();
   const d = dash.data('injuries'), c = squadClub();
