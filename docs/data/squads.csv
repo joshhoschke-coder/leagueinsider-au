@@ -1,5 +1,5 @@
 id,club,player,first_year,last_year,option_year,option_type,new_for_2027,length_known,contract_list,note,leaving_to,update_tag
-c732,Storm,Kahu Capper,2027,,,,yes,no,,2027 · reported signing from the Warriors · deal length not reported,,new
+c732,Storm,Kahu Capper,2027,,,,yes,no,,2027 · reported signing from the Warriors · deal length not reported,,
 c731,Bulldogs,Mohamed Alameddine,2027,2027,,,yes,yes,,2027 · reported signing from the Eels,,
 c730,Roosters,Herbie Farnworth,2028,,,,,no,,Reported by CODE Sports · deal length not reported,,
 c001,Bears,Corey Horsburgh,2027,2029,,,yes,yes,,,,
@@ -607,7 +607,7 @@ c615,Roosters,Carter Mareko,2027,2027,,,yes,yes,Train and trial,2027 · train-an
 c616,Roosters,James Finegan,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,
 c617,Roosters,Jackson Stewart,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,
 c618,Roosters,Charleston Te Rore,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,
-c619,Roosters,Darcy Smith,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,
+c619,Roosters,Darcy Smith,2027,2030,,,yes,yes,,to 2030 · reported extension and promotion to the Top 30,,resigned
 c620,Roosters,Lachlan Dooner,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,
 c621,Roosters,Josiah Fesolai,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,
 c622,Roosters,Josh Fesolai,2027,2027,,,yes,yes,Train and trial,2027 · train-and-trial deal,,

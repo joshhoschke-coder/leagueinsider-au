@@ -1,5 +1,6 @@
 id,date,player,move,reported,from_club,to_club,until,option_year,option_type,new,from_year,source,author
-u62,2027-01-02,Kahu Capper,Signed,yes,Warriors,Storm,,,,yes,,Zero Tackle,Scott Pryde
+u63,2027-01-02,Darcy Smith,Re-signed,yes,Roosters,Roosters,2030,,,yes,,Zero Tackle,Scott Pryde
+u62,2027-01-02,Kahu Capper,Signed,yes,Warriors,Storm,,,,,,Zero Tackle,Scott Pryde
 u61,2026-12-29,Mohamed Alameddine,Signed,yes,Eels,Bulldogs,2027,,,,,Zero Tackle,Scott Pryde
 u60,2026-12-29,Kurt Donoghoe,Re-signed,no,Dolphins,Dolphins,2030,,,,,Dolphins website,
 u59,2026-12-25,Herbie Farnworth,Signed,yes,Dolphins,Roosters,,,,,2028,CODE Sports,
