@@ -1361,9 +1361,12 @@ document.querySelectorAll('.nrl-lg').forEach(b => b.addEventListener('click', ()
   window.nrlUI.league = b.dataset.league; window.nrlNews.team = ''; window.nrlNews.limit = 10;
   nrlShow(true); ['news-league', 'news-team', 'news-count', 'news-list'].forEach(n => dash.draw(n)); nrlNewsMore();
 }));
-// always open on the Home tab, whatever tab was open last time or is in the link
+// always open on the Home tab, whatever tab was open last time or is in the link,
+// except a shared Pick your team link: #pickteam, or #pickteam-bears to open it on one club
 (function () {
   window.nrlUI.league = 'nrl'; window.nrlUI.section = 'home';
+  const m = /^#pickteam(?:-([a-z-]+))?$/.exec((location.hash || '').toLowerCase());
+  if (m) { window.nrlUI.section = 'pickteam'; window.nrlPickSlug = m[1] || ''; }
   nrlShow(!!(location.hash || '').slice(1));
 })();
 window.addEventListener('beforeprint', () => { document.querySelectorAll('.nrl-pane').forEach(p => { p.hidden = false; }); });
@@ -2206,7 +2209,16 @@ window.LI = { mk, CLUB, moreRows, moreErr, moreSquad27, moreStatMap, moreTag, mo
   st.teams = st.teams || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) { /* storage blocked */ } };
   const ALL = '*';
-  function club() { if (st.club == null) st.club = favTeam() || ALL; return st.club; }
+  function club() {
+    if (window.nrlPickSlug) {
+      const sq = moreSquad27();
+      if (sq) {
+        const want = window.nrlPickSlug; window.nrlPickSlug = '';
+        for (const r of sq.values()) if (String(r.club).toLowerCase().replace(/[^a-z]+/g, '-') === want) { st.club = r.club; save(); break; }
+      }
+    }
+    if (st.club == null) st.club = favTeam() || ALL; return st.club;
+  }
   function pool() {
     const sq = moreSquad27(); if (!sq || !moreRows('player_stats')) return null;
     const S = moreStatMap(), c = club(), out = [];
