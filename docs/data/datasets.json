@@ -136,7 +136,7 @@
    "blob": "767a66840f0be86dc9a51f97710da41a",
    "title": "Latest NRL news stories",
    "updated": {
-    "at": "2027-01-02T08:10:34Z",
+    "at": "2027-01-02T09:20:00Z",
     "by": "Claude"
    }
   },
@@ -206,7 +206,7 @@
    "blob": "d3a7cd6fbf131feca1eb93a188a711cb",
    "title": "Signings tracker",
    "updated": {
-    "at": "2027-01-02T08:10:34Z",
+    "at": "2027-01-02T09:20:00Z",
     "by": "Claude"
    }
   },
@@ -216,7 +216,7 @@
    "blob": "ff6ba612f3575f41d33444c2eab0fe3e",
    "title": "2027 NRL squads and contract lengths",
    "updated": {
-    "at": "2027-01-02T08:10:34Z",
+    "at": "2027-01-02T09:20:00Z",
     "by": "Claude"
    }
   },
@@ -282,19 +282,19 @@
   }
  },
  "files": {
-  "app.js": "f82ed863f7005484",
+  "app.js": "76622ce745a4f636",
   "contracts.js": "f5487ecec91cf66c",
   "cups.js": "a9db641b298ba69c",
   "games.js": "f39b7248dbe36c9c",
   "ig.js": "fd3c39a7f1c9ae73",
   "igposts.js": "0f3df17401b3171a",
-  "index.html": "e3c63f906d0d3e00",
+  "index.html": "3ed2d94370cbb048",
   "ladder-ig.js": "fb5d1465fe860c34",
   "market.js": "ffd42eb15527610d",
   "refresh.js": "65bcdf374c313179",
   "season26.js": "5567ab3ef1438a81",
   "signings-ig.js": "24873a0b0a87bf9b",
-  "style.css": "8d9c4200c7740619"
+  "style.css": "ac624f429b0ed91c"
  },
  "params": {
   "season": "2026",
