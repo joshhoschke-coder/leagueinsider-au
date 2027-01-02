@@ -22,7 +22,7 @@
     'leagueinsider-career': one('career', guesses),
     'leagueinsider-grid': one('grid', function (s) { return s.used; }),
     'leagueinsider-conn': one('conn', function (s) { return len(s.tries); }),
-    'leagueinsider-hilo': one('hilo', function (s) { return s.n || s.last || s.done ? 1 : 0; }),
+    'leagueinsider-hilo': one('hilo', function (s) { return s.n || s.miss || s.last || s.done ? 1 : 0; }),
     'leagueinsider-squadgame': one('squad', function (s) { return s.t0 ? 1 : 0; }),
     'leagueinsider-coachgame': one('coach', guesses),
     'leagueinsider-scoreg': one('score', function (s) { return s.done ? 1 : 0; }),

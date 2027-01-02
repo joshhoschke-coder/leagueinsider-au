@@ -581,7 +581,7 @@
   <button type="button" class="nrl-back" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Play</button>
   <section class="gx-sec">
     <h2>Higher or lower</h2>
-    <p class="sub">Two players, one stat: career games, 2026 tries, points, tackles, run metres or line breaks. Does the second player have more or fewer? Keep going until you get one wrong. One run a day. A new game every day at midnight, Sydney time.</p>
+    <p class="sub">Two players, one stat: career games, 2026 tries, points, tackles, run metres or line breaks. Does the second player have more or fewer? You can get one wrong and keep going; a second mistake ends your run. One run a day. A new game every day at midnight, Sydney time.</p>
     <div class="gx-box" data-draw="gx-hilo" data-source="squads careers career_clubs player_stats" aria-live="polite"></div>
   </section>
   </div>
@@ -1275,7 +1275,7 @@
 <script src="signings-ig.js?v=284023fe7a"></script>
 <script src="ladder-ig.js?v=26e534bf56"></script>
 <script src="igposts.js?v=f60ce3ad14"></script>
-<script src="games.js?v=08479aeff0"></script>
+<script src="games.js?v=931f0ac1f2"></script>
 <script>(function () {
 /* The logo goes back to Home */
 document.querySelectorAll('.nrl-homelink').forEach(a => a.addEventListener('click', e => {
@@ -1338,7 +1338,7 @@ document.querySelectorAll('#nrl-reset').forEach((btn) => btn.addEventListener('c
     'leagueinsider-career': one('career', guesses),
     'leagueinsider-grid': one('grid', function (s) { return s.used; }),
     'leagueinsider-conn': one('conn', function (s) { return len(s.tries); }),
-    'leagueinsider-hilo': one('hilo', function (s) { return s.n || s.last || s.done ? 1 : 0; }),
+    'leagueinsider-hilo': one('hilo', function (s) { return s.n || s.miss || s.last || s.done ? 1 : 0; }),
     'leagueinsider-squadgame': one('squad', function (s) { return s.t0 ? 1 : 0; }),
     'leagueinsider-coachgame': one('coach', guesses),
     'leagueinsider-scoreg': one('score', function (s) { return s.done ? 1 : 0; }),

@@ -305,7 +305,8 @@ window.insStoryText = function (o) {
   // 1. Higher or lower
   // =====================================================================
   (function () {
-    const S = store('leagueinsider-hilo', { n: 0, last: null });
+    const S = store('leagueinsider-hilo', { n: 0, last: null, miss: 0 });
+    const LIVES = 1; // mistakes allowed before the run ends
     const STATS = [
       ['career NRL games', p => p.games, 'to the end of 2026'],
       ['tries in 2026', p => p.t, ''],
@@ -329,10 +330,10 @@ window.insStoryText = function (o) {
     mount('gx-hilo', PLAYER_IDS, el => {
       const draw = () => {
         const st = S.fresh(), P = players(); el.replaceChildren();
-        const steps = chain(P), n = st.n;
-        head(el, 'Higher or lower #' + gameNo(st.day), st.done ? 'Run over: ' + n + ' in a row' : n ? n + ' in a row so far' : 'Get as many in a row as you can');
-        // after a right answer, keep the pair just answered on screen until Next
-        const step = steps[Math.min(st.last && st.last.ok ? n - 1 : n, steps.length - 1)], [label, f, note] = STATS[step.s];
+        const steps = chain(P), n = st.n, used = st.miss || 0, at = n + used, lives = used < LIVES ? ' · 1 mistake allowed' : ' · no mistakes left';
+        head(el, 'Higher or lower #' + gameNo(st.day), st.done ? 'Run over: ' + n + ' right' : (at ? n + ' right so far' : 'Get as many right as you can') + lives);
+        // after an answer, keep the pair just answered on screen until Next
+        const step = steps[Math.min(st.last && !st.done ? at - 1 : at, steps.length - 1)], [label, f, note] = STATS[step.s];
         const showB = !!st.done || !!st.last;
         const card = (p, val, hide) => {
           const c = mk('div', 'gx-hl-card'); if (CLUB[p.club27]) c.style.setProperty('--team', CLUB[p.club27]);
@@ -345,18 +346,18 @@ window.insStoryText = function (o) {
         if (!st.done && !st.last) {
           el.append(mk('p', 'gx-q', 'Does ' + step.b.name + ' have more or fewer ' + label + '?'));
           const row = mk('div', 'gx-btns'), hi = btn('Higher ▲', 'pk-btn is-main'), lo = btn('Lower ▼', 'pk-btn is-main');
-          const answer = up => { const ok = up ? f(step.b) > f(step.a) : f(step.b) < f(step.a); st.last = { ok }; if (ok) st.n++; else { st.done = 'lost'; S.finish(st.n >= 5); st.stats.bestRun = Math.max(st.stats.bestRun || 0, st.n); } S.save(); draw(); };
+          const answer = up => { const ok = up ? f(step.b) > f(step.a) : f(step.b) < f(step.a); st.last = { ok }; if (ok) st.n++; else if (used < LIVES) st.miss = used + 1; else { st.done = 'lost'; S.finish(st.n >= 5); st.stats.bestRun = Math.max(st.stats.bestRun || 0, st.n); } S.save(); draw(); };
           hi.onclick = () => answer(true); lo.onclick = () => answer(false);
           row.append(hi, lo); el.append(row);
-        } else if (st.last && st.last.ok && !st.done) {
-          el.append(mk('p', 'gx-ok', '✓ Right. ' + step.b.name + ' had ' + fmt(f(step.b)) + '.'));
+        } else if (st.last && !st.done) {
+          el.append(mk('p', st.last.ok ? 'gx-ok' : 'gx-q', (st.last.ok ? '✓ Right. ' : '✗ Wrong. ') + step.b.name + ' had ' + fmt(f(step.b)) + '.' + (st.last.ok ? '' : ' That’s your one mistake, so keep going.')));
           const nx = btn('Next pair ›', 'pk-btn is-main');
-          nx.onclick = () => { st.last = null; if (st.n >= steps.length) { st.done = 'won'; S.finish(true); st.stats.bestRun = Math.max(st.stats.bestRun || 0, st.n); } S.save(); draw(); };
+          nx.onclick = () => { st.last = null; if (st.n + (st.miss || 0) >= steps.length) { st.done = 'won'; S.finish(true); st.stats.bestRun = Math.max(st.stats.bestRun || 0, st.n); } S.save(); draw(); };
           el.append(nx);
         }
         if (st.done) {
-          el.append(result(st.n >= 5, st.done === 'won' ? 'Perfect: all ' + st.n + ' right!' : 'Run over at ' + st.n + ' in a row.', statLine(st.stats, 'Best run ' + (st.stats.bestRun || st.n)),
-            () => 'LeagueInsider.au Higher or lower #' + gameNo(st.day) + '\n🔥 ' + st.n + ' in a row\nleagueinsider.au'));
+          el.append(result(st.n >= 5, st.done === 'won' ? 'You made it to the end: ' + st.n + ' right!' : 'Run over with ' + st.n + ' right.', statLine(st.stats, 'Best run ' + (st.stats.bestRun || st.n)),
+            () => 'LeagueInsider.au Higher or lower #' + gameNo(st.day) + '\n🔥 ' + st.n + ' right\nleagueinsider.au'));
         }
       };
       draw();
@@ -919,7 +920,7 @@ window.insStoryText = function (o) {
       career: ['leagueinsider-career', st => guesses(st, 6)],
       coachgame: ['leagueinsider-coachgame', st => guesses(st, 5)],
       venueg: ['leagueinsider-venueg', st => guesses(st, 6)],
-      hilo: ['leagueinsider-hilo', st => st.done ? [st.n >= 5 ? 'won' : 'lost', st.n + ' in a row'] : st.n ? ['go', st.n + ' in a row so far'] : null],
+      hilo: ['leagueinsider-hilo', st => st.done ? [st.n >= 5 ? 'won' : 'lost', st.n + ' right'] : st.n || st.miss ? ['go', st.n + ' right so far'] : null],
       squadgame: ['leagueinsider-squadgame', st => { const f = (st.found || []).length, t = st.total ? '/' + st.total : ''; return st.done ? [st.total && f >= st.total / 2 ? 'won' : 'lost', 'Named ' + f + t] : st.t0 ? ['go', f + t + ' named'] : null; }],
       grid: ['leagueinsider-grid', st => { const f = Object.keys(st.cells || {}).length; return st.done ? [f >= 5 ? 'won' : 'lost', f + ' of 9 filled'] : st.used ? ['go', f + ' of 9 · ' + (11 - st.used) + ' guesses left'] : null; }],
       scoreg: ['leagueinsider-scoreg', st => st.done ? [st.won === false ? 'lost' : 'won', st.res || 'Score locked in'] : null],
