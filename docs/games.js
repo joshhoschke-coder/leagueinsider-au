@@ -488,7 +488,7 @@ window.insStoryText = function (o) {
   // =====================================================================
   (function () {
     const S = store('leagueinsider-grid', { cells: {}, used: 0, wrong: [] });
-    const MAXG = 9;
+    const MAXG = 11; // nine squares, with two mistakes allowed
     const CONDS = [
       { k: 'g100', l: '100+ NRL games', f: p => p.games >= 100 },
       { k: 'g200', l: '200+ NRL games', f: p => p.games >= 200 },
@@ -922,7 +922,7 @@ window.insStoryText = function (o) {
       venueg: ['leagueinsider-venueg', st => guesses(st, 6)],
       hilo: ['leagueinsider-hilo', st => st.done ? [st.n >= 5 ? 'won' : 'lost', st.n + ' in a row'] : st.n ? ['go', st.n + ' in a row so far'] : null],
       squadgame: ['leagueinsider-squadgame', st => { const f = (st.found || []).length, t = st.total ? '/' + st.total : ''; return st.done ? [st.total && f >= st.total / 2 ? 'won' : 'lost', 'Named ' + f + t] : st.t0 ? ['go', f + t + ' named'] : null; }],
-      grid: ['leagueinsider-grid', st => { const f = Object.keys(st.cells || {}).length; return st.done ? [f >= 5 ? 'won' : 'lost', f + ' of 9 filled'] : st.used ? ['go', f + ' of 9 · ' + (9 - st.used) + ' guesses left'] : null; }],
+      grid: ['leagueinsider-grid', st => { const f = Object.keys(st.cells || {}).length; return st.done ? [f >= 5 ? 'won' : 'lost', f + ' of 9 filled'] : st.used ? ['go', f + ' of 9 · ' + (11 - st.used) + ' guesses left'] : null; }],
       scoreg: ['leagueinsider-scoreg', st => st.done ? [st.won === false ? 'lost' : 'won', st.res || 'Score locked in'] : null],
       conn: ['leagueinsider-conn', st => { const k = (st.solved || []).length; return st.done === 'won' ? ['won', 'Solved · ' + st.mistakes + ' mistake' + (st.mistakes === 1 ? '' : 's')] : st.done ? ['lost', k + ' of 4 groups found'] : (k || st.mistakes) ? ['go', k + ' of 4 groups · ' + (4 - st.mistakes) + ' mistakes left'] : null; }]
     };
