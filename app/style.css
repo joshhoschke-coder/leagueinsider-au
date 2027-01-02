@@ -874,7 +874,7 @@
   .lad27 td.lclub i { height: 26px; width: 5px; }
 }
 /* seven tabs in the menu */
-.nrl-bottomnav { grid-template-columns: repeat(7, 1fr); }
+.nrl-bottomnav { grid-template-columns: repeat(8, 1fr); }
 
 /* Signings: the club label from the Teams tab, on each move */
 .nrl-team-tag { display: inline-flex; align-items: center; flex: none; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em; font-size: 11.5px; line-height: 1; padding: 5px 9px 5px 8px; border-radius: 7px; background: var(--team); color: var(--team-ink); border-left: 4px solid color-mix(in srgb, var(--team) 70%, #000); white-space: nowrap; margin-right: 8px; }
@@ -1809,7 +1809,7 @@ select[data-dd-open] { border-color: var(--nrl-accent, #F5B800) !important; }
 @media (max-width: 560px) { .hm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hm-tile { padding: 12px 6px; font-size: 12px; } }
 /* More: grouped */
 .nrl-mhead { margin: 22px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--nrl-accent); }
-#more-menu > h2 + .nrl-mhead { margin-top: 12px; }
+#more-menu > h2 + .nrl-mhead, #play-menu > h2 + .nrl-mhead { margin-top: 12px; }
 
 /* ---------- State of Origin tab ---------- */
 #origin { --so-nsw: #3EA1DD; --so-nsw-d: #12355B; --so-qld: #8E1C3F; --so-qld-d: #4A0E22; }

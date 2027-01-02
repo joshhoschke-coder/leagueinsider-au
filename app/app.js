@@ -1338,17 +1338,19 @@ dash.draw('news-list', ul => {
 
 // ---------- navigation: league switch + bottom menu ----------
 function paneId(section, league) {
-  if (['home', 'origin', 'news-pane', 'teams', 'compare', 'more', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
+  if (['home', 'origin', 'news-pane', 'teams', 'compare', 'more', 'play', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'].includes(section)) return section;
   return (league === 'nrlw' ? 'w-' : '') + section;
 }
 // tabs that live under More: the More button stays lit while one of them is open
-const NRL_MORE = ['more', 'origin', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'previous', 'compare', 'guess', 'pickteam', 'coaches', 'venues', 'glossary', 'tcompare', 'career'];
+const NRL_MORE = ['more', 'origin', 'previous', 'compare', 'coaches', 'venues', 'glossary', 'tcompare'];
+// games and pickers live under Play: the Play button stays lit while one is open
+const NRL_PLAY = ['play', 'hilo', 'squadgame', 'coachgame', 'grid', 'scoreg', 'venueg', 'conn', 'originpick', 'ladderpred', 'guess', 'pickteam', 'career'];
 function nrlShow(push) {
   const { section, league } = window.nrlUI;
   const id = paneId(section, league);
   document.querySelectorAll('.nrl-pane').forEach(p => { p.hidden = p.id !== id; });
-  const inMore = NRL_MORE.includes(section);
-  document.querySelectorAll('.nrl-nav').forEach(t => { t.setAttribute('aria-selected', String(t.dataset.tab === section || (t.dataset.tab === 'more' && inMore))); });
+  const inMore = NRL_MORE.includes(section), inPlay = NRL_PLAY.includes(section);
+  document.querySelectorAll('.nrl-nav').forEach(t => { t.setAttribute('aria-selected', String(t.dataset.tab === section || (t.dataset.tab === 'more' && inMore) || (t.dataset.tab === 'play' && inPlay))); });
   document.querySelectorAll('.nrl-lg').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.league === league)); });
   if (push) dash.setLink(id);
 }
